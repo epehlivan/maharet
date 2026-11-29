@@ -1,8 +1,8 @@
 {
   "name": "rakim",
   "private": true,
-  "version": "0.2.0",
-  "description": "Rakım — öğrenme süreci, BİLSEM stüdyosu, sınav radarı ve ebeveyn paneli.",
+  "version": "0.3.0",
+  "description": "Rakım — öğrenme süreci, BİLSEM stüdyosu, İstanbul sınav radarı (Çekmeköy yakınlık sıralaması) ve ebeveyn paneli.",
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 4173",

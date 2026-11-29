@@ -1,9 +1,21 @@
-
 import {
   getSchoolState, setSchoolState, getCustomSchools, addCustomSchool,
   getChecklist, setChecklistItem, STATUS_LABELS, formatRange, daysUntil, todayISO,
   getActiveStudent, studentPlace,
 } from './store.js';
+
+const DEFAULT_HOME = { label: 'Çekmeköy, Mehmet Akif Mahallesi', lat: 41.0338, lng: 29.1806 };
+
+const ZONES = [
+  ['all', 'Tümü'],
+  ['cekmekoy', 'Çekmeköy'],
+  ['umraniye', 'Ümraniye'],
+  ['atasehir', 'Ataşehir'],
+  ['sancaktepe', 'Sancaktepe'],
+  ['uskudar_beykoz', 'Üsküdar / Beykoz'],
+  ['diger_anadolu', 'Diğer Anadolu'],
+  ['avrupa', 'Avrupa'],
+];
 
 const KIND_TAG = {
   'Bursluluk': 'ochre',
@@ -18,11 +30,22 @@ function escapeHtml(s) {
   }[c]));
 }
 
-function sideMatch(side, filter) {
-  if (filter === 'all') return true;
-  if (side === 'İki yaka') return true;
-  if (filter === 'anadolu') return side === 'Anadolu';
-  return side === 'Avrupa';
+function haversineKm(a, b) {
+  if (!a || !b || a.lat == null || b.lat == null) return null;
+  const R = 6371.0088;
+  const toRad = (x) => (x * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const la1 = toRad(a.lat);
+  const la2 = toRad(b.lat);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function distOf(school, home) {
+  if (school.distKm != null && Number.isFinite(Number(school.distKm))) return Number(school.distKm);
+  const km = haversineKm(home, { lat: school.lat, lng: school.lng });
+  return km == null ? null : Math.round(km * 10) / 10;
 }
 
 function urgency(stage) {
@@ -33,14 +56,14 @@ function urgency(stage) {
   return { cls: '', label: '' };
 }
 
-export function renderRadar(root, { schools, bilsem }) {
+export function renderRadar(root, { schools, bilsem, home }) {
+  const origin = home || DEFAULT_HOME;
   const state = {
-    yaka: 'all',
+    zone: 'all',
     tur: 'all',
-    cekmekoy: false,
+    sort: 'yakinlik',
     fav: false,
     q: '',
-    addOpen: false,
   };
 
   function allSchools() {
@@ -50,18 +73,40 @@ export function renderRadar(root, { schools, bilsem }) {
 
   function filtered() {
     const q = state.q.trim().toLocaleLowerCase('tr');
-    return allSchools().filter((s) => {
+    let list = allSchools().filter((s) => {
       const st = getSchoolState(s.id);
-      if (!sideMatch(s.side, state.yaka)) return false;
+      if (state.zone !== 'all' && s.zone !== state.zone) return false;
       if (state.tur !== 'all' && s.kind !== state.tur) return false;
-      if (state.cekmekoy && !s.cekmekoy) return false;
       if (state.fav && !st.favorite) return false;
       if (q) {
-        const blob = `${s.name} ${s.district || ''} ${s.note || ''}`.toLocaleLowerCase('tr');
+        const blob = `${s.name} ${s.campus || ''} ${s.district || ''} ${s.address || ''} ${s.note || ''}`.toLocaleLowerCase('tr');
         if (!blob.includes(q)) return false;
       }
       return true;
     });
+    if (state.sort === 'tarih') {
+      list = list.slice().sort((a, b) => {
+        const da = a.dateSort || '9999-99-99';
+        const db = b.dateSort || '9999-99-99';
+        if (da !== db) return da < db ? -1 : 1;
+        return (distOf(a, origin) ?? 999) - (distOf(b, origin) ?? 999);
+      });
+    } else if (state.sort === 'ilce') {
+      list = list.slice().sort((a, b) => {
+        const c = (a.district || '').localeCompare(b.district || '', 'tr');
+        if (c) return c;
+        return (distOf(a, origin) ?? 999) - (distOf(b, origin) ?? 999);
+      });
+    } else {
+      list = list.slice().sort((a, b) => (distOf(a, origin) ?? 999) - (distOf(b, origin) ?? 999));
+    }
+    return list;
+  }
+
+  function countLine(list) {
+    const resmi = list.filter((s) => s.examStatus === 'resmi').length;
+    const n = allSchools().filter((s) => !s.custom).length;
+    return `${list.length} okul gösteriliyor · ${n} doğrulanmış kurum · ${resmi} resmi 2027 duyurusu · uzaklıklar Mehmet Akif Mahallesi'ne kuş uçuşu`;
   }
 
   function paint() {
@@ -70,7 +115,7 @@ export function renderRadar(root, { schools, bilsem }) {
     const year = stu.targetExamYear || 'henüz girilmedi';
     const stuBanner = stu.grade === 4
       ? `${stu.name} bu yıl 4. sınıftadır; 2027 kış duyuruları bu öğrenci için doğrudan izlenmelidir. Kesin tarih resmi sayfadan teyit edilir.`
-      : `${stu.name} ${stu.grade}. sınıftadır. Kendi özel okul kabul ve bursluluk sınavları tipik olarak 4. sınıfta (hedef dönem ${year}) alınır. Aşağıdaki 2027 tarihleri örnek takvim ve duyuru kalıbıdır; uydurma tarih yazılmaz.`;
+      : `${stu.name} ${stu.grade}. sınıftadır. Kendi özel okul kabul ve bursluluk sınavları tipik olarak 4. sınıfta (hedef dönem ${year}) alınır. Aşağıdaki 2027 tarihleri şu an 4. sınıfta olanlar (2027 kış/yaz dönemi) içindir; uydurma tarih yazılmaz.`;
     const list = filtered();
     const urgent = bilsem.urgent;
     const u = daysUntil(urgent.end, urgent.start);
@@ -127,34 +172,37 @@ export function renderRadar(root, { schools, bilsem }) {
       <p class="sec"><span>İstanbul özel okul sınav haritası</span></p>
       <div class="banner">
         <p class="kicker">${escapeHtml(stu.name)} · ${stu.grade}. sınıf${place ? ' · ' + escapeHtml(place) : ''}</p>
-        <h2>2027 kış sınavları şu an 4. sınıfta olanlar içindir</h2>
-        <p>${escapeHtml(stuBanner)}</p>
+        <h2>Çekmeköy Mehmet Akif Mahallesi'ne yakınlığa göre</h2>
+        <p>Okullar, ev adresimize (${escapeHtml(origin.label || 'Çekmeköy, Mehmet Akif Mahallesi')}, 41.0338°N 29.1806°E) en yakın kampüslerine göre kuş uçuşu sıralanır. Araç mesafesi trafiğe göre daha uzun olabilir. ${escapeHtml(stuBanner)}</p>
       </div>
 
-      <div class="filters">
-        <div class="chips" id="yaka">
-          ${[['all','Tümü'],['anadolu','Anadolu'],['avrupa','Avrupa']].map(([id,l]) =>
-            `<button type="button" class="chip${state.yaka===id?' on':''}" data-yaka="${id}">${l}</button>`).join('')}
+      <div class="filters radar-filters">
+        <div class="chips" id="zones" role="group" aria-label="İlçe süzgeci">
+          ${ZONES.map(([id, l]) =>
+            `<button type="button" class="chip${state.zone===id?' on':''}" data-zone="${id}">${l}</button>`).join('')}
         </div>
         <div class="chips" id="tur">
           ${[['all','Tüm türler'],['Bursluluk','Bursluluk'],['Kabul sınavı','Kabul sınavı'],['Tanıma / görüşme','Tanıma'],['Sıra / kura','Sıra / kura']].map(([id,l]) =>
             `<button type="button" class="chip${state.tur===id?' on':''}" data-tur="${id}">${l}</button>`).join('')}
         </div>
-        <button type="button" class="chip${state.cekmekoy?' on':''}" id="cek">Çekmeköy</button>
+        <div class="chips" id="sorts" role="group" aria-label="Sıralama">
+          ${[['yakinlik','Yakınlığa Göre'],['tarih','Sınav Tarihine Göre'],['ilce','İlçeye Göre']].map(([id,l]) =>
+            `<button type="button" class="chip${state.sort===id?' on':''}" data-sort="${id}">${l}</button>`).join('')}
+        </div>
         <button type="button" class="chip${state.fav?' on':''}" id="favonly">Favoriler</button>
         <label class="search">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Okul, ilçe veya not ara" value="${escapeHtml(state.q)}" aria-label="Okul ara">
+          <input id="q" type="search" placeholder="Okul, ilçe, kampüs veya not ara" value="${escapeHtml(state.q)}" aria-label="Okul ara">
         </label>
       </div>
-      <p class="tiny" id="count">${list.length} okul gösteriliyor · 20 doğrulanmış kurum, eklediklerinizle birlikte.</p>
+      <p class="tiny" id="count">${countLine(list)}</p>
       <div class="school-list" id="list">
         ${list.length ? list.map(schoolCard).join('') : `<p class="empty">Bu süzgeçte okul yok. Süzgeci genişletin veya yeni okul ekleyin.</p>`}
       </div>
 
       <p class="sec"><span>Okul ekle</span></p>
       <div class="card">
-        <p class="tiny">Listede olmayan bir kurumu elle ekleyebilirsiniz. Veriler bu tarayıcıda saklanır.</p>
+        <p class="tiny">Listede olmayan bir kurumu elle ekleyebilirsiniz. Veriler bu tarayıcıda, seçili öğrenci profilinde saklanır.</p>
         <div class="add-form" id="add-form">
           <div class="row">
             <label>Okul adı<input name="name" required placeholder="Örn. Yeni okul"></label>
@@ -184,67 +232,24 @@ export function renderRadar(root, { schools, bilsem }) {
       </div>
     `;
 
-    root.querySelectorAll('[data-yaka]').forEach((b) => {
-      b.onclick = () => { state.yaka = b.dataset.yaka; paint(); };
+    root.querySelectorAll('[data-zone]').forEach((b) => {
+      b.onclick = () => { state.zone = b.dataset.zone; paint(); };
     });
     root.querySelectorAll('[data-tur]').forEach((b) => {
       b.onclick = () => { state.tur = b.dataset.tur; paint(); };
     });
-    root.querySelector('#cek').onclick = () => { state.cekmekoy = !state.cekmekoy; paint(); };
+    root.querySelectorAll('[data-sort]').forEach((b) => {
+      b.onclick = () => { state.sort = b.dataset.sort; paint(); };
+    });
     root.querySelector('#favonly').onclick = () => { state.fav = !state.fav; paint(); };
     const q = root.querySelector('#q');
-    q.addEventListener('input', () => { state.q = q.value; /* don't full repaint caret */ applyFilterLive(); });
-
-    root.querySelectorAll('.fav[data-id]').forEach((b) => {
-      b.onclick = () => {
-        const st = getSchoolState(b.dataset.id);
-        setSchoolState(b.dataset.id, { favorite: !st.favorite });
-        paint();
-      };
-    });
-    root.querySelectorAll('select.status[data-id]').forEach((sel) => {
-      sel.onchange = () => setSchoolState(sel.dataset.id, { status: sel.value });
-    });
-    root.querySelectorAll('textarea.note[data-id]').forEach((ta) => {
-      ta.addEventListener('change', () => setSchoolState(ta.dataset.id, { note: ta.value }));
-    });
-    root.querySelectorAll('#check input[type=checkbox]').forEach((ck) => {
-      ck.onchange = () => setChecklistItem(ck.id.replace('ck-', ''), { done: ck.checked });
-    });
-    root.querySelectorAll('#check textarea[data-note]').forEach((ta) => {
-      ta.addEventListener('change', () => setChecklistItem(ta.dataset.note, { note: ta.value }));
-    });
-    root.querySelector('#add-btn').onclick = () => {
-      const form = root.querySelector('#add-form');
-      const name = form.querySelector('[name=name]').value.trim();
-      if (!name) {
-        form.querySelector('[name=name]').focus();
-        return;
-      }
-      const id = 'custom-' + Date.now();
-      addCustomSchool({
-        id,
-        name,
-        url: form.querySelector('[name=url]').value.trim(),
-        homepage: form.querySelector('[name=url]').value.trim(),
-        side: form.querySelector('[name=side]').value,
-        kind: form.querySelector('[name=kind]').value,
-        cekmekoy: form.querySelector('[name=cekmekoy]').checked,
-        district: '',
-        date2027: 'Elle eklendi; resmi tarih girilmedi.',
-        selim: '2028 dönemi için duyuru izlenmeli.',
-        note: form.querySelector('[name=note]').value.trim(),
-      });
-      paint();
-    };
+    q.addEventListener('input', () => { state.q = q.value; applyFilterLive(); });
+    bindList(root.querySelector('#list'));
+    bindChecklist();
+    root.querySelector('#add-btn').onclick = onAdd;
   }
 
-  function applyFilterLive() {
-    const list = filtered();
-    const box = root.querySelector('#list');
-    const count = root.querySelector('#count');
-    count.textContent = `${list.length} okul gösteriliyor · 20 doğrulanmış kurum, eklediklerinizle birlikte.`;
-    box.innerHTML = list.length ? list.map(schoolCard).join('') : `<p class="empty">Bu süzgeçte okul yok. Süzgeci genişletin veya yeni okul ekleyin.</p>`;
+  function bindList(box) {
     box.querySelectorAll('.fav[data-id]').forEach((b) => {
       b.onclick = () => {
         const st = getSchoolState(b.dataset.id);
@@ -260,9 +265,59 @@ export function renderRadar(root, { schools, bilsem }) {
     });
   }
 
+  function bindChecklist() {
+    root.querySelectorAll('#check input[type=checkbox]').forEach((ck) => {
+      ck.onchange = () => setChecklistItem(ck.id.replace('ck-', ''), { done: ck.checked });
+    });
+    root.querySelectorAll('#check textarea[data-note]').forEach((ta) => {
+      ta.addEventListener('change', () => setChecklistItem(ta.dataset.note, { note: ta.value }));
+    });
+  }
+
+  function applyFilterLive() {
+    const list = filtered();
+    const box = root.querySelector('#list');
+    const count = root.querySelector('#count');
+    count.textContent = countLine(list);
+    box.innerHTML = list.length ? list.map(schoolCard).join('') : `<p class="empty">Bu süzgeçte okul yok. Süzgeci genişletin veya yeni okul ekleyin.</p>`;
+    bindList(box);
+  }
+
+  function onAdd() {
+    const form = root.querySelector('#add-form');
+    const name = form.querySelector('[name=name]').value.trim();
+    if (!name) {
+      form.querySelector('[name=name]').focus();
+      return;
+    }
+    const id = 'custom-' + Date.now();
+    const cek = form.querySelector('[name=cekmekoy]').checked;
+    addCustomSchool({
+      id,
+      name,
+      url: form.querySelector('[name=url]').value.trim(),
+      homepage: form.querySelector('[name=url]').value.trim(),
+      side: form.querySelector('[name=side]').value,
+      kind: form.querySelector('[name=kind]').value,
+      cekmekoy: cek,
+      zone: cek ? 'cekmekoy' : 'diger_anadolu',
+      district: cek ? 'Çekmeköy' : '',
+      examStatus: 'tipik',
+      date2027: 'Elle eklendi; resmi tarih girilmedi.',
+      selim: '2028 dönemi için duyuru izlenmeli.',
+      note: form.querySelector('[name=note]').value.trim(),
+    });
+    paint();
+  }
+
   function schoolCard(s) {
     const st = getSchoolState(s.id);
     const tag = KIND_TAG[s.kind] || 'mute';
+    const km = distOf(s, origin);
+    const distLabel = km == null
+      ? 'Uzaklık girilmedi'
+      : `~${km.toFixed(1)} km (kuş uçuşu)`;
+    const resmi = s.examStatus === 'resmi';
     const star = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.6l2.3 5.4 5.9.6-4.5 3.8 1.4 5.8L12 16.6 6.9 19.2l1.4-5.8L3.8 9.6l5.9-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
     const opts = Object.entries(STATUS_LABELS).map(([k, l]) =>
       `<option value="${k}" ${st.status === k ? 'selected' : ''}>${l}</option>`).join('');
@@ -271,20 +326,24 @@ export function renderRadar(root, { schools, bilsem }) {
         <div>
           <h3 class="serif">${escapeHtml(s.name)}</h3>
           <div class="meta">
-            <span class="tag">${escapeHtml(s.side)}</span>
+            <span class="tag rust dist-badge">${escapeHtml(distLabel)}${s.district ? ' · ' + escapeHtml(s.district) : ''}</span>
+            <span class="tag ${resmi ? 'official' : 'mute'}">${resmi ? 'Resmi 2027 Duyurusu Var' : 'Tipik Dönem'}</span>
             <span class="tag ${tag}">${escapeHtml(s.kind)}</span>
-            ${s.cekmekoy ? '<span class="tag rust">Çekmeköy</span>' : ''}
-            ${s.district ? `<span class="tag mute">${escapeHtml(s.district)}</span>` : ''}
+            ${s.cekmekoy ? '<span class="tag">Çekmeköy</span>' : ''}
             ${s.custom ? '<span class="tag mute">Sizin eklediğiniz</span>' : ''}
           </div>
         </div>
         <button type="button" class="fav${st.favorite ? ' on' : ''}" data-id="${escapeHtml(s.id)}" title="${st.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle'}" aria-pressed="${st.favorite}">${star}</button>
       </div>
       <div class="refs">
-        <div><b>2027 duyurusu (örnek yıl):</b> ${escapeHtml(s.date2027)}</div>
+        ${s.campus ? `<div><b>Kampüs:</b> ${escapeHtml(s.campus)}</div>` : ''}
+        ${s.address ? `<div><b>Adres:</b> ${escapeHtml(s.address)}</div>` : ''}
+        <div><b>${resmi ? 'Resmi duyuru (2027):' : 'Tipik dönem (henüz açıklanmadı):'}</b> ${escapeHtml(s.date2027)}</div>
+        ${s.eligibility ? `<div><b>Kimler girebilir:</b> ${escapeHtml(s.eligibility)}</div>` : ''}
+        ${s.fee && s.fee !== 'Belirtilmedi' ? `<div><b>Ücret:</b> ${escapeHtml(s.fee)}</div>` : ''}
         <div><b>${escapeHtml(getActiveStudent().name)} için (${getActiveStudent().targetExamYear || 'hedef yıl girilmedi'}):</b> ${escapeHtml(s.selim)}</div>
         <div>${escapeHtml(s.note || '')}</div>
-        ${s.url ? `<div><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">Resmi sayfa</a>${s.applyUrl ? ` · <a href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener">Başvuru</a>` : ''}${s.source ? ` · <a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">Haber kaynağı</a>` : ''}</div>` : ''}
+        ${s.url ? `<div class="school-links"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${resmi ? 'Resmi sınav / kayıt sayfası' : 'Resmi sayfa'}</a>${s.applyUrl && s.applyUrl !== s.url ? ` · <a href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener">Başvuru</a>` : ''}${s.source ? ` · <a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">Haber kaynağı</a>` : ''}${s.homepage && s.homepage !== s.url ? ` · <a href="${escapeHtml(s.homepage)}" target="_blank" rel="noopener">Ana sayfa</a>` : ''}</div>` : ''}
       </div>
       <div class="tools">
         <select class="status" data-id="${escapeHtml(s.id)}" aria-label="Başvuru durumu">${opts}</select>

@@ -19,7 +19,7 @@ export const brand = {
 
 1. **Öğrenme Süreci** (varsayılan sekme) — sınıf seçici (1–8), okul dersleri ve merak alanları, MEB’e yaslanan ünite/konu kartları (özellikle 3. ve 4. sınıf zengin), kısa özet + örnek + pekiştirme soruları, özel konu ekleme (Anlat), ödev yardımı (Faz 1 yerel deneme kipi), Rehber (sesli anlat / sesli cevap, Web Speech API, `tr-TR`).
 2. **BİLSEM Stüdyosu** — dört oynanabilir bilişsel oyun (Görsel Matris, Hafıza Dizisi, Dikkat & Fark, Mantık & Şifre), üç zorluk, ipucu, günlük 20 dakika hedefi, seri ve rozetler.
-3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi ve kontrol listesi; İstanbul’dan doğrulanmış 20 okul (filtre, favori, durum, not, okul ekleme). 2027 kış sınavlarının şu an 4. sınıfta olanlar için olduğu açıkça belirtilir; öğrencinin hedef yılı profilinden okunur. Uydurma tarih yazılmaz.
+3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi (aday gösterme: 30 Kasım–4 Aralık 2026) ve kontrol listesi; İstanbul’dan doğrulanmış 32 özel okul/kampüs, ev adresi **Çekmeköy Mehmet Akif Mahallesi**’ne kuş uçuşu uzaklığına göre sıralanır (Ümraniye, Ataşehir, Sancaktepe süzgeçleri). Resmi 2027 duyurusu olanlar rozetle ayrılır; tarihi henüz açıklanmayanlar «Tipik Dönem» olarak işaretlenir. Uydurma tarih yazılmaz.
 4. **Ebeveyn Paneli** — seçili öğrencinin MEB konu tamamlama özeti, BİLSEM’in dört bilişsel alanı, odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla» yalnızca aktif profili etkiler.
 
 Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`rakim:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.
@@ -35,6 +35,10 @@ python3 -m http.server 4173
 ```
 
 veya `npm start`.
+
+**Windows PC’de:** klasörü kopyaladıktan sonra `baslat.bat` (veya `baslat.ps1`) dosyasına çift tıklayın. Betik `http://localhost:4173/` adresinde yerel sunucuyu açar ve tarayıcıyı başlatır. Sırayla `python`, `py`, `npx serve` ve PowerShell’in gömülü `HttpListener` yedeği denenir; ek kurulum gerekmez (Python varsa tercih edilir).
+
+Uzak bir Git deposuna itmeyin; bu paket yerelde çalışmak içindir.
 
 Sınav radarı tarayıcısı (Node 18+; ek paket yok):
 

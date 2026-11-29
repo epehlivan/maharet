@@ -388,3 +388,11 @@ label.sr textarea, #hw-text{
 @media (prefers-reduced-motion:reduce){
   .rehber-orb .ring{animation:none!important;opacity:.3}
 }
+
+/* ----- sınav radarı: yakınlık ve duyuru rozetleri ----- */
+.tag.official{background:var(--rust-d);border-color:var(--rust-d);color:#fff}
+.dist-badge{font-variant-numeric:tabular-nums}
+.school-links{margin-top:2px}
+.radar-filters{align-items:flex-start}
+.radar-filters .chips{width:100%}
+.radar-filters .search{min-width:min(100%,240px)}

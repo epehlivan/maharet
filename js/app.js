@@ -38,10 +38,15 @@ function setHash(route) {
 
 export async function boot() {
   applyBrand();
-  const [schools, bilsem] = await Promise.all([
+  const [schoolsRaw, bilsem] = await Promise.all([
     loadJSON('data/schools.json'),
     loadJSON('data/bilsem.json'),
   ]);
+  const schoolsPack = Array.isArray(schoolsRaw)
+    ? { schools: schoolsRaw, home: null }
+    : schoolsRaw;
+  const schools = schoolsPack.schools;
+  const home = schoolsPack.home || null;
 
   const views = {
     ogrenme: document.getElementById('view-ogrenme'),
@@ -97,10 +102,10 @@ export async function boot() {
       else openLobby();
     } else if (r.tab === 'radar') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
-      renderRadar(views.radar, { schools, bilsem });
+      renderRadar(views.radar, { schools, bilsem, home });
     } else if (r.tab === 'panel') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
-      renderPanel(views.panel, { schools, bilsem, onChange: () => {} });
+      renderPanel(views.panel, { schools, bilsem, home, onChange: () => {} });
     }
   }
 
