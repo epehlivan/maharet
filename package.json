@@ -1,0 +1,12 @@
+{
+  "name": "selim-studyo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Selim’in Stüdyosu — BİLSEM çalışma alanı, İstanbul özel okul sınav radarı ve ebeveyn paneli.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "radar": "node scripts/check-radar.mjs",
+    "radar:write": "node scripts/check-radar.mjs --write-cache"
+  }
+}

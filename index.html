@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selim’in Stüdyosu — Öğrenme ve Sınav Platformu</title>
+<meta name="description" content="BİLSEM çalışma stüdyosu, İstanbul özel okul sınav radarı ve ebeveyn paneli. 3. sınıf hazırlığı, bu tarayıcıda kalır.">
+<meta name="theme-color" content="#b0502a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Stüdyo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/apple-touch-icon.png">
+<link rel="stylesheet" href="static/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="mast">
+      <p class="kicker" data-brand="kicker">Öğrenme ve Sınav Platformu</p>
+      <h1 class="ptitle" data-brand="name">Selim’in Stüdyosu</h1>
+      <p class="psub" data-brand="tagline">3. sınıf · BİLSEM ve özel okul hazırlığı</p>
+      <div class="diam" aria-hidden="true">◆ ◆ ◆</div>
+      <nav class="tabs" role="tablist" aria-label="Bölümler">
+        <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="studyo">BİLSEM Stüdyosu</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="radar">Sınav Radarı</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="panel">Ebeveyn Paneli</button>
+      </nav>
+    </header>
+    <main>
+      <section id="view-studyo" class="view" role="tabpanel" aria-label="BİLSEM Stüdyosu"></section>
+      <section id="view-radar" class="view" role="tabpanel" aria-label="Sınav Radarı" hidden></section>
+      <section id="view-panel" class="view" role="tabpanel" aria-label="Ebeveyn Paneli" hidden></section>
+    </main>
+    <footer class="foot">
+      <div class="diam" aria-hidden="true">◆ ◆ ◆</div>
+      <p>Çalışma kayıtları bu cihazın tarayıcısında saklanır. Sınav tarihleri resmi kaynaklardan alınır; uydurma tarih yazılmaz.</p>
+      <p>Marka adı <code>js/brand.js</code> dosyasından tek satırda değişir.</p>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

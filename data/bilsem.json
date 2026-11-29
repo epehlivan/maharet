@@ -1,0 +1,186 @@
+{
+  "title": "BİLSEM 2026–2027 Resmi Takvim",
+  "sourceTitle": "2026–2027 BİLSEM Öğrenci Tanılama ve Yerleştirme Kılavuzu",
+  "sourceUrl": "https://orgm.meb.gov.tr/www/2026-2027-bilsem-ogrenci-tanilama-ve-yerlestirme-kilavuzu-yayimlandi/icerik/3701",
+  "pdfUrl": "https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_11/6afc28ac34ffa584278392_2026-2027_Bilim_ve_Sanat_Merkezleri_Ogrenci_Tanilama_ve_Yerlestirme_Kilavuzu.pdf",
+  "published": "2026-11-17",
+  "urgent": {
+    "id": "aday-gosterme",
+    "title": "Aday gösterme penceresi: 30 Kasım–4 Aralık 2026",
+    "start": "2026-11-30",
+    "end": "2026-12-04",
+    "body": "Veliler e-Okul'dan doğrudan başvuru yapamaz. Sınıf öğretmeni önerir, okul yönlendirme komisyonu aday gösterir. Her sınıf seviyesinde öğrencilerin en fazla yüzde 20'si aday gösterilebilir; bir öğrenci en fazla iki yetenek alanından aday olabilir. Bu hafta sınıf öğretmeniyle konuşmak kritik."
+  },
+  "notes": [
+    "Süreç ilkokul 1, 2 ve 3. sınıflarda; genel zihinsel, resim ve müzik yetenek alanlarında yürür.",
+    "Ön değerlendirme, genel zihinsel, resim ve müzik alanlarında elektronik ortamda tablet bilgisayarlarla yapılır. Soru tipleri kılavuzda yayımlanmaz.",
+    "Bireysel genel zihinsel aşamada Bakanlıkça belirlenen psikometrik test bataryaları kullanılır; batarya adı kılavuzda yer almaz."
+  ],
+  "stages": [
+    {
+      "id": "komisyon",
+      "title": "İl tanılama sınav komisyonlarının oluşturulması",
+      "start": "2026-11-13",
+      "end": "2026-11-20",
+      "kind": "hazirlik"
+    },
+    {
+      "id": "bilgilendirme",
+      "title": "İlkokul yönetici, rehber öğretmen ve 1–2–3. sınıf öğretmenlerine bilgilendirme toplantıları",
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "kind": "hazirlik"
+    },
+    {
+      "id": "aday-gosterme",
+      "title": "Gözlem formlarının doldurulması / aday gösterme",
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "kind": "kritik",
+      "detail": "Öğretmen ve okul komisyonu; veli doğrudan başvuramaz. Sınıfın en fazla %20'si aday gösterilir."
+    },
+    {
+      "id": "ondeger-randevu",
+      "title": "Ön değerlendirme randevularının oluşturulması (Ek-2)",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "kind": "randevu"
+    },
+    {
+      "id": "ondeger-belge",
+      "title": "Ön değerlendirme giriş belgelerinin e-Okul'da yayımlanması",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "kind": "belge"
+    },
+    {
+      "id": "ondeger",
+      "title": "Ön değerlendirme uygulamaları",
+      "start": "2026-12-21",
+      "end": "2027-02-26",
+      "kind": "sinav",
+      "detail": "Uygulama merkezlerinde tablet; kılavuza göre hafta içi oturumlar."
+    },
+    {
+      "id": "bireysel-ilan",
+      "title": "Bireysel değerlendirmeye hak kazanan öğrencilerin ilanı",
+      "start": "2027-03-05",
+      "end": "2027-03-05",
+      "kind": "ilan"
+    },
+    {
+      "id": "ondeger-itiraz",
+      "title": "Ön değerlendirme sonuçlarına itiraz başvuruları",
+      "start": "2027-03-08",
+      "end": "2027-03-15",
+      "kind": "itiraz"
+    },
+    {
+      "id": "ondeger-itiraz-deger",
+      "title": "Ön değerlendirme itirazlarının değerlendirilmesi",
+      "start": "2027-03-16",
+      "end": "2027-03-19",
+      "kind": "itiraz"
+    },
+    {
+      "id": "bireysel-randevu",
+      "title": "Bireysel değerlendirme randevularının oluşturulması",
+      "start": "2027-03-22",
+      "end": "2027-04-02",
+      "kind": "randevu"
+    },
+    {
+      "id": "bireysel-belge",
+      "title": "Bireysel değerlendirme giriş belgelerinin e-Okul'da yayımlanması",
+      "start": "2027-04-06",
+      "end": "2027-04-06",
+      "kind": "belge"
+    },
+    {
+      "id": "bireysel",
+      "title": "Bireysel değerlendirme uygulamaları",
+      "start": "2027-04-12",
+      "end": "2027-06-25",
+      "kind": "sinav",
+      "detail": "Genel zihinsel: RAM, psikometrik batarya; resim ve müzik: BİLSEM."
+    },
+    {
+      "id": "kayit-hakki",
+      "title": "Kayıt hakkı kazanan öğrencilerin ilanı",
+      "start": "2027-07-09",
+      "end": "2027-07-09",
+      "kind": "ilan"
+    },
+    {
+      "id": "bireysel-itiraz",
+      "title": "Bireysel değerlendirme sonuçlarına itiraz başvuruları",
+      "start": "2027-07-12",
+      "end": "2027-07-16",
+      "kind": "itiraz"
+    },
+    {
+      "id": "bireysel-itiraz-deger",
+      "title": "Bireysel değerlendirme itirazlarının değerlendirilmesi",
+      "start": "2027-07-19",
+      "end": "2027-07-30",
+      "kind": "itiraz"
+    },
+    {
+      "id": "kayit",
+      "title": "BİLSEM'de eğitim almaya hak kazanan öğrencilerin kayıt işlemleri",
+      "start": "2027-08-09",
+      "end": "2027-08-27",
+      "kind": "kayit"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "ogretmen",
+      "title": "Aday gösterme için sınıf öğretmeni ve okul komisyonu ile görüşme",
+      "meta": "Pencere: 30 Kasım–4 Aralık 2026",
+      "stageId": "aday-gosterme"
+    },
+    {
+      "id": "aday-sonuc",
+      "title": "Aday gösterilip gösterilmediğini okuldan öğrenme",
+      "meta": "Pencere kapandıktan sonra",
+      "stageId": "aday-gosterme"
+    },
+    {
+      "id": "ondeger-randevu",
+      "title": "Ön değerlendirme randevusu ve e-Okul giriş belgesi",
+      "meta": "Aday gösterilirse: 7–11 ve 15 Aralık 2026",
+      "stageId": "ondeger-randevu"
+    },
+    {
+      "id": "ondeger-uygulama",
+      "title": "Tablet ön değerlendirme pratik ve sınav günü",
+      "meta": "21 Aralık 2026–26 Şubat 2027",
+      "stageId": "ondeger"
+    },
+    {
+      "id": "bireysel-ilan",
+      "title": "Bireysele hak kazandıysa sonucu not etme",
+      "meta": "5 Mart 2027",
+      "stageId": "bireysel-ilan"
+    },
+    {
+      "id": "bireysel-uygulama",
+      "title": "Bireysel değerlendirme (hak kazanılırsa)",
+      "meta": "12 Nisan–25 Haziran 2027",
+      "stageId": "bireysel"
+    },
+    {
+      "id": "kayit-hakki",
+      "title": "Kayıt hakkı ilanını izleme",
+      "meta": "9 Temmuz 2027",
+      "stageId": "kayit-hakki"
+    },
+    {
+      "id": "kayit",
+      "title": "Hak kazanılırsa BİLSEM kaydı",
+      "meta": "9–27 Ağustos 2027",
+      "stageId": "kayit"
+    }
+  ]
+}

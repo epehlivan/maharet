@@ -1,0 +1,244 @@
+{
+  "generatedFor": "Selim'in Stüdyosu — Sınav Radarı altyapısı",
+  "note": "Bu liste resmi duyuru sayfalarını izlemek içindir. Tarih uydurulmaz; değişiklik olursa raporda ham fark gösterilir.",
+  "sources": [
+    {
+      "id": "meb-orgm-bilsem",
+      "name": "MEB ORGM — BİLSEM kılavuz duyurusu",
+      "url": "https://orgm.meb.gov.tr/www/2026-2027-bilsem-ogrenci-tanilama-ve-yerlestirme-kilavuzu-yayimlandi/icerik/3701",
+      "kind": "bilsem",
+      "schoolId": null
+    },
+    {
+      "id": "meb-orgm-home",
+      "name": "MEB ORGM ana sayfa",
+      "url": "https://orgm.meb.gov.tr/",
+      "kind": "bilsem",
+      "schoolId": null
+    },
+    {
+      "id": "school-sev",
+      "name": "SEV Okulları (Çamlıca / Çekmeköy)",
+      "url": "https://www.sev.k12.tr/icerik/ara-sinif-nakil/6/",
+      "kind": "okul",
+      "schoolId": "sev"
+    },
+    {
+      "id": "school-sev-home",
+      "name": "SEV Okulları (Çamlıca / Çekmeköy) — ana sayfa",
+      "url": "https://www.sev.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "sev"
+    },
+    {
+      "id": "school-doga",
+      "name": "Doğa Koleji",
+      "url": "https://www.dogakoleji.k12.tr/",
+      "kind": "okul",
+      "schoolId": "doga"
+    },
+    {
+      "id": "school-doga-kaynak",
+      "name": "Doğa Koleji — resmi haber kaynağı",
+      "url": "https://www.aa.com.tr/tr/isdunyasi/egitim/doga-kolejinin-geleneksel-bursluluk-sinavi-9-10-ocak-2027de-duzenlenecek/705721",
+      "kind": "kaynak",
+      "schoolId": "doga"
+    },
+    {
+      "id": "school-bahcesehir",
+      "name": "Bahçeşehir Koleji",
+      "url": "https://www.bahcesehir.k12.tr/",
+      "kind": "okul",
+      "schoolId": "bahcesehir"
+    },
+    {
+      "id": "school-bahcesehir-basvuru",
+      "name": "Bahçeşehir Koleji — başvuru",
+      "url": "https://bahcesehir.stoys.co/onkayit",
+      "kind": "okul-basvuru",
+      "schoolId": "bahcesehir"
+    },
+    {
+      "id": "school-okyanus",
+      "name": "Okyanus Koleji",
+      "url": "https://www.okyanuskoleji.k12.tr/",
+      "kind": "okul",
+      "schoolId": "okyanus"
+    },
+    {
+      "id": "school-ugur",
+      "name": "Uğur Okulları",
+      "url": "https://www.ugurokullari.k12.tr/",
+      "kind": "okul",
+      "schoolId": "ugur"
+    },
+    {
+      "id": "school-bilfen",
+      "name": "Bilfen Okulları",
+      "url": "https://www.bilfen.com/",
+      "kind": "okul",
+      "schoolId": "bilfen"
+    },
+    {
+      "id": "school-final",
+      "name": "Final Okulları",
+      "url": "https://www.finalokullari.com.tr/",
+      "kind": "okul",
+      "schoolId": "final"
+    },
+    {
+      "id": "school-isik",
+      "name": "FMV Işık Okulları",
+      "url": "https://www.fmvisikokullari.k12.tr/",
+      "kind": "okul",
+      "schoolId": "isik"
+    },
+    {
+      "id": "school-bilgi",
+      "name": "Bilgi Koleji Ataşehir",
+      "url": "https://www.bilgikoleji.com/tr/9-10-ocak-2027-kabul-ve-bursluluk-sinavi",
+      "kind": "okul",
+      "schoolId": "bilgi"
+    },
+    {
+      "id": "school-bilgi-home",
+      "name": "Bilgi Koleji Ataşehir — ana sayfa",
+      "url": "https://www.bilgikoleji.com/",
+      "kind": "okul-ana",
+      "schoolId": "bilgi"
+    },
+    {
+      "id": "school-terakki",
+      "name": "Terakki Vakfı Okulları",
+      "url": "https://www.terakki.org.tr/terakki-vakfi-okullari/kayit-kabul/aday-kayit-bilgilendirme/",
+      "kind": "okul",
+      "schoolId": "terakki"
+    },
+    {
+      "id": "school-terakki-home",
+      "name": "Terakki Vakfı Okulları — ana sayfa",
+      "url": "https://www.terakki.org.tr/",
+      "kind": "okul-ana",
+      "schoolId": "terakki"
+    },
+    {
+      "id": "school-eyuboglu",
+      "name": "Eyüboğlu",
+      "url": "https://www.eyuboglu.k12.tr/dbs",
+      "kind": "okul",
+      "schoolId": "eyuboglu"
+    },
+    {
+      "id": "school-eyuboglu-home",
+      "name": "Eyüboğlu — ana sayfa",
+      "url": "https://www.eyuboglu.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "eyuboglu"
+    },
+    {
+      "id": "school-itugvo",
+      "name": "İTÜ GVO",
+      "url": "https://www.itugvo.k12.tr/kayit-kabul",
+      "kind": "okul",
+      "schoolId": "itugvo"
+    },
+    {
+      "id": "school-itugvo-home",
+      "name": "İTÜ GVO — ana sayfa",
+      "url": "https://www.itugvo.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "itugvo"
+    },
+    {
+      "id": "school-tedistanbul",
+      "name": "TED İstanbul Koleji (Beykoz)",
+      "url": "https://www.tedistanbul.k12.tr/kayit/kayit-kabul-sureci/ortaokul/",
+      "kind": "okul",
+      "schoolId": "tedistanbul"
+    },
+    {
+      "id": "school-tedistanbul-home",
+      "name": "TED İstanbul Koleji (Beykoz) — ana sayfa",
+      "url": "https://www.tedistanbul.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "tedistanbul"
+    },
+    {
+      "id": "school-tedronesans",
+      "name": "TED Rönesans Koleji (Maltepe)",
+      "url": "https://www.tedronesans.k12.tr/kayit/kayit-kosullari/",
+      "kind": "okul",
+      "schoolId": "tedronesans"
+    },
+    {
+      "id": "school-tedronesans-home",
+      "name": "TED Rönesans Koleji (Maltepe) — ana sayfa",
+      "url": "https://www.tedronesans.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "tedronesans"
+    },
+    {
+      "id": "school-irmak",
+      "name": "Irmak Okulları (Caddebostan)",
+      "url": "https://www.irmak.k12.tr/on-kayit-ve-basvuru-sureci/",
+      "kind": "okul",
+      "schoolId": "irmak"
+    },
+    {
+      "id": "school-irmak-home",
+      "name": "Irmak Okulları (Caddebostan) — ana sayfa",
+      "url": "https://www.irmak.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "irmak"
+    },
+    {
+      "id": "school-koc",
+      "name": "Koç Okulu (Tepeören, Tuzla)",
+      "url": "https://www.koc.k12.tr/en/current/announcements-detail/the-koc-school-grade-5-admissions-and-assessment-exam-application-dates/192/769/0",
+      "kind": "okul",
+      "schoolId": "koc"
+    },
+    {
+      "id": "school-koc-home",
+      "name": "Koç Okulu (Tepeören, Tuzla) — ana sayfa",
+      "url": "https://www.koc.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "koc"
+    },
+    {
+      "id": "school-enka",
+      "name": "ENKA Okulları (İstinye)",
+      "url": "https://www.enka.k12.tr/",
+      "kind": "okul",
+      "schoolId": "enka"
+    },
+    {
+      "id": "school-mef",
+      "name": "MEF Okulları",
+      "url": "https://www.mef.k12.tr/kayit-admissions/mef-ortaokulu-kayit-sayfasi-mef-middle-school-admissions-page/",
+      "kind": "okul",
+      "schoolId": "mef"
+    },
+    {
+      "id": "school-mef-home",
+      "name": "MEF Okulları — ana sayfa",
+      "url": "https://www.mef.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "mef"
+    },
+    {
+      "id": "school-aci",
+      "name": "Açı Okulları",
+      "url": "https://www.aci.k12.tr/",
+      "kind": "okul",
+      "schoolId": "aci"
+    },
+    {
+      "id": "school-hisar",
+      "name": "Hisar Okulları",
+      "url": "https://www.hisarschool.k12.tr/",
+      "kind": "okul",
+      "schoolId": "hisar"
+    }
+  ]
+}
