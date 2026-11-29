@@ -1,6 +1,6 @@
 # Rakım
 
-1–8. sınıf için öğrenme, BİLSEM ve özel okul hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, [Dışarıda](https://disarida.net) ile aynıdır: sıcak kâğıt paleti, kendi barındırılan *Cormorant Garamond* ve *Inter* yazıtipleri, çift çerçeveli parşömen kartlar, pas rengi kickler ve `◆ ◆ ◆` ayırıcılar.
+1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, [Dışarıda](https://disarida.net) ile aynıdır: sıcak kâğıt paleti, kendi barındırılan *Cormorant Garamond* ve *Inter* yazıtipleri, çift çerçeveli parşömen kartlar, pas rengi kickler ve `◆ ◆ ◆` ayırıcılar.
 
 Pilot öğrenci **Selim (3. sınıf · Çekmeköy, İstanbul)** ile açılır; aynı kabuk birden fazla öğrenci profilini taşır ve ileride herkese açılacak şekilde kurulmuştur.
 
@@ -11,7 +11,7 @@ Marka adı henüz kesinleşmediği için tek bir dosyadan değişir:
 export const brand = {
   name: "Rakım",
   kicker: "Öğrenme ve Sınav Platformu",
-  tagline: "1–8. sınıf · Öğrenme, BİLSEM ve özel okul hazırlığı",
+  tagline: "1–8. sınıf · Öğrenme, BİLSEM, özel ve proje okulu hazırlığı",
 };
 ```
 
@@ -19,7 +19,7 @@ export const brand = {
 
 1. **Öğrenme Süreci** (varsayılan sekme) — sınıf seçici (1–8), okul dersleri ve merak alanları, MEB’e yaslanan ünite/konu kartları (özellikle 3. ve 4. sınıf zengin), kısa özet + örnek + pekiştirme soruları, özel konu ekleme (Anlat), ödev yardımı (Faz 1 yerel deneme kipi), Rehber (sesli anlat / sesli cevap, Web Speech API, `tr-TR`).
 2. **BİLSEM Stüdyosu** — dört oynanabilir bilişsel oyun (Görsel Matris, Hafıza Dizisi, Dikkat & Fark, Mantık & Şifre), üç zorluk, ipucu, günlük 20 dakika hedefi, seri ve rozetler.
-3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi (aday gösterme: 30 Kasım–4 Aralık 2026) ve kontrol listesi; İstanbul’dan doğrulanmış 32 özel okul/kampüs, ev adresi **Çekmeköy Mehmet Akif Mahallesi**’ne kuş uçuşu uzaklığına göre sıralanır (Ümraniye, Ataşehir, Sancaktepe süzgeçleri). Resmi 2027 duyurusu olanlar rozetle ayrılır; tarihi henüz açıklanmayanlar «Tipik Dönem» olarak işaretlenir. Uydurma tarih yazılmaz.
+3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi (aday gösterme: 30 Kasım–4 Aralık 2026) ve kontrol listesi; İstanbul’dan doğrulanmış 51 kurum (32 özel okul/kampüs ve 19 MEB proje ortaokulu), ev adresi **Çekmeköy Mehmet Akif Mahallesi**’ne kuş uçuşu uzaklığına göre sıralanır. İlçe süzgeçlerinin yanında **Okul Türü** süzgeci (`Tümü`, `Özel Okul`, `MEB Proje Okulu`) vardır. Resmi 2027 duyurusu olanlar rozetle ayrılır; tarihi henüz açıklanmayanlar «Tipik Dönem» olarak işaretlenir. Uydurma tarih yazılmaz.
 4. **Ebeveyn Paneli** — seçili öğrencinin MEB konu tamamlama özeti, BİLSEM’in dört bilişsel alanı, odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla» yalnızca aktif profili etkiler.
 
 Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`rakim:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.

@@ -1,8 +1,8 @@
 {
   "generatedFor": "Rakım — Sınav Radarı altyapısı",
   "home": "Çekmeköy, Mehmet Akif Mahallesi (41.0338, 29.1806)",
-  "note": "Bu liste resmi duyuru sayfalarını izlemek içindir. Tarih uydurulmaz; değişiklik olursa raporda ham fark gösterilir. Okullar ev adresine en yakın kampüslerine göre sıralanır.",
-  "schoolCount": 32,
+  "note": "Bu liste resmi duyuru sayfalarını izlemek içindir. Tarih uydurulmaz; değişiklik olursa raporda ham fark gösterilir. Okullar ev adresine en yakın kampüslerine göre sıralanır. Katalog hem doğrulanmış özel okulları hem MEB proje ortaokullarını içerir.",
+  "schoolCount": 51,
   "sources": [
     {
       "id": "meb-orgm-bilsem",
@@ -465,6 +465,293 @@
       "url": "https://www.hisarschool.k12.tr/",
       "kind": "okul",
       "schoolId": "hisar"
+    },
+    {
+      "id": "meb-dogm-yabanci-dil-iho-2025-26",
+      "name": "DÖGM — 2025–2026 Yoğunlaştırılmış Yabancı Dil Programı uygulayan İHO listesi",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "meb-dogm-hafizlik-iho-2026-27",
+      "name": "DÖGM — 2026–2027 Örgün Eğitimle Birlikte Hafızlık Projesi İHO listesi",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "meb-muzik-spor-kilavuz-2026",
+      "name": "MEB — 2026 Güzel Sanatlar Müzik İlkokulları/Ortaokulları ve Spor Ortaokulları kılavuzu",
+      "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "meb-muzik-spor-duyuru-2026",
+      "name": "MEB — 2026 müzik ve spor ortaokulu kılavuz duyurusu",
+      "url": "https://www.meb.gov.tr/guzel-sanatlar-muzik-ilkokullariortaokullari-ve-spor-ortaokullari-ogrenci-secme-ve-yerlestirme-kilavuzu-yayimlandi/haber/40700/tr",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "cekmekoy-mem-ortaokullar",
+      "name": "Çekmeköy İlçe MEM — ortaokullar listesi",
+      "url": "https://cekmekoy.meb.gov.tr/www/ortaokullar/icerik/105",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "e-okul",
+      "name": "e-Okul Yönetim Bilgi Sistemi",
+      "url": "https://e-okul.meb.gov.tr/",
+      "kind": "kaynak",
+      "schoolId": null
+    },
+    {
+      "id": "school-fatma-talip",
+      "name": "Fatma Talip Kahraman Kız Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://fatmatalipkahramankizaihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "fatma-talip"
+    },
+    {
+      "id": "school-fatma-talip-kaynak",
+      "name": "Fatma Talip Kahraman Kız Anadolu İmam Hatip Lisesi Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "fatma-talip"
+    },
+    {
+      "id": "school-sohil",
+      "name": "Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://sohil.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "sohil"
+    },
+    {
+      "id": "school-sohil-kaynak",
+      "name": "Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "sohil"
+    },
+    {
+      "id": "school-msiho",
+      "name": "Mimar Sinan İmam Hatip Ortaokulu",
+      "url": "https://msiho.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "msiho"
+    },
+    {
+      "id": "school-msiho-kaynak",
+      "name": "Mimar Sinan İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "msiho"
+    },
+    {
+      "id": "school-caihl",
+      "name": "Çekmeköy Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://caihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "caihl"
+    },
+    {
+      "id": "school-caihl-kaynak",
+      "name": "Çekmeköy Anadolu İmam Hatip Lisesi Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "caihl"
+    },
+    {
+      "id": "school-hasim-usta",
+      "name": "Şehit Haşim Usta İmam Hatip Ortaokulu",
+      "url": "https://sehithasimusta.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "hasim-usta"
+    },
+    {
+      "id": "school-hasim-usta-kaynak",
+      "name": "Şehit Haşim Usta İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "hasim-usta"
+    },
+    {
+      "id": "school-fatih-iho",
+      "name": "Fatih İmam Hatip Ortaokulu (Ümraniye)",
+      "url": "https://fatihimamhatip.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "fatih-iho"
+    },
+    {
+      "id": "school-fatih-iho-kaynak",
+      "name": "Fatih İmam Hatip Ortaokulu (Ümraniye) — resmi liste/kılavuz",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": "fatih-iho"
+    },
+    {
+      "id": "school-abdurrahmangazi",
+      "name": "Abdurrahmangazi İmam Hatip Ortaokulu",
+      "url": "https://abdurrahmangaziiho.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "abdurrahmangazi"
+    },
+    {
+      "id": "school-abdurrahmangazi-kaynak",
+      "name": "Abdurrahmangazi İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": "abdurrahmangazi"
+    },
+    {
+      "id": "school-yucel-celikbilek",
+      "name": "Yücel Çelikbilek İmam Hatip Ortaokulu",
+      "url": "https://yucelcelikbilekiho.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "yucel-celikbilek"
+    },
+    {
+      "id": "school-yucel-celikbilek-kaynak",
+      "name": "Yücel Çelikbilek İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": "yucel-celikbilek"
+    },
+    {
+      "id": "school-naim-suleymanoglu",
+      "name": "Naim Süleymanoğlu Spor Ortaokulu",
+      "url": "https://naimsuleymanoglusl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "naim-suleymanoglu"
+    },
+    {
+      "id": "school-naim-suleymanoglu-kaynak",
+      "name": "Naim Süleymanoğlu Spor Ortaokulu — resmi liste/kılavuz",
+      "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "kind": "kaynak",
+      "schoolId": "naim-suleymanoglu"
+    },
+    {
+      "id": "school-uskudar-aihl",
+      "name": "Üsküdar Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://uskudaranadoluihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "uskudar-aihl"
+    },
+    {
+      "id": "school-uskudar-aihl-kaynak",
+      "name": "Üsküdar Anadolu İmam Hatip Lisesi Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "uskudar-aihl"
+    },
+    {
+      "id": "school-hakki-demir",
+      "name": "Üsküdar Hakkı Demir AİHL Bünyesinde Musiki Ortaokulu",
+      "url": "https://hakkidemiranadoluihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "hakki-demir"
+    },
+    {
+      "id": "school-hakki-demir-kaynak",
+      "name": "Üsküdar Hakkı Demir AİHL Bünyesinde Musiki Ortaokulu — resmi liste/kılavuz",
+      "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "kind": "kaynak",
+      "schoolId": "hakki-demir"
+    },
+    {
+      "id": "school-kadikoy-aihl",
+      "name": "Kadıköy Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://kadikoyaihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "kadikoy-aihl"
+    },
+    {
+      "id": "school-sevgi-yesilyurt",
+      "name": "Şehit Sevgi Yeşilyurt İmam Hatip Ortaokulu",
+      "url": "https://sehitsevgiyesilyurtiho.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "sevgi-yesilyurt"
+    },
+    {
+      "id": "school-sevgi-yesilyurt-kaynak",
+      "name": "Şehit Sevgi Yeşilyurt İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": "sevgi-yesilyurt"
+    },
+    {
+      "id": "school-amir-ates",
+      "name": "İstanbul Medeniyet Üniversitesi Amir Ateş Müzik Ortaokulu",
+      "url": "https://igsmo.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "amir-ates"
+    },
+    {
+      "id": "school-amir-ates-kaynak",
+      "name": "İstanbul Medeniyet Üniversitesi Amir Ateş Müzik Ortaokulu — resmi liste/kılavuz",
+      "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "kind": "kaynak",
+      "schoolId": "amir-ates"
+    },
+    {
+      "id": "school-koca-yusuf",
+      "name": "Koca Yusuf AİHL Bünyesinde Spor Ortaokulu",
+      "url": "https://kocayusufandihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "koca-yusuf"
+    },
+    {
+      "id": "school-koca-yusuf-kaynak",
+      "name": "Koca Yusuf AİHL Bünyesinde Spor Ortaokulu — resmi liste/kılavuz",
+      "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "kind": "kaynak",
+      "schoolId": "koca-yusuf"
+    },
+    {
+      "id": "school-kartal-aihl",
+      "name": "Kartal Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://kartalaihl.meb.k12.tr/icerikler/kartalaihlortaokul5sinifkabulsinavibasvurusu_17277028.html",
+      "kind": "okul",
+      "schoolId": "kartal-aihl"
+    },
+    {
+      "id": "school-kartal-aihl-home",
+      "name": "Kartal Anadolu İmam Hatip Lisesi Ortaokulu — ana sayfa",
+      "url": "https://kartalaihl.meb.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "kartal-aihl"
+    },
+    {
+      "id": "school-omer-cam",
+      "name": "Ömer Çam İmam Hatip Ortaokulu",
+      "url": "https://omercamiho.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "omer-cam"
+    },
+    {
+      "id": "school-omer-cam-kaynak",
+      "name": "Ömer Çam İmam Hatip Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "kind": "kaynak",
+      "schoolId": "omer-cam"
+    },
+    {
+      "id": "school-istanbul-kiz-aihl",
+      "name": "İstanbul Kız Anadolu İmam Hatip Lisesi Proje Ortaokulu",
+      "url": "https://istanbulkizanadoluihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "istanbul-kiz-aihl"
+    },
+    {
+      "id": "school-bakirkoy-aihl",
+      "name": "Bakırköy Anadolu İmam Hatip Lisesi Proje Ortaokulu",
+      "url": "https://bakirkoyihl.meb.k12.tr/",
+      "kind": "okul",
+      "schoolId": "bakirkoy-aihl"
     }
   ]
 }

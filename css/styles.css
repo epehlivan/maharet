@@ -39,7 +39,8 @@ a:hover{color:var(--rust-d)}
 /* ----- shared editorial bits ----- */
 .sec{display:flex;align-items:center;gap:12px;margin:28px 0 14px;color:var(--rust);font-size:10.5px;letter-spacing:.3em;font-weight:600;text-transform:uppercase}
 .sec:before,.sec:after{content:"";flex:1;height:1px;background:var(--rule)}
-.sec span{white-space:nowrap}
+.sec span{white-space:nowrap;max-width:100%}
+@media (max-width:640px){.sec span{white-space:normal;text-align:center;letter-spacing:.18em;line-height:1.35}}
 .sec.left:before{flex:0;width:0;content:none}
 .sec.left:after{flex:1}
 
@@ -243,7 +244,8 @@ textarea{border-radius:12px;width:100%;min-height:70px;resize:vertical;padding:1
 .check-item textarea{margin-top:6px;min-height:52px}
 
 .add-form{display:grid;gap:10px;margin-top:8px}
-.add-form .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add-form .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:800px){.add-form .row{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.add-form .row{grid-template-columns:1fr}}
 .add-form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mute);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .add-form label.inline{flex-direction:row;align-items:center;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink2);gap:8px}
@@ -396,3 +398,5 @@ label.sr textarea, #hw-text{
 .radar-filters{align-items:flex-start}
 .radar-filters .chips{width:100%}
 .radar-filters .search{min-width:min(100%,240px)}
+.filter-row .filter-label{font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px;flex-shrink:0}
+.tag.proje{border-color:var(--sage);color:var(--sage);background:var(--sage-s)}

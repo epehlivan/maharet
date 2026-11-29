@@ -6,8 +6,92 @@
     "note": "Aile konumu. Uzaklıklar bu noktadan kuş uçuşu (Haversine) hesaplanır; araç mesafesi daha uzun olabilir."
   },
   "updated": "2026-11-29",
-  "count": 32,
+  "count": 51,
   "schools": [
+    {
+      "id": "fatma-talip",
+      "name": "Fatma Talip Kahraman Kız Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Hamidiye / Çekmeköy",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · kız öğrenci · sınavlı 5. sınıf kabul",
+      "zone": "cekmekoy",
+      "district": "Çekmeköy",
+      "address": "Hamidiye Mahallesi, Mimar Sinan Caddesi No:44/1, Çekmeköy / İstanbul",
+      "lat": 41.030352,
+      "lng": 29.186844,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://fatmatalipkahramankizaihl.meb.k12.tr/",
+      "homepage": "https://fatmatalipkahramankizaihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Kız öğrenciler; ortaokul 5. sınıf kabul sınavı ile alınır. 2026–2027 için okul sitesinde 5. sınıf öğrenci kabul sınavı duyurulmuştur. 2027 kılavuzu ve kontenjan resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Mehmet Akif Mahallesi'ne en yakın MEB proje ortaokullarındandır (Hamidiye). Çekmeköy İlçe MEM ortaokul listesinde ve DÖGM 2025–2026 yoğunlaştırılmış yabancı dil programı listesinde yer alır.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 0.65,
+      "cekmekoy": true
+    },
+    {
+      "id": "sohil",
+      "name": "Şehit Ömer Halisdemir Kız Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Mimar Sinan Mahallesi / Çekmeköy",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · kız öğrenci · sınavlı 5. sınıf kabul",
+      "zone": "cekmekoy",
+      "district": "Çekmeköy",
+      "address": "Mimar Sinan Mahallesi, Barbaros Hayrettin Paşa Caddesi No:4, 34787 Çekmeköy / İstanbul",
+      "lat": 41.025927,
+      "lng": 29.179679,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://sohil.meb.k12.tr/",
+      "homepage": "https://sohil.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Kız öğrenciler; ortaokul 5. sınıf kabul sınavı ile alınır. Okul daha önceki dönemlerde 5. sınıf kabul sınavı duyurmuştur. 2027 tarihi ve kontenjan resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Çekmeköy Mimar Sinan Mahallesi kampüsü ev adresine çok yakındır. İlçe MEM ortaokul listesinde ve DÖGM yoğunlaştırılmış yabancı dil programı listesinde yer alır.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 0.88,
+      "cekmekoy": true
+    },
+    {
+      "id": "msiho",
+      "name": "Mimar Sinan İmam Hatip Ortaokulu",
+      "campus": "Hamidiye / Çekmeköy",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · yabancı dil ağırlıklı proje sınıfı",
+      "zone": "cekmekoy",
+      "district": "Çekmeköy",
+      "address": "Hamidiye Mahallesi, Ulubatlı Hasan Caddesi No:22, Çekmeköy / İstanbul",
+      "lat": 41.025061,
+      "lng": 29.18147,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://msiho.meb.k12.tr/",
+      "homepage": "https://msiho.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Resmî İHO; DÖGM 2025–2026 yoğunlaştırılmış yabancı dil programı listesindedir. Okul, yabancı dil ağırlıklı proje sınıfı uyguladığını duyurur. 5. sınıf kaydı e-Kayıt ve/veya okulun yayımlayacağı proje sınıfı süreciyle yürür; 2027 için toplu kabul sınav tarihi resmi sitede henüz yoktur.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Ulubatlı Hasan Caddesi üzerindeki kampüs, Özel Sezin Okulu'na komşudur ve Mehmet Akif Mahallesi'ne çok yakındır.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 0.97,
+      "cekmekoy": true
+    },
     {
       "id": "sezin",
       "name": "Özel Sezin Okulu",
@@ -32,7 +116,36 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "caihl",
+      "name": "Çekmeköy Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Mehmet Akif Mahallesi / Çekmeköy",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · sınavlı 5. sınıf kabul",
+      "zone": "cekmekoy",
+      "district": "Çekmeköy",
+      "address": "Mehmet Akif Mahallesi, Necip Fazıl Kısakürek Caddesi No:6, Çekmeköy / İstanbul",
+      "lat": 41.020695,
+      "lng": 29.184196,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://caihl.meb.k12.tr/",
+      "homepage": "https://caihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Bünyesinde ortaokul bölümü olan proje AİHL. 5. sınıf kayıt kabul sınavı ile öğrenci alır (2026–2027 döneminde sınav duyurulmuştur; yaz dönemi ikinci sınav ilanı erkek öğrenci kontenjanı içermiştir). Cinsiyet, kontenjan ve 2027 tarihi resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Kampüs doğrudan Mehmet Akif Mahallesi'ndedir. Çekmeköy İlçe MEM ortaokul listesinde ve DÖGM yoğunlaştırılmış yabancı dil programı listesinde yer alır.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 1.49,
+      "cekmekoy": true
     },
     {
       "id": "era",
@@ -58,7 +171,8 @@
       "note": "Çekmeköy Merkez kampüsü Mehmet Akif Mahallesi'ne yakındır. Resmi duyuru sayfası: erakoleji.k12.tr/bursluluk-sinavi-ocak-2027.",
       "distKm": 1.55,
       "cekmekoy": true,
-      "source": null
+      "source": null,
+      "schoolType": "private"
     },
     {
       "id": "doga",
@@ -84,7 +198,8 @@
       "selim": "2028 dönemi henüz yok; tipik dönem Ocak.",
       "note": "En yakın kampüs Çekmeköy'dedir. Kurumun bursluluk sayfası zaman zaman yoğunluktan açılamayabilir; AA haberi kurum duyurusuna dayanır.",
       "distKm": 1.58,
-      "cekmekoy": true
+      "cekmekoy": true,
+      "schoolType": "private"
     },
     {
       "id": "modafen",
@@ -110,7 +225,8 @@
       "cekmekoy": true,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "sinav",
@@ -136,7 +252,8 @@
       "selim": "2028 dönemi henüz yok; tipik dönem Ocak.",
       "note": "Çekmeköy Merkez kampüsü (Deren Sk. No:4). Kurum duyurusu tüm Sınav Eğitim Kurumları için 9–10 Ocak 2027 tarihini verir.",
       "distKm": 1.62,
-      "cekmekoy": true
+      "cekmekoy": true,
+      "schoolType": "private"
     },
     {
       "id": "okyanus",
@@ -162,7 +279,8 @@
       "cekmekoy": true,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "ilgi",
@@ -188,7 +306,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "ugur",
@@ -214,7 +333,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "bahcesehir",
@@ -240,7 +360,8 @@
       "cekmekoy": true,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "anabilim",
@@ -266,7 +387,8 @@
       "cekmekoy": false,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "final",
@@ -292,7 +414,8 @@
       "cekmekoy": true,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "mba",
@@ -318,7 +441,36 @@
       "note": "Ev adresine en yakın MBA kampüsü Ümraniye Çakmak'tır. Ataşehir (Küçükbakkalköy, Başar Sk. No:7) ve Üsküdar Çamlıca (Libadiye Cd. No:30) da 2027 sınavına açıktır.",
       "distKm": 4.81,
       "cekmekoy": false,
-      "source": null
+      "source": null,
+      "schoolType": "private"
+    },
+    {
+      "id": "hasim-usta",
+      "name": "Şehit Haşim Usta İmam Hatip Ortaokulu",
+      "campus": "Yeni Çamlıca / Ataşehir",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · sınavlı 5. sınıf kabul",
+      "zone": "atasehir",
+      "district": "Ataşehir",
+      "address": "Yeni Çamlıca Mahallesi, Balaban Caddesi No:1, Ataşehir / İstanbul",
+      "lat": 40.990668,
+      "lng": 29.159826,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://sehithasimusta.meb.k12.tr/",
+      "homepage": "https://sehithasimusta.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM yoğunlaştırılmış yabancı dil programı listesindeki resmî İHO. Okul, 5. sınıf öğrenci kayıt kabul sınavı başvurularını duyurmuştur. 2027 tarihi, kontenjan ve başvuru usulü resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Yeni Çamlıca kampüsü; okul, M8 Mevlana durağının yürüyüş mesafesinde olduğunu belirtir.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 5.1,
+      "cekmekoy": false
     },
     {
       "id": "kucukprens",
@@ -344,7 +496,92 @@
       "cekmekoy": false,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "fatih-iho",
+      "name": "Fatih İmam Hatip Ortaokulu (Ümraniye)",
+      "campus": "Site Mahallesi / Ümraniye",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Örgün eğitimle birlikte hafızlık programı",
+      "zone": "umraniye",
+      "district": "Ümraniye",
+      "address": "Site Mahallesi, Şelale Caddesi No:6, Ümraniye / İstanbul",
+      "lat": 41.006852,
+      "lng": 29.116045,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://fatihimamhatip.meb.k12.tr/",
+      "homepage": "https://fatihimamhatip.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM 2026–2027 örgün eğitimle birlikte hafızlık programı listesindeki resmî İHO. 5. sınıf hafızlık programı kaydı tipik olarak sınav/mülakat ve veli başvurusuyla yapılır. 2027 takvimi resmi sayfa ve DÖGM duyurusundan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Ümraniye Site Mahallesi kampüsü. Liste, aynı adlı Fatih ilçesi okullarından ayrıdır.",
+      "source": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "distKm": 6.19,
+      "cekmekoy": false
+    },
+    {
+      "id": "abdurrahmangazi",
+      "name": "Abdurrahmangazi İmam Hatip Ortaokulu",
+      "campus": "Samandıra / Sancaktepe",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Hafızlık projesi + yoğunlaştırılmış yabancı dil (İngilizce)",
+      "zone": "sancaktepe",
+      "district": "Sancaktepe",
+      "address": "Abdurrahman Gazi Mahallesi, Abdurrahman Gazi Caddesi, Güzel Bahçe Sokak No:2, Samandıra, Sancaktepe / İstanbul",
+      "lat": 40.988883,
+      "lng": 29.228131,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://abdurrahmangaziiho.meb.k12.tr/",
+      "homepage": "https://abdurrahmangaziiho.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM 2026–2027 hafızlık projesi ve 2025–2026 yoğunlaştırılmış yabancı dil listelerindedir. 5. sınıf kaydı e-Kayıt ve/veya hafızlık proje seçme süreciyle yürür; 2027 sınav/başvuru tarihi resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Sancaktepe Samandıra kampüsü. Hem hafızlık projesi hem yabancı dil programı uygulayan kurumlardandır.",
+      "source": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "distKm": 6.39,
+      "cekmekoy": false
+    },
+    {
+      "id": "yucel-celikbilek",
+      "name": "Yücel Çelikbilek İmam Hatip Ortaokulu",
+      "campus": "Atakent / Ümraniye",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Hafızlık projesi + yoğunlaştırılmış yabancı dil (İngilizce)",
+      "zone": "umraniye",
+      "district": "Ümraniye",
+      "address": "Atakent Mahallesi, Atakan Caddesi, Yücel Çelikbilek İmam Hatip Ortaokulu Blok No:13, Ümraniye / İstanbul",
+      "lat": 41.015997,
+      "lng": 29.10536,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://yucelcelikbilekiho.meb.k12.tr/",
+      "homepage": "https://yucelcelikbilekiho.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM 2026–2027 hafızlık projesi ve 2025–2026 yoğunlaştırılmış yabancı dil listelerindedir. 5. sınıf hafızlık/proje kaydı tipik olarak seçme sınavı veya mülakatla yapılır. 2027 tarihi resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Ümraniye Atakent kampüsü. İstanbul İl MEM, okulun hafızlık uygulamasına ilişkin duyurular yayımlamıştır.",
+      "source": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "distKm": 6.61,
+      "cekmekoy": false
     },
     {
       "id": "ielev",
@@ -370,7 +607,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "bilgi",
@@ -396,7 +634,8 @@
       "distKm": 6.72,
       "cekmekoy": false,
       "applyUrl": null,
-      "source": null
+      "source": null,
+      "schoolType": "private"
     },
     {
       "id": "gokkusagi",
@@ -422,7 +661,8 @@
       "note": "İstanbul'da Ataşehir, Bahçelievler, Bahçeşehir ve Beylikdüzü kampüsleri aynı tarihte sınav yapar. Sıralama ev adresine en yakın Ataşehir kampüsüne göredir.",
       "distKm": 6.84,
       "cekmekoy": false,
-      "source": null
+      "source": null,
+      "schoolType": "private"
     },
     {
       "id": "sev",
@@ -448,7 +688,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "eyuboglu",
@@ -474,7 +715,36 @@
       "distKm": 8.0,
       "cekmekoy": false,
       "applyUrl": null,
-      "source": null
+      "source": null,
+      "schoolType": "private"
+    },
+    {
+      "id": "naim-suleymanoglu",
+      "name": "Naim Süleymanoğlu Spor Ortaokulu",
+      "campus": "Mimar Sinan Mahallesi / Sultanbeyli",
+      "side": "Anadolu",
+      "kind": "Yetenek sınavı",
+      "schoolType": "proje",
+      "program": "Spor ortaokulu · spor yeteneği değerlendirmesi (resmî MEB kılavuzu)",
+      "zone": "diger_anadolu",
+      "district": "Sultanbeyli",
+      "address": "Mimar Sinan Mahallesi, Fevzi Çakmak Caddesi No:15-25/1, Sultanbeyli / İstanbul",
+      "lat": 40.998402,
+      "lng": 29.277896,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://naimsuleymanoglusl.meb.k12.tr/",
+      "homepage": "https://naimsuleymanoglusl.meb.k12.tr/",
+      "applyUrl": "https://e-okul.meb.gov.tr/",
+      "examStatus": "tipik",
+      "date2027": "2027 kılavuzu henüz yayımlanmadı. Tipik dönem Mayıs–Temmuz. 2026 resmi kılavuza göre başvurular Mayıs–Haziran’da e-Okul üzerinden alındı; yetenek değerlendirmesi 8–19 Haziran, sonuçlar 29 Haziran, kesin kayıt 7–14 Temmuz 2026’daydı. 2026 ek-2 kontenjanı 30 öğrencidir.",
+      "dateSort": null,
+      "eligibility": "2026 resmi kılavuza göre spor ortaokullarına, 5. sınıfa başlayacak öğrenciler arasından her okul için 15 erkek ve 15 kız olmak üzere 30 öğrenci alınır. Başvuru e-Okul «Sınav ve Nakil İşlemleri» ekranından, yerleştirme yetenek değerlendirmesi sonucuna göredir (adres şartı aranmaz). 2027 kılavuzu esas alınır.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Sultanbeyli kampüsü, Naim Süleymanoğlu Spor Lisesi yerleşkesindedir. 2026 kılavuz ek-2’de İstanbul spor ortaokulları arasında yer alır.",
+      "source": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "distKm": 9.06,
+      "cekmekoy": false
     },
     {
       "id": "tedistanbul",
@@ -500,7 +770,36 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "uskudar-aihl",
+      "name": "Üsküdar Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Güzeltepe / Üsküdar",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · sınavlı 5. sınıf kabul",
+      "zone": "uskudar_beykoz",
+      "district": "Üsküdar",
+      "address": "Güzeltepe Mahallesi, Küçük Namazgah Caddesi No:2, Üsküdar / İstanbul",
+      "lat": 41.046319,
+      "lng": 29.062292,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://uskudaranadoluihl.meb.k12.tr/",
+      "homepage": "https://uskudaranadoluihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Bünyesinde ortaokul bölümü olan proje AİHL; DÖGM yoğunlaştırılmış yabancı dil listesindedir. 5. sınıf öğrenci kabul sınavı ile alınır (2026–2027 kılavuzu yayımlanmıştır). Cinsiyet, kontenjan ve 2027 tarihi resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Güzeltepe kampüsü. Okul, 2026 yılında 5. sınıf kabul ve boş kontenjan/nakil sınavı duyuruları yayımlamıştır.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 10.02,
+      "cekmekoy": false
     },
     {
       "id": "tedronesans",
@@ -526,7 +825,36 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "hakki-demir",
+      "name": "Üsküdar Hakkı Demir AİHL Bünyesinde Musiki Ortaokulu",
+      "campus": "Burhaniye / Üsküdar",
+      "side": "Anadolu",
+      "kind": "Yetenek sınavı",
+      "schoolType": "proje",
+      "program": "Musiki / güzel sanatlar ortaokulu · müzik yeteneği değerlendirmesi (erkek, 30 kontenjan)",
+      "zone": "uskudar_beykoz",
+      "district": "Üsküdar",
+      "address": "Burhaniye Mahallesi, Nurbaba Sokağı No:37, 34676 Üsküdar / İstanbul",
+      "lat": 41.025611,
+      "lng": 29.059254,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://hakkidemiranadoluihl.meb.k12.tr/",
+      "homepage": "https://hakkidemiranadoluihl.meb.k12.tr/",
+      "applyUrl": "https://e-okul.meb.gov.tr/",
+      "examStatus": "tipik",
+      "date2027": "2027 kılavuzu henüz yayımlanmadı. Tipik dönem Mayıs–Temmuz. 2026 resmi kılavuza göre başvurular Mayıs–Haziran’da e-Okul üzerinden alındı; yetenek değerlendirmesi 8–19 Haziran, sonuçlar 29 Haziran, kesin kayıt 7–14 Temmuz 2026’daydı. 2026 ek-1 kontenjanı 30 erkek öğrencidir.",
+      "dateSort": null,
+      "eligibility": "2026 resmi kılavuz ek-1’de «Üsküdar Hakkı Demir Anadolu İmam Hatip Lisesi Bünyesinde Musiki Ortaokulu» olarak yer alır; kontenjan 30 erkek öğrencidir. 5. sınıfa başlayacak adaylar müzik yeteneği değerlendirmesine e-Okul’dan başvurur. 2027 kılavuzu esas alınır.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Burhaniye kampüsü. Hakkı Demir AİHL ayrıca yoğunlaştırılmış yabancı dil programı listesindedir; musiki ortaokulu alımı yetenek kılavuzuna tabidir.",
+      "source": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "distKm": 10.22,
+      "cekmekoy": false
     },
     {
       "id": "isik",
@@ -552,7 +880,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "bilfen",
@@ -578,7 +907,8 @@
       "cekmekoy": false,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "cevre",
@@ -604,7 +934,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "itugvo",
@@ -630,7 +961,64 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "kadikoy-aihl",
+      "name": "Kadıköy Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Acıbadem / Kadıköy",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Sınavlı 5. sınıf proje ortaokul kabulü",
+      "zone": "diger_anadolu",
+      "district": "Kadıköy",
+      "address": "Acıbadem Caddesi No:138, Kadıköy / İstanbul",
+      "lat": 41.004879,
+      "lng": 29.045853,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://kadikoyaihl.meb.k12.tr/",
+      "homepage": "https://kadikoyaihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Bünyesinde ortaokul bölümü olan AİHL. 5. sınıf kabul sınavı ile öğrenci alır (2026 döneminde sonuçlar duyurulmuştur). Kontenjan, cinsiyet ve 2027 tarihi resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Resmi iletişim adresi Acıbadem Caddesi No:138’dir. Kadıköy’deki kız AİHL’lerden ayrı bir kurumdur.",
+      "source": null,
+      "distKm": 11.75,
+      "cekmekoy": false
+    },
+    {
+      "id": "sevgi-yesilyurt",
+      "name": "Şehit Sevgi Yeşilyurt İmam Hatip Ortaokulu",
+      "campus": "Cevizli / Maltepe",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Örgün eğitimle birlikte hafızlık programı",
+      "zone": "diger_anadolu",
+      "district": "Maltepe",
+      "address": "Cevizli Mahallesi, Tınaztepe Sokak, Şehit Sevgi Yeşilyurt İmam Hatip Ortaokulu Blok No:34/1, Maltepe / İstanbul",
+      "lat": 40.922089,
+      "lng": 29.152208,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://sehitsevgiyesilyurtiho.meb.k12.tr/",
+      "homepage": "https://sehitsevgiyesilyurtiho.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM 2026–2027 örgün eğitimle birlikte hafızlık programı listesindeki resmî İHO. 5. sınıf hafızlık programı kaydı tipik olarak sınav/mülakat ve veli başvurusuyla yapılır. 2027 takvimi resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Maltepe Cevizli kampüsü. Anadolu yakasında resmi hafızlık programı uygulayan ortaokullardandır.",
+      "source": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "distKm": 12.65,
+      "cekmekoy": false
     },
     {
       "id": "irmak",
@@ -656,7 +1044,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "alev",
@@ -682,7 +1071,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "mef",
@@ -708,7 +1098,92 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "amir-ates",
+      "name": "İstanbul Medeniyet Üniversitesi Amir Ateş Müzik Ortaokulu",
+      "campus": "Ahmediye / Üsküdar",
+      "side": "Anadolu",
+      "kind": "Yetenek sınavı",
+      "schoolType": "proje",
+      "program": "Güzel sanatlar müzik ortaokulu · müzik yeteneği değerlendirmesi (30 kontenjan)",
+      "zone": "uskudar_beykoz",
+      "district": "Üsküdar",
+      "address": "Ahmediye Mahallesi, Viransaray Sokak No:11, Üsküdar / İstanbul",
+      "lat": 41.019754,
+      "lng": 29.0153,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://igsmo.meb.k12.tr/",
+      "homepage": "https://igsmo.meb.k12.tr/",
+      "applyUrl": "https://e-okul.meb.gov.tr/",
+      "examStatus": "tipik",
+      "date2027": "2027 kılavuzu henüz yayımlanmadı. Tipik dönem Mayıs–Temmuz. 2026 resmi kılavuza göre başvurular Mayıs–Haziran’da e-Okul üzerinden alındı; yetenek değerlendirmesi 8–19 Haziran, sonuçlar 29 Haziran, kesin kayıt 7–14 Temmuz 2026’daydı. 2026 ek-1 kontenjanı 30 öğrencidir.",
+      "dateSort": null,
+      "eligibility": "2026 resmi kılavuz ek-1’de İstanbul’daki güzel sanatlar müzik ortaokulları arasında yer alır; 5. sınıfa başlayacak öğrenciler arasından 30 kontenjan öngörülmüştür. Başvuru e-Okul üzerinden, yerleştirme müzik yeteneği değerlendirmesi sonucuna göredir. 2027 kılavuzu esas alınır.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Üsküdar Ahmediye kampüsü. İstanbul İl MEM, okulu ilin güzel sanatlar müzik ortaokulu olarak duyurmuştur.",
+      "source": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "distKm": 13.95,
+      "cekmekoy": false
+    },
+    {
+      "id": "koca-yusuf",
+      "name": "Koca Yusuf AİHL Bünyesinde Spor Ortaokulu",
+      "campus": "Çamlık / Pendik",
+      "side": "Anadolu",
+      "kind": "Yetenek sınavı",
+      "schoolType": "proje",
+      "program": "Spor ortaokulu · spor yeteneği değerlendirmesi (erkek, 30 kontenjan)",
+      "zone": "diger_anadolu",
+      "district": "Pendik",
+      "address": "Çamlık Mahallesi, Erguvan Sokak No:7, Pendik / İstanbul",
+      "lat": 40.927541,
+      "lng": 29.279715,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://kocayusufandihl.meb.k12.tr/",
+      "homepage": "https://kocayusufandihl.meb.k12.tr/",
+      "applyUrl": "https://e-okul.meb.gov.tr/",
+      "examStatus": "tipik",
+      "date2027": "2027 kılavuzu henüz yayımlanmadı. Tipik dönem Mayıs–Temmuz. 2026 resmi kılavuza göre başvurular Mayıs–Haziran’da e-Okul üzerinden alındı; yetenek değerlendirmesi 8–19 Haziran, sonuçlar 29 Haziran, kesin kayıt 7–14 Temmuz 2026’daydı. 2026 ek-2 kontenjanı 30 erkek öğrencidir.",
+      "dateSort": null,
+      "eligibility": "2026 resmi kılavuz ek-2’de «Koca Yusuf Anadolu İmam Hatip Lisesi Bünyesinde Spor Ortaokulu» olarak yer alır; kontenjan 30 erkek öğrencidir. 5. sınıfa başlayacak adaylar spor yeteneği değerlendirmesine e-Okul’dan başvurur. 2027 kılavuzu esas alınır.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Pendik Çamlık kampüsü. Okul, 2026 spor ortaokulu öğrenci seçme ve yerleştirme kılavuzunu kendi sitesinde de yayımlamıştır.",
+      "source": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_05/10114633_GUYZEL_SANATLAR_MUYZIYK_IYLKOKULLARIORTAOKULLARI_VE_SPOR_ORTAOKULLARI_OYGYRENCIY_SECYME_VE_YERLESYTIYRME_KILAVUZU_GUYNCEL.pdf",
+      "distKm": 14.45,
+      "cekmekoy": false
+    },
+    {
+      "id": "kartal-aihl",
+      "name": "Kartal Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Esentepe / Kartal",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yabancı dil ağırlıklı proje ortaokulu · sınavlı 5. sınıf kabul",
+      "zone": "diger_anadolu",
+      "district": "Kartal",
+      "address": "Esentepe Mahallesi, Pamuk Sokak, Kartal Anadolu İmam Hatip Lisesi Blok No:3 İç Kapı No:1, Kartal / İstanbul",
+      "lat": 40.90335,
+      "lng": 29.18244,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://kartalaihl.meb.k12.tr/icerikler/kartalaihlortaokul5sinifkabulsinavibasvurusu_17277028.html",
+      "homepage": "https://kartalaihl.meb.k12.tr/",
+      "applyUrl": "https://kartalaihl.meb.k12.tr/icerikler/kartalaihlortaokul5sinifkabulsinavibasvurusu_17277028.html",
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi duyuru henüz yok. Tipik dönem Nisan–Haziran. 2026–2027 kayıt döneminde kabul sınavı 16 Mayıs 2026 Cumartesi saat 14.00’te okul binasında yapılmıştır (100 dakika; başvuru okul sitesinden).",
+      "dateSort": null,
+      "eligibility": "2026 resmi duyuruya göre öğrenci alımı yalnızca sınavladır; 40 kız ve 40 erkek kontenjan duyurulmuştur. 4. sınıfı bitirip 5. sınıfa geçecek adaylar başvurabilir. 2027 kılavuzu ve kontenjan resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Kartal Esentepe kampüsü. 2026–2027, ortaokul bölümünün öğrenci aldığı dönemlerden biridir; duyuru okulun resmi sitesindedir.",
+      "source": null,
+      "distKm": 14.51,
+      "cekmekoy": false
     },
     {
       "id": "enka",
@@ -734,7 +1209,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "koc",
@@ -760,7 +1236,36 @@
       "cekmekoy": false,
       "applyUrl": null,
       "source": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "omer-cam",
+      "name": "Ömer Çam İmam Hatip Ortaokulu",
+      "campus": "Esenyalı / Pendik",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Hafızlık projesi + yoğunlaştırılmış yabancı dil (Arapça–İngilizce)",
+      "zone": "diger_anadolu",
+      "district": "Pendik",
+      "address": "Esenyalı Mahallesi, Gölet Sokak No:4, Pendik / İstanbul",
+      "lat": 40.85778,
+      "lng": 29.29163,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://omercamiho.meb.k12.tr/",
+      "homepage": "https://omercamiho.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "DÖGM 2026–2027 hafızlık projesi ve 2025–2026 yoğunlaştırılmış yabancı dil (Arapça–İngilizce) listelerindedir. 5. sınıf hafızlık proje kaydı tipik olarak seçme sınavı/mülakatla yapılır. 2027 tarihi resmi sayfadan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Pendik Esenyalı kampüsü. Okul, yabancı dil olarak Arapça–İngilizce programı uygulayan kurumlardandır.",
+      "source": "https://dogm.meb.gov.tr/Hafizlik/IHO-Hafiz.pdf",
+      "distKm": 21.68,
+      "cekmekoy": false
     },
     {
       "id": "terakki",
@@ -786,7 +1291,8 @@
       "cekmekoy": false,
       "applyUrl": null,
       "source": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     },
     {
       "id": "aci",
@@ -812,7 +1318,64 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
+    },
+    {
+      "id": "istanbul-kiz-aihl",
+      "name": "İstanbul Kız Anadolu İmam Hatip Lisesi Proje Ortaokulu",
+      "campus": "Maltepe Mahallesi / Zeytinburnu",
+      "side": "Avrupa",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Proje imam hatip ortaokulu · kız öğrenci · sınavlı 5. sınıf kabul",
+      "zone": "avrupa",
+      "district": "Zeytinburnu",
+      "address": "Maltepe Mahallesi, Şehit Polis Sedat Gezer Caddesi No:1/1, Zeytinburnu / İstanbul",
+      "lat": 41.013644,
+      "lng": 28.901695,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://istanbulkizanadoluihl.meb.k12.tr/",
+      "homepage": "https://istanbulkizanadoluihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Kız öğrenciler; proje imam hatip ortaokulu 5. sınıf giriş sınavı ile alınır. Okul bu sınavı resmi sitesinde duyurur. 2027 tarihi, kontenjan ve başvuru usulü resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Kampüs Zeytinburnu Maltepe Mahallesi’ndedir (Fatih değil). Avrupa yakasının tanınmış proje imam hatip ortaokullarındandır.",
+      "source": null,
+      "distKm": 23.5,
+      "cekmekoy": false
+    },
+    {
+      "id": "bakirkoy-aihl",
+      "name": "Bakırköy Anadolu İmam Hatip Lisesi Proje Ortaokulu",
+      "campus": "Kartaltepe / Bakırköy",
+      "side": "Avrupa",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Proje imam hatip ortaokulu · sınavlı 5. sınıf kabul",
+      "zone": "avrupa",
+      "district": "Bakırköy",
+      "address": "Kartaltepe Mahallesi, Terakki Caddesi, Terakki Çıkmazı Sokak, Bakırköy Anadolu İmam Hatip Lisesi Blok No:11, Bakırköy / İstanbul",
+      "lat": 40.984009,
+      "lng": 28.874796,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://bakirkoyihl.meb.k12.tr/",
+      "homepage": "https://bakirkoyihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran.",
+      "dateSort": null,
+      "eligibility": "Bünyesinde proje imam hatip ortaokulu olan AİHL. 5. sınıf kayıt kabul sınavı ile öğrenci alır (2026 döneminde sınav ve sonraki boş kontenjan sınavı duyurulmuştur; kontenjan kız ve erkek ayrılmıştı). 2027 tarihi resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Bakırköy Kartaltepe kampüsü. Avrupa yakasında sınavla 5. sınıf alan proje ortaokullarındandır.",
+      "source": null,
+      "distKm": 26.25,
+      "cekmekoy": false
     },
     {
       "id": "hisar",
@@ -838,7 +1401,8 @@
       "applyUrl": null,
       "source": null,
       "dateSort": null,
-      "fee": "Belirtilmedi"
+      "fee": "Belirtilmedi",
+      "schoolType": "private"
     }
   ]
 }

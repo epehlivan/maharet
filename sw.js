@@ -1,4 +1,4 @@
-const CACHE = 'rakim-v3';
+const CACHE = 'rakim-v4';
 const PRECACHE = [
   './',
   './index.html',

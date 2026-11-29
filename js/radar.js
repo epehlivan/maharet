@@ -20,9 +20,33 @@ const ZONES = [
 const KIND_TAG = {
   'Bursluluk': 'ochre',
   'Kabul sınavı': 'slate',
+  'Yetenek sınavı': 'sage',
   'Tanıma / görüşme': 'sage',
   'Sıra / kura': 'berry',
 };
+
+const SCHOOL_TYPES = [
+  ['all', 'Tümü'],
+  ['private', 'Özel Okul'],
+  ['proje', 'MEB Proje Okulu'],
+];
+
+const KIND_FILTERS = [
+  ['all', 'Tüm türler'],
+  ['Bursluluk', 'Bursluluk'],
+  ['Kabul sınavı', 'Kabul sınavı'],
+  ['Yetenek sınavı', 'Yetenek'],
+  ['Tanıma / görüşme', 'Tanıma'],
+  ['Sıra / kura', 'Sıra / kura'],
+];
+
+function schoolTypeOf(s) {
+  return s.schoolType === 'proje' ? 'proje' : 'private';
+}
+
+function schoolTypeLabel(s) {
+  return schoolTypeOf(s) === 'proje' ? 'MEB Proje Okulu' : 'Özel Okul';
+}
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -60,6 +84,7 @@ export function renderRadar(root, { schools, bilsem, home }) {
   const origin = home || DEFAULT_HOME;
   const state = {
     zone: 'all',
+    schoolType: 'all',
     tur: 'all',
     sort: 'yakinlik',
     fav: false,
@@ -68,7 +93,10 @@ export function renderRadar(root, { schools, bilsem, home }) {
 
   function allSchools() {
     const custom = getCustomSchools().map((s) => ({ ...s, custom: true }));
-    return [...schools, ...custom];
+    return [...schools, ...custom].map((s) => ({
+      ...s,
+      schoolType: schoolTypeOf(s),
+    }));
   }
 
   function filtered() {
@@ -76,10 +104,11 @@ export function renderRadar(root, { schools, bilsem, home }) {
     let list = allSchools().filter((s) => {
       const st = getSchoolState(s.id);
       if (state.zone !== 'all' && s.zone !== state.zone) return false;
+      if (state.schoolType !== 'all' && schoolTypeOf(s) !== state.schoolType) return false;
       if (state.tur !== 'all' && s.kind !== state.tur) return false;
       if (state.fav && !st.favorite) return false;
       if (q) {
-        const blob = `${s.name} ${s.campus || ''} ${s.district || ''} ${s.address || ''} ${s.note || ''}`.toLocaleLowerCase('tr');
+        const blob = `${s.name} ${s.campus || ''} ${s.district || ''} ${s.address || ''} ${s.note || ''} ${s.program || ''} ${s.kind || ''} ${schoolTypeLabel(s)}`.toLocaleLowerCase('tr');
         if (!blob.includes(q)) return false;
       }
       return true;
@@ -106,7 +135,8 @@ export function renderRadar(root, { schools, bilsem, home }) {
   function countLine(list) {
     const resmi = list.filter((s) => s.examStatus === 'resmi').length;
     const n = allSchools().filter((s) => !s.custom).length;
-    return `${list.length} okul gösteriliyor · ${n} doğrulanmış kurum · ${resmi} resmi 2027 duyurusu · uzaklıklar Mehmet Akif Mahallesi'ne kuş uçuşu`;
+    const proje = list.filter((s) => schoolTypeOf(s) === 'proje').length;
+    return `${list.length} okul gösteriliyor · ${n} doğrulanmış kurum · ${proje} MEB proje okulu · ${resmi} resmi 2027 duyurusu · uzaklıklar Mehmet Akif Mahallesi'ne kuş uçuşu`;
   }
 
   function paint() {
@@ -169,20 +199,27 @@ export function renderRadar(root, { schools, bilsem, home }) {
         }).join('')}
       </div>
 
-      <p class="sec"><span>İstanbul özel okul sınav haritası</span></p>
+      <p class="sec"><span>Özel ve MEB proje okulu haritası</span></p>
       <div class="banner">
         <p class="kicker">${escapeHtml(stu.name)} · ${stu.grade}. sınıf${place ? ' · ' + escapeHtml(place) : ''}</p>
         <h2>Çekmeköy Mehmet Akif Mahallesi'ne yakınlığa göre</h2>
-        <p>Okullar, ev adresimize (${escapeHtml(origin.label || 'Çekmeköy, Mehmet Akif Mahallesi')}, 41.0338°N 29.1806°E) en yakın kampüslerine göre kuş uçuşu sıralanır. Araç mesafesi trafiğe göre daha uzun olabilir. ${escapeHtml(stuBanner)}</p>
+        <p>Özel okullar ve 5. sınıf alan doğrulanmış MEB proje ortaokulları, ev adresimize (${escapeHtml(origin.label || 'Çekmeköy, Mehmet Akif Mahallesi')}, 41.0338°N 29.1806°E) en yakın kampüslerine göre kuş uçuşu sıralanır. Araç mesafesi trafiğe göre daha uzun olabilir. MEB proje okulları ücretsizdir; kabul sınav, yetenek değerlendirmesi veya program sınıfı sürecine göre değişir. ${escapeHtml(stuBanner)}</p>
       </div>
 
       <div class="filters radar-filters">
-        <div class="chips" id="zones" role="group" aria-label="İlçe süzgeci">
+        <div class="chips filter-row" id="zones" role="group" aria-label="İlçe süzgeci">
+          <span class="filter-label">İlçe</span>
           ${ZONES.map(([id, l]) =>
             `<button type="button" class="chip${state.zone===id?' on':''}" data-zone="${id}">${l}</button>`).join('')}
         </div>
-        <div class="chips" id="tur">
-          ${[['all','Tüm türler'],['Bursluluk','Bursluluk'],['Kabul sınavı','Kabul sınavı'],['Tanıma / görüşme','Tanıma'],['Sıra / kura','Sıra / kura']].map(([id,l]) =>
+        <div class="chips filter-row" id="school-types" role="group" aria-label="Okul türü">
+          <span class="filter-label">Okul Türü</span>
+          ${SCHOOL_TYPES.map(([id, l]) =>
+            `<button type="button" class="chip${id==='proje'?' sage':''}${state.schoolType===id?' on':''}" data-school-type="${id}">${l}</button>`).join('')}
+        </div>
+        <div class="chips filter-row" id="tur" role="group" aria-label="Kabul türü">
+          <span class="filter-label">Kabul</span>
+          ${KIND_FILTERS.map(([id,l]) =>
             `<button type="button" class="chip${state.tur===id?' on':''}" data-tur="${id}">${l}</button>`).join('')}
         </div>
         <div class="chips" id="sorts" role="group" aria-label="Sıralama">
@@ -216,12 +253,19 @@ export function renderRadar(root, { schools, bilsem, home }) {
                 <option>İki yaka</option>
               </select>
             </label>
-            <label>Tür
+            <label>Kabul türü
               <select name="kind">
                 <option>Bursluluk</option>
                 <option>Kabul sınavı</option>
+                <option>Yetenek sınavı</option>
                 <option>Tanıma / görüşme</option>
                 <option>Sıra / kura</option>
+              </select>
+            </label>
+            <label>Okul türü
+              <select name="schoolType">
+                <option value="private">Özel Okul</option>
+                <option value="proje">MEB Proje Okulu</option>
               </select>
             </label>
           </div>
@@ -234,6 +278,9 @@ export function renderRadar(root, { schools, bilsem, home }) {
 
     root.querySelectorAll('[data-zone]').forEach((b) => {
       b.onclick = () => { state.zone = b.dataset.zone; paint(); };
+    });
+    root.querySelectorAll('[data-school-type]').forEach((b) => {
+      b.onclick = () => { state.schoolType = b.dataset.schoolType; paint(); };
     });
     root.querySelectorAll('[data-tur]').forEach((b) => {
       b.onclick = () => { state.tur = b.dataset.tur; paint(); };
@@ -299,6 +346,7 @@ export function renderRadar(root, { schools, bilsem, home }) {
       homepage: form.querySelector('[name=url]').value.trim(),
       side: form.querySelector('[name=side]').value,
       kind: form.querySelector('[name=kind]').value,
+      schoolType: form.querySelector('[name=schoolType]').value === 'proje' ? 'proje' : 'private',
       cekmekoy: cek,
       zone: cek ? 'cekmekoy' : 'diger_anadolu',
       district: cek ? 'Çekmeköy' : '',
@@ -327,6 +375,7 @@ export function renderRadar(root, { schools, bilsem, home }) {
           <h3 class="serif">${escapeHtml(s.name)}</h3>
           <div class="meta">
             <span class="tag rust dist-badge">${escapeHtml(distLabel)}${s.district ? ' · ' + escapeHtml(s.district) : ''}</span>
+            <span class="tag ${schoolTypeOf(s) === 'proje' ? 'proje' : 'mute'}">${schoolTypeOf(s) === 'proje' ? 'MEB Proje Okulu' : 'Özel Okul'}</span>
             <span class="tag ${resmi ? 'official' : 'mute'}">${resmi ? 'Resmi 2027 Duyurusu Var' : 'Tipik Dönem'}</span>
             <span class="tag ${tag}">${escapeHtml(s.kind)}</span>
             ${s.cekmekoy ? '<span class="tag">Çekmeköy</span>' : ''}
@@ -340,10 +389,10 @@ export function renderRadar(root, { schools, bilsem, home }) {
         ${s.address ? `<div><b>Adres:</b> ${escapeHtml(s.address)}</div>` : ''}
         <div><b>${resmi ? 'Resmi duyuru (2027):' : 'Tipik dönem (henüz açıklanmadı):'}</b> ${escapeHtml(s.date2027)}</div>
         ${s.eligibility ? `<div><b>Kimler girebilir:</b> ${escapeHtml(s.eligibility)}</div>` : ''}
-        ${s.fee && s.fee !== 'Belirtilmedi' ? `<div><b>Ücret:</b> ${escapeHtml(s.fee)}</div>` : ''}
+        ${schoolTypeOf(s) === 'proje' ? `<div><b>Kabul:</b> Ücretsiz · MEB Proje Okulu${s.program ? ' · ' + escapeHtml(s.program) : (s.kind ? ' · ' + escapeHtml(s.kind) : '')}</div>` : (s.fee && s.fee !== 'Belirtilmedi' ? `<div><b>Ücret:</b> ${escapeHtml(s.fee)}</div>` : '')}
         <div><b>${escapeHtml(getActiveStudent().name)} için (${getActiveStudent().targetExamYear || 'hedef yıl girilmedi'}):</b> ${escapeHtml(s.selim)}</div>
         <div>${escapeHtml(s.note || '')}</div>
-        ${s.url ? `<div class="school-links"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${resmi ? 'Resmi sınav / kayıt sayfası' : 'Resmi sayfa'}</a>${s.applyUrl && s.applyUrl !== s.url ? ` · <a href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener">Başvuru</a>` : ''}${s.source ? ` · <a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">Haber kaynağı</a>` : ''}${s.homepage && s.homepage !== s.url ? ` · <a href="${escapeHtml(s.homepage)}" target="_blank" rel="noopener">Ana sayfa</a>` : ''}</div>` : ''}
+        ${s.url ? `<div class="school-links"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${resmi ? 'Resmi sınav / kayıt sayfası' : 'Resmi sayfa'}</a>${s.applyUrl && s.applyUrl !== s.url ? ` · <a href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener">Başvuru</a>` : ''}${s.source ? ` · <a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">${schoolTypeOf(s)==='proje' ? 'Resmi liste / kılavuz' : 'Haber kaynağı'}</a>` : ''}${s.homepage && s.homepage !== s.url ? ` · <a href="${escapeHtml(s.homepage)}" target="_blank" rel="noopener">Ana sayfa</a>` : ''}</div>` : ''}
       </div>
       <div class="tools">
         <select class="status" data-id="${escapeHtml(s.id)}" aria-label="Başvuru durumu">${opts}</select>

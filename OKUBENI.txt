@@ -12,6 +12,7 @@ Veriler bu bilgisayarın tarayıcısında, öğrenci profiline göre
 saklanır; bir sunucuya gönderilmez.
 
 Sınav Radarı, Çekmeköy Mehmet Akif Mahallesi'ne kuş uçuşu
-uzaklığına göre sıralanır. 2027 tarihleri yalnızca resmi
-duyurusu olan okullarda "Resmi 2027 Duyurusu Var" rozeti
-taşır; uydurma tarih yazılmaz.
+uzaklığına göre sıralanır. Listede özel okullar ve doğrulanmış
+MEB proje ortaokulları vardır; tür süzgeciyle ayrılabilir.
+2027 tarihleri yalnızca resmi duyurusu olan okullarda
+"Resmi 2027 Duyurusu Var" rozeti taşır; uydurma tarih yazılmaz.
