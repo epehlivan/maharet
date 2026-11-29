@@ -5,6 +5,7 @@ import { renderRadar } from './radar.js';
 import { renderPanel } from './panel.js';
 import { renderOgrenme } from './ogrenme.js';
 import { renderProfileSwitcher } from './profiles.js';
+import { initTheme } from './theme.js';
 
 async function loadJSON(path) {
   const res = await fetch(path);
@@ -37,6 +38,7 @@ function setHash(route) {
 }
 
 export async function boot() {
+  initTheme();
   applyBrand();
   const [schoolsRaw, bilsem] = await Promise.all([
     loadJSON('data/schools.json'),
@@ -70,6 +72,7 @@ export async function boot() {
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     document.querySelector('.page')?.classList.toggle('wide', id === 'ogrenme');
+    document.querySelector('.site-head')?.classList.toggle('wide', id === 'ogrenme');
   }
 
   function openLobby() {

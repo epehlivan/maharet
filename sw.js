@@ -1,4 +1,4 @@
-const CACHE = 'rakim-v4';
+const CACHE = 'rakim-v5';
 const PRECACHE = [
   './',
   './index.html',
@@ -14,11 +14,20 @@ const PRECACHE = [
   './js/radar.js',
   './js/panel.js',
   './js/app.js',
+  './js/theme.js',
   './data/schools.json',
   './data/bilsem.json',
   './manifest.webmanifest',
   './static/favicon.svg',
   './static/vendor/fonts/fonts.css',
+  './static/vendor/fonts/files/newsreader-cY9AfjOCX1hbuyalUrK4397yjA.woff2',
+  './static/vendor/fonts/files/newsreader-cY9AfjOCX1hbuyalUrK439DyjJBG.woff2',
+  './static/vendor/fonts/files/newsreader-cY9CfjOCX1hbuyalUrK439vCjohC.woff2',
+  './static/vendor/fonts/files/newsreader-cY9CfjOCX1hbuyalUrK439vCgIhCFpY.woff2',
+  './static/vendor/fonts/files/plus-jakarta-sans-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2',
+  './static/vendor/fonts/files/plus-jakarta-sans-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2',
+  './static/vendor/fonts/files/plus-jakarta-sans-LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4y6qhA.woff2',
+  './static/vendor/fonts/files/plus-jakarta-sans-LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4yCqhMva.woff2',
 ];
 
 self.addEventListener('install', (event) => {

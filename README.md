@@ -1,6 +1,6 @@
 # Rakım
 
-1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, [Dışarıda](https://disarida.net) ile aynıdır: sıcak kâğıt paleti, kendi barındırılan *Cormorant Garamond* ve *Inter* yazıtipleri, çift çerçeveli parşömen kartlar, pas rengi kickler ve `◆ ◆ ◆` ayırıcılar.
+1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, Sekiz Durak (Kur’an-ı Kerim) projesindeki okuma temasıyla aynıdır: krem kâğıt paleti, zümrüt ve kehribar vurgu, kendi barındırılan *Newsreader* ve *Plus Jakarta Sans* yazıtipleri, yumuşak gölgeli yuvarlak kartlar ve yapışkan bulanık üst çubuk. Üst çubuktan **Aydınlık**, **Kâğıt** ve **Gece** temaları seçilir (`rakim:theme`; öğrenci verisi `rakim:db` anahtarından ayrı durur).
 
 Pilot öğrenci **Selim (3. sınıf · Çekmeköy, İstanbul)** ile açılır; aynı kabuk birden fazla öğrenci profilini taşır ve ileride herkese açılacak şekilde kurulmuştur.
 
@@ -73,19 +73,20 @@ GitHub Pages kullanırsanız kökü `/` (veya `docs/`) yapın; depoda `.nojekyll
 index.html                 # uygulama kabuğu (4 sekme)
 manifest.webmanifest       # PWA
 sw.js                      # çevrimdışı kabuk + yazıtipleri
-css/styles.css             # Dışarıda ile aynı jetonlar + öğrenme ızgarası
+css/styles.css             # Sekiz Durak teması (Aydınlık / Kâğıt / Gece) + öğrenme ızgarası
 js/brand.js                # marka adı, kicker, slogan, rehber adı
 js/store.js                # çok öğrencili localStorage şeması
 js/curriculum.js           # 1–8. sınıf ünite/konu haritası ve merak alanları
 js/ogrenme.js, profiles.js, icons.js
 js/app.js                  # yönlendirme
+js/theme.js                # Aydınlık / Kâğıt / Gece okuma teması
 js/studyo.js, games.js     # stüdyo ve oyunlar
 js/radar.js, panel.js
 data/schools.json          # 20 okul, resmi bağlantılar
 data/bilsem.json           # resmi takvim
 data/radar-sources.json    # izlenecek sayfalar
 scripts/check-radar.mjs
-static/vendor/fonts/       # Cormorant Garamond + Inter (latin ve latin-ext, çevrimdışı ğüşıİöç)
+static/vendor/fonts/       # Newsreader + Plus Jakarta Sans (latin ve latin-ext, çevrimdışı ğüşıİöç)
 screenshots/               # güncel arayüz görüntüleri
 ```
 

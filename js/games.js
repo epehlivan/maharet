@@ -38,14 +38,25 @@ export const DIFFS = [
   { id: 'zor', label: 'Zor' },
 ];
 
-const PALETTE = {
-  rust: '#b0502a',
-  sage: '#4f6d5a',
-  ochre: '#c08a3e',
-  slate: '#4a5f75',
-  berry: '#8e4456',
-  ink: '#2c241d',
-};
+function readToken(name, fallback) {
+  if (typeof document === 'undefined') return fallback;
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
+function PALETTE_MAP() {
+  return {
+    rust: readToken('--emerald', '#0e5f45'),
+    sage: readToken('--slate', '#3d5a73'),
+    ochre: readToken('--amber', '#b07a1a'),
+    slate: readToken('--ink-soft', '#3f3a34'),
+    berry: readToken('--berry', '#8e4456'),
+    ink: readToken('--ink', '#1c1917'),
+  };
+}
+const PALETTE = new Proxy({}, {
+  get(_t, key) { return PALETTE_MAP()[key]; },
+});
 const SHAPES = ['circle', 'square', 'triangle', 'diamond'];
 const COLORS = ['rust', 'sage', 'ochre', 'slate'];
 const FILLS = ['empty', 'solid', 'hatch'];

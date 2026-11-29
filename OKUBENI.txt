@@ -11,6 +11,8 @@ açılan siyah pencerede Ctrl+C tuşlarına basın.
 Veriler bu bilgisayarın tarayıcısında, öğrenci profiline göre
 saklanır; bir sunucuya gönderilmez.
 
+Üst çubuktan Aydınlık, Kâğıt veya Gece okuma teması seçilebilir.
+
 Sınav Radarı, Çekmeköy Mehmet Akif Mahallesi'ne kuş uçuşu
 uzaklığına göre sıralanır. Listede özel okullar ve doğrulanmış
 MEB proje ortaokulları vardır; tür süzgeciyle ayrılabilir.

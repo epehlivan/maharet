@@ -19,14 +19,14 @@ function rehberSVG(state = 'idle') {
   return `<div class="rehber-orb ${state}" aria-hidden="true">
     <span class="ring r1"></span><span class="ring r2"></span>
     <svg viewBox="0 0 160 160" width="160" height="160">
-      <circle cx="80" cy="80" r="74" fill="#faf4e8" stroke="#cdbda3" stroke-width="2"/>
-      <circle cx="80" cy="80" r="66" fill="none" stroke="#d9ccb6" stroke-width="1"/>
-      <path d="M28 112 L58 72 L80 94 L108 52 L132 112 Z" fill="none" stroke="#b0502a" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="108" cy="48" r="4" fill="#b0502a"/>
-      <path d="M62 78c6-10 16-16 26-14 8 2 14 9 16 18" fill="none" stroke="#2c241d" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M70 92c8 8 20 8 28 0" fill="none" stroke="#2c241d" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="74" cy="80" r="2" fill="#2c241d"/>
-      <circle cx="96" cy="80" r="2" fill="#2c241d"/>
+      <circle cx="80" cy="80" r="74" fill="var(--bg-elev)" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="80" cy="80" r="66" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <path d="M28 112 L58 72 L80 94 L108 52 L132 112 Z" fill="none" stroke="var(--emerald)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="108" cy="48" r="4" fill="var(--amber)"/>
+      <path d="M62 78c6-10 16-16 26-14 8 2 14 9 16 18" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M70 92c8 8 20 8 28 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="74" cy="80" r="2" fill="var(--ink)"/>
+      <circle cx="96" cy="80" r="2" fill="var(--ink)"/>
     </svg>
   </div>`;
 }
