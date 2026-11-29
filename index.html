@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selim’in Stüdyosu — Öğrenme ve Sınav Platformu</title>
-<meta name="description" content="BİLSEM çalışma stüdyosu, İstanbul özel okul sınav radarı ve ebeveyn paneli. 3. sınıf hazırlığı, bu tarayıcıda kalır.">
+<title>Rakım — Öğrenme ve Sınav Platformu</title>
+<meta name="description" content="1–8. sınıf öğrenme süreci, BİLSEM stüdyosu, özel okul sınav radarı ve ebeveyn paneli. Kayıtlar bu tarayıcıda, öğrenci profiline göre saklanır.">
 <meta name="theme-color" content="#b0502a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Stüdyo">
+<meta name="apple-mobile-web-app-title" content="Rakım">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="static/apple-touch-icon.png">
@@ -20,23 +20,26 @@
   <div class="page">
     <header class="mast">
       <p class="kicker" data-brand="kicker">Öğrenme ve Sınav Platformu</p>
-      <h1 class="ptitle" data-brand="name">Selim’in Stüdyosu</h1>
-      <p class="psub" data-brand="tagline">3. sınıf · BİLSEM ve özel okul hazırlığı</p>
+      <h1 class="ptitle" data-brand="name">Rakım</h1>
+      <p class="psub" data-brand="tagline">1–8. sınıf · Öğrenme, BİLSEM ve özel okul hazırlığı</p>
       <div class="diam" aria-hidden="true">◆ ◆ ◆</div>
+      <div id="profile-slot" class="profile-slot"></div>
       <nav class="tabs" role="tablist" aria-label="Bölümler">
-        <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="studyo">BİLSEM Stüdyosu</button>
+        <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="ogrenme">Öğrenme Süreci</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="studyo">BİLSEM Stüdyosu</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="radar">Sınav Radarı</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="panel">Ebeveyn Paneli</button>
       </nav>
     </header>
     <main>
-      <section id="view-studyo" class="view" role="tabpanel" aria-label="BİLSEM Stüdyosu"></section>
+      <section id="view-ogrenme" class="view" role="tabpanel" aria-label="Öğrenme Süreci"></section>
+      <section id="view-studyo" class="view" role="tabpanel" aria-label="BİLSEM Stüdyosu" hidden></section>
       <section id="view-radar" class="view" role="tabpanel" aria-label="Sınav Radarı" hidden></section>
       <section id="view-panel" class="view" role="tabpanel" aria-label="Ebeveyn Paneli" hidden></section>
     </main>
     <footer class="foot">
       <div class="diam" aria-hidden="true">◆ ◆ ◆</div>
-      <p>Çalışma kayıtları bu cihazın tarayıcısında saklanır. Sınav tarihleri resmi kaynaklardan alınır; uydurma tarih yazılmaz.</p>
+      <p>Çalışma kayıtları bu cihazın tarayıcısında, seçili öğrenci profiline göre saklanır. Sınav tarihleri resmi kaynaklardan alınır; uydurma tarih yazılmaz.</p>
       <p>Marka adı <code>js/brand.js</code> dosyasından tek satırda değişir.</p>
     </footer>
   </div>

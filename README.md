@@ -1,26 +1,28 @@
-# Selim’in Stüdyosu
+# Rakım
 
-Selim (3. sınıf, 8 yaş) için BİLSEM çalışma stüdyosu, Ertuğrul için İstanbul özel okul sınav radarı ve ebeveyn paneli.
+1–8. sınıf için öğrenme, BİLSEM ve özel okul hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, [Dışarıda](https://disarida.net) ile aynıdır: sıcak kâğıt paleti, kendi barındırılan *Cormorant Garamond* ve *Inter* yazıtipleri, çift çerçeveli parşömen kartlar, pas rengi kickler ve `◆ ◆ ◆` ayırıcılar.
 
-Faz 1 — tarayıcıda çalışan, derleme adımı olmayan statik bir web uygulamasıdır. Görsel dil, [Dışarıda](https://disarida.net) ile aynıdır: sıcak kâğıt paleti, kendi barındırılan *Cormorant Garamond* ve *Inter* yazıtipleri, çift çerçeveli parşömen kartlar, pas rengi kickler ve `◆ ◆ ◆` ayırıcılar.
+Pilot öğrenci **Selim (3. sınıf · Çekmeköy, İstanbul)** ile açılır; aynı kabuk birden fazla öğrenci profilini taşır ve ileride herkese açılacak şekilde kurulmuştur.
 
 Marka adı henüz kesinleşmediği için tek bir dosyadan değişir:
 
 ```js
 // js/brand.js
 export const brand = {
-  name: "Selim’in Stüdyosu",
-  // ...
+  name: "Rakım",
+  kicker: "Öğrenme ve Sınav Platformu",
+  tagline: "1–8. sınıf · Öğrenme, BİLSEM ve özel okul hazırlığı",
 };
 ```
 
 ## Ne var?
 
-1. **BİLSEM Stüdyosu** — dört oynanabilir bilişsel oyun (Görsel Matris, Hafıza Dizisi, Dikkat & Fark, Mantık & Şifre), üç zorluk, ipucu, günlük 20 dakika hedefi, seri ve rozetler. Seanslar `localStorage` içinde kalır.
-2. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi ve kontrol listesi; İstanbul'dan doğrulanmış 20 okul (filtre, favori, durum, not, okul ekleme). 2027 kış sınavlarının şu an 4. sınıfta olanlar için olduğu, Selim'in kendi penceresinin 2027–2028 (tipik Ocak–Mart 2028) olduğu açıkça belirtilir. Uydurma tarih yazılmaz.
-3. **Ebeveyn Paneli** — bugünkü süre, seri, doğruluk, dört alan özeti, sade Türkçe odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla».
+1. **Öğrenme Süreci** (varsayılan sekme) — sınıf seçici (1–8), okul dersleri ve merak alanları, MEB’e yaslanan ünite/konu kartları (özellikle 3. ve 4. sınıf zengin), kısa özet + örnek + pekiştirme soruları, özel konu ekleme (Anlat), ödev yardımı (Faz 1 yerel deneme kipi), Rehber (sesli anlat / sesli cevap, Web Speech API, `tr-TR`).
+2. **BİLSEM Stüdyosu** — dört oynanabilir bilişsel oyun (Görsel Matris, Hafıza Dizisi, Dikkat & Fark, Mantık & Şifre), üç zorluk, ipucu, günlük 20 dakika hedefi, seri ve rozetler.
+3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi ve kontrol listesi; İstanbul’dan doğrulanmış 20 okul (filtre, favori, durum, not, okul ekleme). 2027 kış sınavlarının şu an 4. sınıfta olanlar için olduğu açıkça belirtilir; öğrencinin hedef yılı profilinden okunur. Uydurma tarih yazılmaz.
+4. **Ebeveyn Paneli** — seçili öğrencinin MEB konu tamamlama özeti, BİLSEM’in dört bilişsel alanı, odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla» yalnızca aktif profili etkiler.
 
-Çocuk verisi bir sunucuya gitmez; her şey bu cihazın tarayıcısında durur.
+Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`rakim:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.
 
 ## Yerelde çalıştırma
 
@@ -41,20 +43,20 @@ npm run radar              # raporu JSON olarak yazar, önbelleği değiştirmez
 npm run radar:write        # data/radar-cache.json günceller (git'e eklenmez)
 ```
 
-Bu betik resmi sayfaları çeker, görünür metni hash'ler ve önceki özetle karşılaştırır. Cloudflare Worker veya GitHub Actions cron ile aynı dosya kullanılabilir.
+Bu betik resmi sayfaları çeker, görünür metni hash’ler ve önceki özetle karşılaştırır. Cloudflare Worker veya GitHub Actions cron ile aynı dosya kullanılabilir.
 
-## GitHub'a itmek ve domaine almak
+## GitHub’a itmek ve domaine almak
 
 Depo kökü bu klasördür (`index.html` kökte olmalıdır). Cloudflare Pages, GitHub Pages veya Vercel için yapılandırma:
 
 - **Çerçeve ön ayarı:** None / statik
 - **Derleme komutu:** boş bırakın
 - **Çıktı dizini:** `/` (klasörün kendisi)
-- Özel alan adı Dışarıda'daki gibi kökte bağlanır (`disarida.net` örneği).
+- Özel alan adı Dışarıda’daki gibi kökte bağlanır (`disarida.net` örneği).
 
 Cloudflare Pages örneği:
 
-1. Bu klasörü GitHub'a itin.
+1. Bu klasörü GitHub’a itin.
 2. [Cloudflare Pages](https://pages.cloudflare.com/) içinde depo seçin.
 3. Derleme komutunu boş, çıktı dizinini boş/`/` bırakın.
 4. Özel alanı bağlayın (DNS: CNAME veya A/AAAA, Cloudflare rehberindeki gibi).
@@ -64,19 +66,23 @@ GitHub Pages kullanırsanız kökü `/` (veya `docs/`) yapın; depoda `.nojekyll
 ## Klasör yapısı
 
 ```
-index.html                 # uygulama kabuğu
+index.html                 # uygulama kabuğu (4 sekme)
 manifest.webmanifest       # PWA
 sw.js                      # çevrimdışı kabuk + yazıtipleri
-css/styles.css             # Dışarıda ile aynı jetonlar
-js/brand.js                # marka adı
-js/app.js                  # üç sekme, yönlendirme
+css/styles.css             # Dışarıda ile aynı jetonlar + öğrenme ızgarası
+js/brand.js                # marka adı, kicker, slogan, rehber adı
+js/store.js                # çok öğrencili localStorage şeması
+js/curriculum.js           # 1–8. sınıf ünite/konu haritası ve merak alanları
+js/ogrenme.js, profiles.js, icons.js
+js/app.js                  # yönlendirme
 js/studyo.js, games.js     # stüdyo ve oyunlar
-js/radar.js, panel.js, store.js
+js/radar.js, panel.js
 data/schools.json          # 20 okul, resmi bağlantılar
 data/bilsem.json           # resmi takvim
 data/radar-sources.json    # izlenecek sayfalar
 scripts/check-radar.mjs
 static/vendor/fonts/       # Cormorant Garamond + Inter (latin ve latin-ext, çevrimdışı ğüşıİöç)
+screenshots/               # güncel arayüz görüntüleri
 ```
 
 ## Kaynaklar

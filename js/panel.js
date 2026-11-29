@@ -1,9 +1,9 @@
 
-import { brand } from './brand.js';
 import {
-  stats, loadSample, resetAll, getBadges, BADGES, formatDate, formatRange,
-  daysUntil, getSchoolState, getCustomSchools, getSessions,
+  stats, loadSample, resetAll, formatDate, formatRange,
+  daysUntil, getSessions, getActiveStudent, allTopicCompletion,
 } from './store.js';
+import { subjectsForGrade, allTopicIds } from './curriculum.js';
 import { GAMES } from './games.js';
 
 const AREA_BAR = { matris: '', hafiza: 'slate', dikkat: 'ochre', mantik: 'sage' };
@@ -15,20 +15,21 @@ function escapeHtml(s) {
 }
 
 function recommend(s) {
+  const name = (s.student && s.student.name) || getActiveStudent().name;
   const entries = Object.entries(s.byArea);
   const played = entries.filter(([, a]) => a.total > 0);
   if (s.sessions.length === 0) {
-    return `${brand.childName} henüz stüdyoda bir seans tamamlamadı. Bugün dört alandan biriyle, örneğin Görsel Matris ile, sakin 10 dakikalık bir başlangıç yeterli. Günlük hedef ${s.goal} dakika.`;
+    return `${name} henüz stüdyoda bir seans tamamlamadı. Bugün dört alandan biriyle, örneğin Görsel Matris ile, sakin 10 dakikalık bir başlangıç yeterli. Günlük hedef ${s.goal} dakika.`;
   }
   if (s.todayMin < s.goal && s.streak === 0) {
-    return `Seri durmuş görünüyor. ${brand.childName} için bugün kısa bir seans — beş-on dakika bile — ritmi geri getirir. Zorlamadan, sevdiği bir oyunla başlayın.`;
+    return `Seri durmuş görünüyor. ${name} için bugün kısa bir seans — beş-on dakika bile — ritmi geri getirir. Zorlamadan, sevdiği bir oyunla başlayın.`;
   }
   if (played.length) {
     played.sort((a, b) => a[1].accuracy - b[1].accuracy || a[1].total - b[1].total);
     const [id, area] = played[0];
     const game = GAMES.find((g) => g.id === id);
     if (area.accuracy < 70 && area.total >= 4) {
-      return `${brand.childName} bu dönemde en çok ${game.title} (${game.area.toLocaleLowerCase('tr')}) alanında zorlanıyor; doğruluk yüzde ${area.accuracy}. Bundan sonraki birkaç günde bu oyunu kolay veya orta seviyede, kısa turlarla tekrarlamak iyi olur. Yanlışlar normal: önemli olan sakin tekrar.`;
+      return `${name} bu dönemde en çok ${game.title} (${game.area.toLocaleLowerCase('tr')}) alanında zorlanıyor; doğruluk yüzde ${area.accuracy}. Bundan sonraki birkaç günde bu oyunu kolay veya orta seviyede, kısa turlarla tekrarlamak iyi olur. Yanlışlar normal: önemli olan sakin tekrar.`;
     }
     if (s.todayMin < s.goal) {
       const left = Math.max(1, Math.round((s.goal - s.todayMin) * 10) / 10);
@@ -38,7 +39,7 @@ function recommend(s) {
   if (s.streak >= 3 && s.accuracy >= 75) {
     return `Güzel bir ritim var: ${s.streak} günlük seri ve genel doğruluk yüzde ${s.accuracy}. Temponun bozulmaması için süreyi uzatmak zorunda değilsiniz; kısa, düzenli seanslar yeterli.`;
   }
-  return `Çalışma dengeli görünüyor. ${brand.childName} dört alanı da zaman zaman görsün; bir günde tek oyuna kilitlenmek yerine kısa turlarla dolaşmak BİLSEM hazırlığı için daha uygun.`;
+  return `Çalışma dengeli görünüyor. ${name} dört alanı da zaman zaman görsün; bir günde tek oyuna kilitlenmek yerine kısa turlarla dolaşmak BİLSEM hazırlığı için daha uygun.`;
 }
 
 function upcoming(bilsem, schools) {
@@ -63,7 +64,7 @@ function upcoming(bilsem, schools) {
   ];
   for (const x of dated) {
     items.push({
-      name: x.label + ' — Selim’in sınavı 2028’dedir',
+      name: x.label + ' — bu, şu an 4. sınıfta olanlar için örnek yıldır',
       when: x.when,
       sort: 800,
     });
@@ -75,6 +76,18 @@ function upcoming(bilsem, schools) {
 export function renderPanel(root, { schools, bilsem, onChange }) {
   function paint() {
     const s = stats();
+    const stu = s.student || getActiveStudent();
+    const stuLine = `${stu.name} · ${stu.grade}. sınıf` + (stu.district || stu.city ? ` · ${[stu.district, stu.city].filter(Boolean).join(', ')}` : '');
+    const mebBars = subjectsForGrade(stu.grade).map((sub) => {
+      const ids = allTopicIds(stu.grade, sub.id);
+      const done = ids.filter((k) => allTopicCompletion().keys.includes(k)).length;
+      const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+      return `<div class="area">
+        <div class="n">${escapeHtml(sub.name)}</div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        <div class="pct">${ids.length ? done + '/' + ids.length : '—'}</div>
+      </div>`;
+    }).join('') || '<p class="tiny">Bu sınıf için ders listesi yok.</p>';
     const gameTitle = (id) => (GAMES.find((g) => g.id === id) || { title: id }).title;
     const recent = getSessions().slice().reverse().slice(0, 8);
     const dl = upcoming(bilsem, schools);
@@ -98,7 +111,16 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
         </div>
       </div>
 
-      <p class="sec"><span>Dört bilişsel alan</span></p>
+      <p class="sec"><span>Öğrenme süreci · MEB konu tamamlama</span></p>
+      <div class="card meb-mini">
+        <p class="tiny">${escapeHtml(stuLine)}</p>
+        <div class="areas" style="margin-top:10px">
+          ${mebBars}
+        </div>
+        <p class="tiny">Toplam tamamlanan konu: <b>${s.topicsDone || 0}</b></p>
+      </div>
+
+      <p class="sec"><span>BİLSEM bilişsel alanlar</span></p>
       <div class="card">
         <div class="areas">
           ${GAMES.map((g) => {
@@ -141,7 +163,7 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
             <div class="deadlines">
               ${dl.map((d) => `<div class="dl"><div class="nm">${escapeHtml(d.name)}</div><div class="when">${escapeHtml(d.when)}</div></div>`).join('')}
             </div>
-            <p class="tiny" style="margin-top:12px">Okul tarihleri 2027 örnek yılına aittir ve şu an 4. sınıfta olanlar içindir. ${brand.childName} için asıl pencere 2028’dir.</p>
+            <p class="tiny" style="margin-top:12px">Okul tarihleri 2027 örnek yılına aittir ve şu an 4. sınıfta olanlar içindir. ${escapeHtml(stu.name)} için hedef dönem ${stu.targetExamYear || 'henüz girilmedi'}.</p>
           </div>
         </div>
       </div>
@@ -150,7 +172,7 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
         <button type="button" class="btn" id="sample">Örnek veri yükle</button>
         <button type="button" class="btn danger" id="reset">Verileri sıfırla</button>
       </div>
-      <p class="tiny">Tüm çalışma kayıtları yalnızca bu tarayıcının yerel deposunda durur; bir sunucuya gönderilmez.</p>
+      <p class="tiny">Örnek veri ve sıfırlama yalnızca seçili öğrenci profilini etkiler. Kayıtlar bu tarayıcının yerel deposunda durur; bir sunucuya gönderilmez.</p>
     `;
     root.querySelector('#sample').onclick = () => {
       loadSample();
@@ -162,8 +184,8 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
       wrap.className = 'dlg-wrap';
       wrap.innerHTML = `<div class="dlg" role="dialog" aria-labelledby="dlg-t">
         <p class="kicker">Dikkat</p>
-        <h2 id="dlg-t">Tüm veriler silinsin mi?</h2>
-        <p>Seanslar, rozetler, favori okullar, notlar ve BİLSEM kontrol listesi bu tarayıcıdan kalkar. Bu işlem geri alınamaz.</p>
+        <h2 id="dlg-t">Bu öğrencinin verileri silinsin mi?</h2>
+        <p>Seçili öğrencinin seansları, konu ilerleme kayıtları, rozetleri, favori okulları, notları ve BİLSEM kontrol listesi bu tarayıcıdan kalkar. Diğer öğrenci profilleri durur. Bu işlem geri alınamaz.</p>
         <div class="row">
           <button type="button" class="btn" id="no">Vazgeç</button>
           <button type="button" class="btn primary" id="yes">Verileri sıfırla</button>

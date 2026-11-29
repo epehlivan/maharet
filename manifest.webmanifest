@@ -1,7 +1,7 @@
 {
-  "name": "Selim’in Stüdyosu",
-  "short_name": "Stüdyo",
-  "description": "BİLSEM çalışma stüdyosu, İstanbul özel okul sınav radarı ve ebeveyn paneli.",
+  "name": "Rakım — Öğrenme ve Sınav Platformu",
+  "short_name": "Rakım",
+  "description": "1–8. sınıf öğrenme süreci, BİLSEM stüdyosu, özel okul sınav radarı ve ebeveyn paneli.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,19 +1,49 @@
-
 import { brand } from './brand.js';
 
-const PREFIX = 'selim-studyo:';
-const KEYS = {
-  sessions: PREFIX + 'sessions',
-  streak: PREFIX + 'streak',
-  daily: PREFIX + 'daily',
-  badges: PREFIX + 'badges',
-  schools: PREFIX + 'schools',
-  customSchools: PREFIX + 'custom-schools',
-  checklist: PREFIX + 'bilsem-checklist',
-  filters: PREFIX + 'radar-filters',
+const DB_KEY = 'rakim:db';
+const LEGACY = 'selim-studyo:';
+export const CHANGE_EVENT = 'rakim:change';
+
+const PILOT = {
+  id: 'stu-selim',
+  name: 'Selim',
+  grade: 3,
+  city: 'İstanbul',
+  district: 'Çekmeköy',
+  bilsem: true,
+  targetExamYear: 2028,
+  createdAt: '2026-11-29T00:00:00.000Z',
+  pilot: true,
 };
 
-function read(key, fallback) {
+function emptyStudentSlice() {
+  return {
+    sessions: [],
+    daily: {},
+    streak: { lastDate: null, days: 0 },
+    badges: {},
+    topics: {},
+    customTopics: [],
+    radar: { schools: {}, customSchools: [], checklist: {} },
+  };
+}
+
+function emptyDb() {
+  return {
+    version: 2,
+    activeStudentId: PILOT.id,
+    students: [structuredClone(PILOT)],
+    sessionsByStudent: {},
+    dailyByStudent: {},
+    streakByStudent: {},
+    badgesByStudent: {},
+    topicsByStudent: {},
+    customTopicsByStudent: {},
+    radarByStudent: {},
+  };
+}
+
+function readRaw(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : fallback;
@@ -21,9 +51,139 @@ function read(key, fallback) {
     return fallback;
   }
 }
-function write(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+
+function ensureSlice(db, id) {
+  if (!db.sessionsByStudent[id]) db.sessionsByStudent[id] = [];
+  if (!db.dailyByStudent[id]) db.dailyByStudent[id] = {};
+  if (!db.streakByStudent[id]) db.streakByStudent[id] = { lastDate: null, days: 0 };
+  if (!db.badgesByStudent[id]) db.badgesByStudent[id] = {};
+  if (!db.topicsByStudent[id]) db.topicsByStudent[id] = {};
+  if (!db.customTopicsByStudent[id]) db.customTopicsByStudent[id] = [];
+  if (!db.radarByStudent[id]) db.radarByStudent[id] = { schools: {}, customSchools: [], checklist: {} };
 }
+
+function migrateLegacy(db) {
+  const sessions = readRaw(LEGACY + 'sessions', null);
+  if (!sessions && !readRaw(LEGACY + 'schools', null) && !readRaw(LEGACY + 'daily', null)) return db;
+  const id = PILOT.id;
+  ensureSlice(db, id);
+  if (sessions && !db.sessionsByStudent[id].length) db.sessionsByStudent[id] = sessions;
+  const daily = readRaw(LEGACY + 'daily', null);
+  if (daily && !Object.keys(db.dailyByStudent[id]).length) db.dailyByStudent[id] = daily;
+  const streak = readRaw(LEGACY + 'streak', null);
+  if (streak) db.streakByStudent[id] = streak;
+  const badges = readRaw(LEGACY + 'badges', null);
+  if (badges) db.badgesByStudent[id] = badges;
+  const schools = readRaw(LEGACY + 'schools', null);
+  if (schools) db.radarByStudent[id].schools = schools;
+  const custom = readRaw(LEGACY + 'custom-schools', null);
+  if (custom) db.radarByStudent[id].customSchools = custom;
+  const checklist = readRaw(LEGACY + 'bilsem-checklist', null);
+  if (checklist) db.radarByStudent[id].checklist = checklist;
+  db._migratedLegacy = true;
+  return db;
+}
+
+let _db = null;
+
+function loadDb() {
+  if (_db) return _db;
+  let db = readRaw(DB_KEY, null);
+  if (!db || db.version !== 2) {
+    db = emptyDb();
+    db = migrateLegacy(db);
+    persist(db, false);
+  }
+  if (!Array.isArray(db.students) || !db.students.length) {
+    db.students = [structuredClone(PILOT)];
+    db.activeStudentId = PILOT.id;
+  }
+  if (!db.students.some((s) => s.id === db.activeStudentId)) {
+    db.activeStudentId = db.students[0].id;
+  }
+  for (const s of db.students) ensureSlice(db, s.id);
+  _db = db;
+  return _db;
+}
+
+function persist(db, emitEvent = true) {
+  _db = db;
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+  if (emitEvent && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: { studentId: db.activeStudentId } }));
+  }
+}
+
+function db() { return loadDb(); }
+
+export function getActiveId() {
+  return loadDb().activeStudentId;
+}
+
+export function getStudents() {
+  return loadDb().students.slice();
+}
+
+export function getActiveStudent() {
+  const d = loadDb();
+  return d.students.find((s) => s.id === d.activeStudentId) || d.students[0];
+}
+
+export function setActiveStudent(id) {
+  const d = loadDb();
+  if (!d.students.some((s) => s.id === id)) return getActiveStudent();
+  d.activeStudentId = id;
+  ensureSlice(d, id);
+  persist(d);
+  return getActiveStudent();
+}
+
+export function addStudent(fields) {
+  const d = loadDb();
+  const student = {
+    id: 'stu-' + Date.now().toString(36),
+    name: String(fields.name || '').trim() || 'Öğrenci',
+    grade: clampGrade(fields.grade),
+    city: String(fields.city || '').trim(),
+    district: String(fields.district || '').trim(),
+    bilsem: Boolean(fields.bilsem),
+    targetExamYear: Number(fields.targetExamYear) || defaultExamYear(clampGrade(fields.grade)),
+    createdAt: new Date().toISOString(),
+    pilot: false,
+  };
+  d.students.push(student);
+  ensureSlice(d, student.id);
+  d.activeStudentId = student.id;
+  persist(d);
+  return student;
+}
+
+export function updateStudent(id, patch) {
+  const d = loadDb();
+  const i = d.students.findIndex((s) => s.id === id);
+  if (i < 0) return null;
+  const next = { ...d.students[i], ...patch };
+  if (patch.grade != null) next.grade = clampGrade(patch.grade);
+  d.students[i] = next;
+  persist(d);
+  return next;
+}
+
+export function clampGrade(g) {
+  const n = Number(g);
+  if (!Number.isFinite(n)) return 3;
+  return Math.min(8, Math.max(1, Math.round(n)));
+}
+
+export function defaultExamYear(grade) {
+  const y = new Date().getFullYear();
+  const month = new Date().getMonth();
+  const schoolStart = month >= 8 ? y : y - 1;
+  const yearsUntilGrade4 = Math.max(0, 4 - grade);
+  return schoolStart + yearsUntilGrade4 + 1;
+}
+
+const examYearFor = defaultExamYear;
 
 export function todayISO(d = new Date()) {
   const y = d.getFullYear();
@@ -70,41 +230,56 @@ export function daysUntil(isoEnd, isoStart) {
   return { toStart, toEnd, ongoing: toStart <= 0 && toEnd >= 0, past: toEnd < 0 };
 }
 
+function sid() { return getActiveId(); }
+
 export function getSessions() {
-  return read(KEYS.sessions, []);
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.sessionsByStudent[sid()] || [];
 }
 
 export function addSession(session) {
-  const sessions = getSessions();
-  sessions.push(session);
-  write(KEYS.sessions, sessions);
-  addDailyMinutes(session.durationSec);
-  updateStreak(session.endedAt || session.startedAt);
-  const unlocked = unlockBadges();
-  return { sessions, unlocked };
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  d.sessionsByStudent[id].push(session);
+  addDailyMinutes(session.durationSec, todayISO(new Date(session.endedAt || session.startedAt || Date.now())), false);
+  updateStreak(session.endedAt || session.startedAt, false);
+  const unlocked = unlockBadges(false);
+  persist(d);
+  return { sessions: d.sessionsByStudent[id], unlocked };
 }
 
 export function getDaily(date = todayISO()) {
-  const daily = read(KEYS.daily, {});
-  return daily[date] || { date, minutes: 0 };
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  return d.dailyByStudent[id][date] || { date, minutes: 0 };
 }
 
-export function addDailyMinutes(durationSec, date = todayISO()) {
-  const daily = read(KEYS.daily, {});
-  const cur = daily[date] || { date, minutes: 0 };
+export function addDailyMinutes(durationSec, date = todayISO(), doPersist = true) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  const cur = d.dailyByStudent[id][date] || { date, minutes: 0 };
   cur.minutes = Math.round((cur.minutes + durationSec / 60) * 10) / 10;
-  daily[date] = cur;
-  write(KEYS.daily, daily);
+  d.dailyByStudent[id][date] = cur;
+  if (doPersist) persist(d);
   return cur;
 }
 
 export function getStreak() {
-  return read(KEYS.streak, { lastDate: null, days: 0 });
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.streakByStudent[sid()] || { lastDate: null, days: 0 };
 }
 
-export function updateStreak(ts) {
+export function updateStreak(ts, doPersist = true) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
   const day = todayISO(new Date(ts || Date.now()));
-  const streak = getStreak();
+  const streak = d.streakByStudent[id];
   if (streak.lastDate === day) return streak;
   const y = new Date();
   y.setDate(y.getDate() - 1);
@@ -112,7 +287,8 @@ export function updateStreak(ts) {
   if (streak.lastDate === yesterday) streak.days += 1;
   else streak.days = 1;
   streak.lastDate = day;
-  write(KEYS.streak, streak);
+  d.streakByStudent[id] = streak;
+  if (doPersist) persist(d);
   return streak;
 }
 
@@ -138,31 +314,39 @@ export const BADGES = [
   { id: 'mantik-anahtar', name: 'Mantık Anahtarı', mark: 'A', desc: 'Mantık ve şifrede 10 doğru cevap.' },
   { id: 'dort-alan', name: 'Dört Alan', mark: '◆', desc: 'Dört oyunu da denedi.' },
   { id: 'yirmilik', name: 'Yirmilik', mark: '20', desc: 'Toplam 20 görev tamamladı.' },
+  { id: 'konu-on', name: 'On Konu', mark: 'X', desc: 'Öğrenme sürecinde 10 konu tamamladı.' },
 ];
 
 export function getBadges() {
-  return read(KEYS.badges, {});
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.badgesByStudent[sid()] || {};
 }
 
 function countCorrect(game) {
   return getSessions().filter((s) => s.game === game).reduce((n, s) => n + (s.correct || 0), 0);
 }
 
-export function unlockBadges() {
-  const have = getBadges();
-  const sessions = getSessions();
+export function unlockBadges(doPersist = true) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  const have = d.badgesByStudent[id];
+  const sessions = d.sessionsByStudent[id];
   const unlocked = [];
+  const topics = Object.values(d.topicsByStudent[id] || {}).filter((t) => t.completedAt);
   const tests = {
     'ilk-adim': () => sessions.length >= 1,
-    'ilik-gun': () => Object.values(read(KEYS.daily, {})).some((d) => d.minutes >= brand.dailyGoalMin),
-    'uc-gun': () => liveStreak() >= 3 || getStreak().days >= 3,
-    'yedi-gun': () => liveStreak() >= 7 || getStreak().days >= 7,
+    'ilik-gun': () => Object.values(d.dailyByStudent[id] || {}).some((x) => x.minutes >= brand.dailyGoalMin),
+    'uc-gun': () => liveStreak() >= 3 || (d.streakByStudent[id].days >= 3),
+    'yedi-gun': () => liveStreak() >= 7 || (d.streakByStudent[id].days >= 7),
     'matris-usta': () => countCorrect('matris') >= 10,
     'keskin-goz': () => countCorrect('dikkat') >= 10,
     'celik-hafiza': () => sessions.some((s) => s.game === 'hafiza' && (s.maxSequence || 0) >= 6),
     'mantik-anahtar': () => countCorrect('mantik') >= 10,
     'dort-alan': () => new Set(sessions.map((s) => s.game)).size >= 4,
     'yirmilik': () => sessions.reduce((n, s) => n + (s.total || 0), 0) >= 20,
+    'konu-on': () => topics.length >= 10,
   };
   const now = new Date().toISOString();
   for (const b of BADGES) {
@@ -171,45 +355,124 @@ export function unlockBadges() {
       unlocked.push(b);
     }
   }
-  write(KEYS.badges, have);
+  d.badgesByStudent[id] = have;
+  if (doPersist) persist(d);
   return unlocked;
 }
 
 export function getSchoolState(id) {
-  return read(KEYS.schools, {})[id] || { favorite: false, status: 'izleniyor', note: '' };
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.radarByStudent[sid()].schools[id] || { favorite: false, status: 'izleniyor', note: '' };
 }
 
 export function setSchoolState(id, patch) {
-  const all = read(KEYS.schools, {});
-  all[id] = { ...getSchoolState(id), ...patch };
-  write(KEYS.schools, all);
-  return all[id];
+  const d = loadDb();
+  const stu = sid();
+  ensureSlice(d, stu);
+  d.radarByStudent[stu].schools[id] = { ...getSchoolState(id), ...patch };
+  persist(d);
+  return d.radarByStudent[stu].schools[id];
 }
 
 export function getAllSchoolState() {
-  return read(KEYS.schools, {});
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.radarByStudent[sid()].schools;
 }
 
 export function getCustomSchools() {
-  return read(KEYS.customSchools, []);
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.radarByStudent[sid()].customSchools || [];
 }
 
 export function addCustomSchool(school) {
-  const list = getCustomSchools();
-  list.push(school);
-  write(KEYS.customSchools, list);
-  return list;
+  const d = loadDb();
+  const stu = sid();
+  ensureSlice(d, stu);
+  d.radarByStudent[stu].customSchools.push(school);
+  persist(d);
+  return d.radarByStudent[stu].customSchools;
 }
 
 export function getChecklist() {
-  return read(KEYS.checklist, {});
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.radarByStudent[sid()].checklist || {};
 }
 
 export function setChecklistItem(id, patch) {
-  const all = getChecklist();
+  const d = loadDb();
+  const stu = sid();
+  ensureSlice(d, stu);
+  const all = d.radarByStudent[stu].checklist;
   all[id] = { done: false, note: '', ...(all[id] || {}), ...patch };
-  write(KEYS.checklist, all);
+  persist(d);
   return all[id];
+}
+
+export function getTopics() {
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.topicsByStudent[sid()] || {};
+}
+
+export function getTopicState(topicKey) {
+  return getTopics()[topicKey] || { completedAt: null, correct: 0, total: 0 };
+}
+
+export function markTopicProgress(topicKey, patch) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  const cur = d.topicsByStudent[id][topicKey] || { completedAt: null, correct: 0, total: 0 };
+  d.topicsByStudent[id][topicKey] = { ...cur, ...patch };
+  if (patch.completedAt) {
+    addDailyMinutes(4 * 60, todayISO(), false);
+    updateStreak(patch.completedAt, false);
+    unlockBadges(false);
+  }
+  persist(d);
+  return d.topicsByStudent[id][topicKey];
+}
+
+export function getCustomTopics() {
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.customTopicsByStudent[sid()] || [];
+}
+
+export function addCustomTopic(topic) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  const item = {
+    id: 'custom-' + Date.now().toString(36),
+    grade: topic.grade,
+    subject: topic.subject || 'ozel',
+    title: topic.title,
+    summary: topic.summary || '',
+    example: topic.example || '',
+    questions: topic.questions || [],
+    createdAt: new Date().toISOString(),
+  };
+  d.customTopicsByStudent[id].push(item);
+  persist(d);
+  return item;
+}
+
+export function topicStatsFor(grade, subject, topicIds) {
+  const map = getTopics();
+  const total = topicIds.length;
+  const done = topicIds.filter((tid) => map[tid] && map[tid].completedAt).length;
+  return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+export function allTopicCompletion() {
+  const map = getTopics();
+  const done = Object.values(map).filter((t) => t.completedAt).length;
+  return { done, keys: Object.keys(map).filter((k) => map[k].completedAt) };
 }
 
 export function stats() {
@@ -232,6 +495,7 @@ export function stats() {
     a.accuracy = a.total ? Math.round((a.correct / a.total) * 100) : 0;
     a.minutes = Math.round(a.minutes * 10) / 10;
   }
+  const topics = allTopicCompletion();
   return {
     todayMin: Math.round(today.minutes * 10) / 10,
     goal: brand.dailyGoalMin,
@@ -240,6 +504,8 @@ export function stats() {
     accuracy: total ? Math.round((correct / total) * 100) : 0,
     byArea,
     sessions,
+    topicsDone: topics.done,
+    student: getActiveStudent(),
   };
 }
 
@@ -247,18 +513,36 @@ function zero() {
   return { correct: 0, total: 0, minutes: 0, sessions: 0, accuracy: 0 };
 }
 
+export function resetActiveStudent() {
+  const d = loadDb();
+  const id = sid();
+  const slice = emptyStudentSlice();
+  d.sessionsByStudent[id] = slice.sessions;
+  d.dailyByStudent[id] = slice.daily;
+  d.streakByStudent[id] = slice.streak;
+  d.badgesByStudent[id] = slice.badges;
+  d.topicsByStudent[id] = slice.topics;
+  d.customTopicsByStudent[id] = slice.customTopics;
+  d.radarByStudent[id] = slice.radar;
+  persist(d);
+}
+
 export function resetAll() {
-  for (const k of Object.values(KEYS)) localStorage.removeItem(k);
+  resetActiveStudent();
 }
 
 export function loadSample() {
-  resetAll();
+  const student = getActiveStudent();
+  resetActiveStudent();
+  const d = loadDb();
+  const id = student.id;
+  ensureSlice(d, id);
   const now = new Date();
   const isoOf = (offsetDay, hour, min) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() - offsetDay);
-    d.setHours(hour, min, 0, 0);
-    return d;
+    const x = new Date(now);
+    x.setDate(x.getDate() - offsetDay);
+    x.setHours(hour, min, 0, 0);
+    return x;
   };
   const sample = [
     { day: 5, hour: 8, min: 10, game: 'matris', diff: 'kolay', correct: 3, total: 4, dur: 7 * 60, maxSequence: 0 },
@@ -295,15 +579,31 @@ export function loadSample() {
     daily[day] = daily[day] || { date: day, minutes: 0 };
     daily[day].minutes = Math.round((daily[day].minutes + s.dur / 60) * 10) / 10;
   }
-  write(KEYS.sessions, sessions);
-  write(KEYS.daily, daily);
-  write(KEYS.streak, { lastDate: todayISO(), days: 6 });
-  setSchoolState('sev', { favorite: true, status: 'izleniyor', note: 'Çekmeköy ortaokul yerleşkesi yakın; 2028 duyurusunu izle.' });
-  setSchoolState('doga', { favorite: true, status: 'izleniyor', note: 'Çekmeköy kampüsü var. 2027 tarihi örnek yıl — Selim için 2028.' });
+  d.sessionsByStudent[id] = sessions;
+  d.dailyByStudent[id] = daily;
+  d.streakByStudent[id] = { lastDate: todayISO(), days: 6 };
+  const grade = student.grade || 3;
+  const sampleKeys = [
+    `${grade}-matematik-u1-t1`,
+    `${grade}-matematik-u1-t2`,
+    `${grade}-matematik-u2-t1`,
+    `${grade}-turkce-u1-t1`,
+    `${grade}-fen-u1-t1`,
+  ];
+  const topics = {};
+  const t0 = new Date();
+  sampleKeys.forEach((k, i) => {
+    const at = new Date(t0);
+    at.setDate(at.getDate() - (5 - Math.min(i, 5)));
+    topics[k] = { completedAt: at.toISOString(), correct: 2, total: 2 };
+  });
+  d.topicsByStudent[id] = topics;
+  persist(d, false);
+  setSchoolState('sev', { favorite: true, status: 'izleniyor', note: 'Çekmeköy ortaokul yerleşkesi yakın; duyuru izleniyor.' });
+  setSchoolState('doga', { favorite: true, status: 'izleniyor', note: 'Çekmeköy kampüsü var. 2027 tarihi örnek yıl.' });
   setSchoolState('terakki', { favorite: true, status: 'izleniyor', note: 'Tepeören kampüsü mesafe olarak bakılacak.' });
-  setSchoolState('koc', { favorite: false, status: 'izleniyor', note: '' });
   setChecklistItem('ogretmen', { done: false, note: 'Sınıf öğretmeniyle bu hafta konuşulacak.' });
-  unlockBadges();
+  unlockBadges(true);
 }
 
 export const STATUS_LABELS = {
@@ -312,3 +612,8 @@ export const STATUS_LABELS = {
   sinava: 'Sınava Girildi',
   sonuclandi: 'Sonuçlandı',
 };
+
+export function studentPlace(s) {
+  return [s.district, s.city].filter(Boolean).join(', ');
+}
+

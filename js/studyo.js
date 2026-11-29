@@ -1,7 +1,7 @@
 
 import { brand } from './brand.js';
 import {
-  getDaily, liveStreak, getBadges, BADGES, todayISO, formatDate,
+  getDaily, liveStreak, getBadges, BADGES, todayISO, formatDate, getActiveStudent,
 } from './store.js';
 import { GAMES, DIFFS, glyphSVG, newPuzzle, praise, closeSession } from './games.js';
 
@@ -62,7 +62,7 @@ export function renderStudioLobby(root, { onPlay }) {
         <div class="bar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${daily.minutes}"><span style="width:${pct}%"></span></div>
         <div class="streaks">
           <span class="tag rust">Aktif seri · ${streak} gün</span>
-          <span class="tag mute">${brand.childName} için 3. sınıf BİLSEM pratiği</span>
+          <span class="tag mute">${getActiveStudent().name} için ${getActiveStudent().grade}. sınıf BİLSEM pratiği</span>
         </div>
       </div>
       <div class="card tight">

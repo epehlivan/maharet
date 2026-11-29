@@ -1,14 +1,10 @@
-
 import { brand } from './brand.js';
+import { CHANGE_EVENT, getActiveStudent } from './store.js';
 import { renderStudioLobby, renderPlay } from './studyo.js';
 import { renderRadar } from './radar.js';
 import { renderPanel } from './panel.js';
-
-const TABS = [
-  { id: 'studyo', label: 'BİLSEM Stüdyosu', hash: '#/studyo' },
-  { id: 'radar', label: 'Sınav Radarı', hash: '#/radar' },
-  { id: 'panel', label: 'Ebeveyn Paneli', hash: '#/panel' },
-];
+import { renderOgrenme } from './ogrenme.js';
+import { renderProfileSwitcher } from './profiles.js';
 
 async function loadJSON(path) {
   const res = await fetch(path);
@@ -22,17 +18,16 @@ function applyBrand() {
   document.querySelectorAll('[data-brand="kicker"]').forEach((n) => { n.textContent = brand.kicker; });
   document.querySelectorAll('[data-brand="tagline"]').forEach((n) => { n.textContent = brand.tagline; });
   document.querySelectorAll('[data-brand="short"]').forEach((n) => { n.textContent = brand.shortName; });
-  const man = document.querySelector('link[rel=manifest]');
-  // brand is applied in HTML/manifest separately; UI uses brand.js
 }
 
 function parseHash() {
-  const raw = (location.hash || '#/studyo').replace(/^#\/?/, '');
+  const raw = (location.hash || '#/ogrenme').replace(/^#\/?/, '');
   const [tab, game, diff] = raw.split('/');
   if (tab === 'radar') return { tab: 'radar' };
   if (tab === 'panel') return { tab: 'panel' };
   if (tab === 'studyo' && game) return { tab: 'studyo', game, diff: diff || 'kolay' };
-  return { tab: 'studyo' };
+  if (tab === 'studyo') return { tab: 'studyo' };
+  return { tab: 'ogrenme' };
 }
 
 function setHash(route) {
@@ -49,13 +44,16 @@ export async function boot() {
   ]);
 
   const views = {
+    ogrenme: document.getElementById('view-ogrenme'),
     studyo: document.getElementById('view-studyo'),
     radar: document.getElementById('view-radar'),
     panel: document.getElementById('view-panel'),
   };
   let playHandle = null;
-  let radarReady = false;
-  let panelReady = false;
+
+  function paintProfile() {
+    renderProfileSwitcher(document.getElementById('profile-slot'));
+  }
 
   function showTab(id) {
     for (const [k, el] of Object.entries(views)) {
@@ -66,6 +64,7 @@ export async function boot() {
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    document.querySelector('.page')?.classList.toggle('wide', id === 'ogrenme');
   }
 
   function openLobby() {
@@ -90,33 +89,25 @@ export async function boot() {
   function route() {
     const r = parseHash();
     showTab(r.tab);
-    if (r.tab === 'studyo') {
+    if (r.tab === 'ogrenme') {
+      if (playHandle) { playHandle.finish(); playHandle = null; }
+      renderOgrenme(views.ogrenme);
+    } else if (r.tab === 'studyo') {
       if (r.game) openPlay(r.game, r.diff);
       else openLobby();
     } else if (r.tab === 'radar') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
-      if (!radarReady) {
-        renderRadar(views.radar, { schools, bilsem });
-        radarReady = true;
-      }
+      renderRadar(views.radar, { schools, bilsem });
     } else if (r.tab === 'panel') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
-      renderPanel(views.panel, {
-        schools,
-        bilsem,
-        onChange: () => {
-          radarReady = false;
-          if (!location.hash.startsWith('#/panel')) return;
-        },
-      });
-      panelReady = true;
+      renderPanel(views.panel, { schools, bilsem, onChange: () => {} });
     }
   }
 
   document.querySelectorAll('.tab').forEach((t) => {
     t.addEventListener('click', () => {
       const id = t.dataset.tab;
-      if (id === 'studyo' && playHandle) {
+      if (id !== 'studyo' && playHandle) {
         playHandle.finish();
         playHandle = null;
       }
@@ -125,6 +116,21 @@ export async function boot() {
     });
   });
   window.addEventListener('hashchange', route);
+  let lastStudentId = getActiveStudent().id;
+  window.addEventListener(CHANGE_EVENT, () => {
+    paintProfile();
+    const id = getActiveStudent().id;
+    const r = parseHash();
+    if (id !== lastStudentId) {
+      lastStudentId = id;
+      route();
+      return;
+    }
+    if (r.tab === 'ogrenme') return;
+    if (r.tab === 'studyo' && r.game) return;
+    route();
+  });
+  paintProfile();
   route();
 }
 

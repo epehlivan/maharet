@@ -2,6 +2,7 @@
 import {
   getSchoolState, setSchoolState, getCustomSchools, addCustomSchool,
   getChecklist, setChecklistItem, STATUS_LABELS, formatRange, daysUntil, todayISO,
+  getActiveStudent, studentPlace,
 } from './store.js';
 
 const KIND_TAG = {
@@ -64,6 +65,12 @@ export function renderRadar(root, { schools, bilsem }) {
   }
 
   function paint() {
+    const stu = getActiveStudent();
+    const place = studentPlace(stu);
+    const year = stu.targetExamYear || 'henüz girilmedi';
+    const stuBanner = stu.grade === 4
+      ? `${stu.name} bu yıl 4. sınıftadır; 2027 kış duyuruları bu öğrenci için doğrudan izlenmelidir. Kesin tarih resmi sayfadan teyit edilir.`
+      : `${stu.name} ${stu.grade}. sınıftadır. Kendi özel okul kabul ve bursluluk sınavları tipik olarak 4. sınıfta (hedef dönem ${year}) alınır. Aşağıdaki 2027 tarihleri örnek takvim ve duyuru kalıbıdır; uydurma tarih yazılmaz.`;
     const list = filtered();
     const urgent = bilsem.urgent;
     const u = daysUntil(urgent.end, urgent.start);
@@ -119,9 +126,9 @@ export function renderRadar(root, { schools, bilsem }) {
 
       <p class="sec"><span>İstanbul özel okul sınav haritası</span></p>
       <div class="banner">
-        <p class="kicker">Selim 3. sınıfta</p>
+        <p class="kicker">${escapeHtml(stu.name)} · ${stu.grade}. sınıf${place ? ' · ' + escapeHtml(place) : ''}</p>
         <h2>2027 kış sınavları şu an 4. sınıfta olanlar içindir</h2>
-        <p>Selim 2026–2027 öğretim yılında 3. sınıftadır. Kendi özel okul kabul ve bursluluk sınavları 2027–2028 öğretim yılında, tipik olarak Ocak–Mart 2028 civarında olacaktır. Aşağıdaki 2027 tarihleri örnek takvim ve duyuru kalıbıdır; Selim'in 2028 tarihleri henüz açıklanmamıştır. Uydurma tarih yazılmaz.</p>
+        <p>${escapeHtml(stuBanner)}</p>
       </div>
 
       <div class="filters">
@@ -275,7 +282,7 @@ export function renderRadar(root, { schools, bilsem }) {
       </div>
       <div class="refs">
         <div><b>2027 duyurusu (örnek yıl):</b> ${escapeHtml(s.date2027)}</div>
-        <div><b>Selim için (2028):</b> ${escapeHtml(s.selim)}</div>
+        <div><b>${escapeHtml(getActiveStudent().name)} için (${getActiveStudent().targetExamYear || 'hedef yıl girilmedi'}):</b> ${escapeHtml(s.selim)}</div>
         <div>${escapeHtml(s.note || '')}</div>
         ${s.url ? `<div><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">Resmi sayfa</a>${s.applyUrl ? ` · <a href="${escapeHtml(s.applyUrl)}" target="_blank" rel="noopener">Başvuru</a>` : ''}${s.source ? ` · <a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">Haber kaynağı</a>` : ''}</div>` : ''}
       </div>

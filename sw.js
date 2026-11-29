@@ -1,10 +1,14 @@
-const CACHE = 'selim-studyo-v1';
+const CACHE = 'rakim-v2';
 const PRECACHE = [
   './',
   './index.html',
   './css/styles.css',
   './js/brand.js',
   './js/store.js',
+  './js/curriculum.js',
+  './js/icons.js',
+  './js/profiles.js',
+  './js/ogrenme.js',
   './js/games.js',
   './js/studyo.js',
   './js/radar.js',

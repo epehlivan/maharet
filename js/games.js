@@ -1,6 +1,5 @@
 
-import { brand } from './brand.js';
-import { addSession } from './store.js';
+import { addSession, getActiveStudent } from './store.js';
 
 export const GAMES = [
   {
@@ -587,12 +586,14 @@ function makeLogic(diff, r) {
   return makeAnalogy(diff, r);
 }
 
-const YES = ['İşte bu!', 'Harika, Selim!', 'Çok güzel düşündün.', 'Aferin, doğru.', 'Tam isabet!', 'Bravo, doğru kapı!'];
+const YES = ['İşte bu!', 'Çok güzel düşündün.', 'Aferin, doğru.', 'Tam isabet!', 'Bravo, doğru kapı!'];
 const NO = ['Neredeyse! Bir daha bakalım.', 'Bu sefer olmadı, yeni bir bakış deneyelim.', 'Yaklaştın. İstersen ipucuna bak.', 'Sorun değil, birlikte deneriz.', 'Şimdilik kaçtı; bir sonrakinde tutarsın.'];
 
 export function praise(ok, r = Math.random) {
-  const bag = ok ? YES : NO;
-  return bag[Math.floor(r() * bag.length)];
+  const name = (getActiveStudent() || {}).name;
+  const yes = name ? YES.concat([`Harika, ${name}!`]) : YES;
+  const bag = ok ? yes : NO;
+  return bag[Math.floor((typeof r === 'function' ? r() : Math.random()) * bag.length)];
 }
 
 export function newPuzzle(game, diff, seed) {
@@ -624,5 +625,5 @@ export function closeSession(partial) {
 }
 
 export function childName() {
-  return brand.childName;
+  return (getActiveStudent() || {}).name || '';
 }
