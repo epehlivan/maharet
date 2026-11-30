@@ -2,7 +2,7 @@
   "generatedFor": "Rakım — Sınav Radarı altyapısı",
   "home": "Çekmeköy, Mehmet Akif Mahallesi (41.0338, 29.1806)",
   "note": "Bu liste resmi duyuru sayfalarını izlemek içindir. Tarih uydurulmaz; değişiklik olursa raporda ham fark gösterilir. Okullar ev adresine en yakın kampüslerine göre sıralanır. Katalog hem doğrulanmış özel okulları hem MEB proje ortaokullarını içerir.",
-  "schoolCount": 51,
+  "schoolCount": 52,
   "sources": [
     {
       "id": "meb-orgm-bilsem",
@@ -752,6 +752,27 @@
       "url": "https://bakirkoyihl.meb.k12.tr/",
       "kind": "okul",
       "schoolId": "bakirkoy-aihl"
+    },
+    {
+      "id": "school-ahmet-ziylan",
+      "name": "Ahmet Ziylan Anadolu İmam Hatip Lisesi Ortaokulu",
+      "url": "https://ahmetziylanaihl.com/",
+      "kind": "okul",
+      "schoolId": "ahmet-ziylan"
+    },
+    {
+      "id": "school-ahmet-ziylan-meb",
+      "name": "Ahmet Ziylan Anadolu İmam Hatip Lisesi Ortaokulu — resmi meb.k12.tr",
+      "url": "https://ahmetziylanaihl.meb.k12.tr/",
+      "kind": "okul-ana",
+      "schoolId": "ahmet-ziylan"
+    },
+    {
+      "id": "school-ahmet-ziylan-kaynak",
+      "name": "Ahmet Ziylan Anadolu İmam Hatip Lisesi Ortaokulu — resmi liste/kılavuz",
+      "url": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "kind": "kaynak",
+      "schoolId": "ahmet-ziylan"
     }
   ]
 }

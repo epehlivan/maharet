@@ -5,8 +5,8 @@
     "lng": 29.1806,
     "note": "Aile konumu. Uzaklıklar bu noktadan kuş uçuşu (Haversine) hesaplanır; araç mesafesi daha uzun olabilir."
   },
-  "updated": "2026-11-29",
-  "count": 51,
+  "updated": "2026-11-30",
+  "count": 52,
   "schools": [
     {
       "id": "fatma-talip",
@@ -1403,6 +1403,34 @@
       "dateSort": null,
       "fee": "Belirtilmedi",
       "schoolType": "private"
+    },
+    {
+      "id": "ahmet-ziylan",
+      "name": "Ahmet Ziylan Anadolu İmam Hatip Lisesi Ortaokulu",
+      "campus": "Madenler / Ümraniye",
+      "side": "Anadolu",
+      "kind": "Kabul sınavı",
+      "schoolType": "proje",
+      "program": "Yoğunlaştırılmış yabancı dil (İngilizce) · sınavlı 5. sınıf kabul",
+      "zone": "umraniye",
+      "district": "Ümraniye",
+      "address": "Madenler Mahallesi, Şehit Ünal Kalafat Caddesi No:34/2, Ümraniye / İstanbul",
+      "lat": 41.011058,
+      "lng": 29.180284,
+      "coordSource": "Resmi meb.k12.tr iletişim sayfasındaki harita konumu",
+      "url": "https://ahmetziylanaihl.com/",
+      "homepage": "https://ahmetziylanaihl.meb.k12.tr/",
+      "applyUrl": null,
+      "examStatus": "tipik",
+      "date2027": "2027 için resmi kabul/yetenek sınav tarihi henüz yayımlanmadı. Tipik dönem Nisan–Haziran. Okul, 2025 yılı 5. sınıf kayıt kabul sınavı soru kitapçığını 16 Nisan 2026’da yayımlamıştır (önceki dönem örneği).",
+      "dateSort": null,
+      "eligibility": "Bünyesinde ortaokul bölümü olan proje AİHL. DÖGM 2025–2026 yoğunlaştırılmış yabancı dil (İngilizce) listesinde önceki unvanı Dudullu Amanetoğlu Anadolu İmam Hatip Lisesi (kurum kodu 774135) olarak yer alır. 5. sınıf kayıt kabul sınavı ile öğrenci alır; resmi sitede 2023–2025 soru kitapçıkları yayımlanmıştır. Cinsiyet, kontenjan ve 2027 tarihi resmi kılavuzdan teyit edilir.",
+      "fee": "Ücretsiz (resmî MEB okulu; öğrenim ücreti alınmaz).",
+      "selim": "2028 dönemi henüz yok; tipik dönem Nisan–Haziran.",
+      "note": "Madenler Mahallesi’ndeki güncel kampüs; resmi iletişim sayfasına göre Necip Fazıl Metro durağına yaklaşık 5 dakika yürüme mesafesindedir. Eski meb.k12.tr alt alanı (dudulluaaihl.meb.k12.tr) artık barındırılmamaktadır. Lise kademesi Fen ve Sosyal Bilimler programı uygulamaktadır; bu kart ortaokul 5. sınıf kabulü içindir.",
+      "source": "https://dogmyabancidil.meb.gov.tr/upload/iho/dosya/DOGM_YO%C4%9EUNLA%C5%9ETIRILMI%C5%9E_YABANCID%C4%B0L_%C4%B0MAM_HAT%C4%B0P_ORTAOKULLARI_L%C4%B0STES%C4%B0.pdf",
+      "distKm": 2.53,
+      "cekmekoy": false
     }
   ]
 }
