@@ -1,8 +1,9 @@
 import { brand } from './brand.js';
 
-const DB_KEY = 'rakim:db';
+const DB_KEY = 'maharet:db';
+const LEGACY_DB_KEYS = ['rakim:db'];
 const LEGACY = 'selim-studyo:';
-export const CHANGE_EVENT = 'rakim:change';
+export const CHANGE_EVENT = 'maharet:change';
 
 const PILOT = {
   id: 'stu-selim',
@@ -89,9 +90,21 @@ let _db = null;
 function loadDb() {
   if (_db) return _db;
   let db = readRaw(DB_KEY, null);
+  if (!db) {
+    for (const k of LEGACY_DB_KEYS) {
+      const legacy = readRaw(k, null);
+      if (legacy) {
+        db = legacy;
+        try { localStorage.removeItem(k); } catch {}
+        break;
+      }
+    }
+  }
   if (!db || db.version !== 2) {
     db = emptyDb();
     db = migrateLegacy(db);
+    persist(db, false);
+  } else if (!readRaw(DB_KEY, null)) {
     persist(db, false);
   }
   if (!Array.isArray(db.students) || !db.students.length) {

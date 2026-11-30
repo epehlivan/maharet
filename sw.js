@@ -1,4 +1,4 @@
-const CACHE = 'maharet-v1';
+const CACHE = 'maharet-v2';
 const PRECACHE = [
   './',
   './index.html',

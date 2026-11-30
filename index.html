@@ -17,7 +17,15 @@
 <link rel="stylesheet" href="css/styles.css">
 <script>
   try {
-    var t = localStorage.getItem('rakim:theme');
+    var t = localStorage.getItem('maharet:theme');
+    if (t !== 'aydinlik' && t !== 'sepya' && t !== 'gece') {
+      var old = localStorage.getItem('rakim:theme');
+      if (old === 'aydinlik' || old === 'sepya' || old === 'gece') {
+        t = old;
+        localStorage.setItem('maharet:theme', t);
+        localStorage.removeItem('rakim:theme');
+      }
+    }
     if (t === 'aydinlik' || t === 'sepya' || t === 'gece') {
       document.documentElement.dataset.theme = t;
     }

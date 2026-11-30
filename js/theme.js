@@ -1,4 +1,5 @@
-const KEY = 'rakim:theme';
+const KEY = 'maharet:theme';
+const LEGACY_KEYS = ['rakim:theme'];
 export const THEMES = [
   ['aydinlik', 'Aydınlık'],
   ['sepya', 'Kâğıt'],
@@ -7,7 +8,20 @@ export const THEMES = [
 
 function readTheme() {
   try {
-    const raw = localStorage.getItem(KEY);
+    let raw = localStorage.getItem(KEY);
+    if (raw !== 'aydinlik' && raw !== 'sepya' && raw !== 'gece') {
+      for (const k of LEGACY_KEYS) {
+        const legacy = localStorage.getItem(k);
+        if (legacy === 'aydinlik' || legacy === 'sepya' || legacy === 'gece') {
+          raw = legacy;
+          try {
+            localStorage.setItem(KEY, raw);
+            localStorage.removeItem(k);
+          } catch {}
+          break;
+        }
+      }
+    }
     if (raw === 'aydinlik' || raw === 'sepya' || raw === 'gece') return raw;
   } catch {
     /* ignore */

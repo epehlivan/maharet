@@ -1,6 +1,6 @@
 # Maharet
 
-1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, Sekiz Durak (Kur’an-ı Kerim) projesindeki okuma temasıyla aynıdır: krem kâğıt paleti, zümrüt ve kehribar vurgu, kendi barındırılan *Newsreader* ve *Plus Jakarta Sans* yazıtipleri, yumuşak gölgeli yuvarlak kartlar ve yapışkan bulanık üst çubuk. Üst çubuktan **Aydınlık**, **Kâğıt** ve **Gece** temaları seçilir (`rakim:theme`; öğrenci verisi `rakim:db` anahtarından ayrı durur).
+1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, Sekiz Durak (Kur’an-ı Kerim) projesindeki okuma temasıyla aynıdır: krem kâğıt paleti, zümrüt ve kehribar vurgu, kendi barındırılan *Newsreader* ve *Plus Jakarta Sans* yazıtipleri, yumuşak gölgeli yuvarlak kartlar ve yapışkan bulanık üst çubuk. Üst çubuktan **Aydınlık**, **Kâğıt** ve **Gece** temaları seçilir (`maharet:theme`; öğrenci verisi `maharet:db` anahtarından ayrı durur).
 
 Pilot öğrenci **Selim (3. sınıf · Çekmeköy, İstanbul)** ile açılır; aynı kabuk birden fazla öğrenci profilini taşır ve ileride herkese açılacak şekilde kurulmuştur.
 
@@ -22,7 +22,7 @@ export const brand = {
 3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi (aday gösterme: 30 Kasım–4 Aralık 2026) ve kontrol listesi; İstanbul’dan doğrulanmış 52 kurum (32 özel okul/kampüs ve 20 MEB proje ortaokulu), ev adresi **Çekmeköy Mehmet Akif Mahallesi**’ne kuş uçuşu uzaklığına göre sıralanır. İlçe süzgeçlerinin yanında **Okul Türü** süzgeci (`Tümü`, `Özel Okul`, `MEB Proje Okulu`) vardır. Resmi 2027 duyurusu olanlar rozetle ayrılır; tarihi henüz açıklanmayanlar «Tipik Dönem» olarak işaretlenir. Uydurma tarih yazılmaz.
 4. **Ebeveyn Paneli** — seçili öğrencinin MEB konu tamamlama özeti, BİLSEM’in dört bilişsel alanı, odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla» yalnızca aktif profili etkiler.
 
-Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`rakim:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.
+Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`maharet:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.
 
 ## Yerelde çalıştırma
 
