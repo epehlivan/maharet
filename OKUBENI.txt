@@ -1,6 +1,6 @@
-Rakım — yerelde çalıştırma (Windows)
+Maharet — yerelde çalıştırma (Windows)
 
-1. Bu klasörün tamamını bilgisayarınıza kopyalayın (ör. Masaüstü\rakim).
+1. Bu klasörün tamamını bilgisayarınıza kopyalayın (ör. Masaüstü\maharet).
 2. baslat.bat dosyasına çift tıklayın.
 3. Tarayıcı http://localhost:4173/ adresinde açılır.
 

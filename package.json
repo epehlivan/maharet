@@ -1,8 +1,8 @@
 {
-  "name": "rakim",
+  "name": "maharet",
   "private": true,
   "version": "0.3.0",
-  "description": "Rakım — öğrenme süreci, BİLSEM stüdyosu, İstanbul özel ve MEB proje okulu sınav radarı (Çekmeköy yakınlık sıralaması) ve ebeveyn paneli.",
+  "description": "Maharet — öğrenme süreci, BİLSEM stüdyosu, İstanbul özel ve MEB proje okulu sınav radarı (Çekmeköy yakınlık sıralaması) ve ebeveyn paneli.",
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 4173",

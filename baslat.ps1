@@ -1,4 +1,4 @@
-# Rakım — yerel sunucu (Windows). Python, py, npx serve veya PowerShell HttpListener.
+# Maharet — yerel sunucu (Windows). Python, py, npx serve veya PowerShell HttpListener.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $Port = 4173
@@ -39,7 +39,7 @@ $pyLauncher = Find-Cmd 'py'
 $npx = Find-Cmd 'npx'
 
 Write-Host ""
-Write-Host "  Rakim yerel olarak aciliyor"
+Write-Host "  Maharet yerel olarak aciliyor"
 Write-Host "  Klasor : $PWD"
 Write-Host "  Adres  : $Url"
 Write-Host "  Durdurmak icin bu pencerede Ctrl+C basin."

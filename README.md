@@ -1,4 +1,4 @@
-# Rakım
+# Maharet
 
 1–8. sınıf için öğrenme, BİLSEM, özel ve MEB proje okulu hazırlığı platformu. Faz 1, tarayıcıda çalışan, derleme adımı olmayan statik bir uygulamadır. Görsel dil, Sekiz Durak (Kur’an-ı Kerim) projesindeki okuma temasıyla aynıdır: krem kâğıt paleti, zümrüt ve kehribar vurgu, kendi barındırılan *Newsreader* ve *Plus Jakarta Sans* yazıtipleri, yumuşak gölgeli yuvarlak kartlar ve yapışkan bulanık üst çubuk. Üst çubuktan **Aydınlık**, **Kâğıt** ve **Gece** temaları seçilir (`rakim:theme`; öğrenci verisi `rakim:db` anahtarından ayrı durur).
 
@@ -9,7 +9,7 @@ Marka adı henüz kesinleşmediği için tek bir dosyadan değişir:
 ```js
 // js/brand.js
 export const brand = {
-  name: "Rakım",
+  name: "Maharet",
   kicker: "Öğrenme ve Sınav Platformu",
   tagline: "1–8. sınıf · Öğrenme, BİLSEM, özel ve proje okulu hazırlığı",
 };

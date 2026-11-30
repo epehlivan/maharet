@@ -1,9 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Rakim - Yerel sunucu
+title Maharet - Yerel sunucu
 echo.
-echo  Rakim baslatiliyor...
+echo  Maharet baslatiliyor...
 echo  Klasor: %CD%
 echo.
 where powershell >nul 2>&1
