@@ -1,6 +1,8 @@
 import { brand } from './brand.js';
 import { CHANGE_EVENT, getActiveStudent } from './store.js';
 import { renderStudioLobby, renderPlay } from './studyo.js';
+import { renderBilsemArea, bilsemShell, stopBilsemTimers } from './bilsem-alan.js';
+import { GAMES } from './games.js';
 import { renderRadar } from './radar.js';
 import { renderPanel } from './panel.js';
 import { renderOgrenme } from './ogrenme.js';
@@ -26,14 +28,16 @@ function parseHash() {
   const [tab, game, diff] = raw.split('/');
   if (tab === 'radar') return { tab: 'radar' };
   if (tab === 'panel') return { tab: 'panel' };
-  if (tab === 'studyo' && game) return { tab: 'studyo', game, diff: diff || 'kolay' };
-  if (tab === 'studyo') return { tab: 'studyo' };
+  if (tab === 'studyo' && ['konu', 'deneme', 'gunluk', 'oyunlar'].includes(game)) return { tab: 'studyo', sub: game, type: diff || null };
+  if (tab === 'studyo' && game && GAMES.some((g) => g.id === game)) return { tab: 'studyo', game, diff: diff || 'kolay' };
+  if (tab === 'studyo') return { tab: 'studyo', sub: 'genel' };
   return { tab: 'ogrenme' };
 }
 
 function setHash(route) {
   let h = '#/' + route.tab;
   if (route.game) h += '/' + route.game + (route.diff ? '/' + route.diff : '');
+  else if (route.sub && route.sub !== 'genel') h += '/' + route.sub + (route.type ? '/' + route.type : '');
   if (location.hash !== h) history.replaceState(null, '', h);
 }
 
@@ -77,32 +81,41 @@ export async function boot() {
 
   function openLobby() {
     if (playHandle) { playHandle.finish(); playHandle = null; }
-    renderStudioLobby(views.studyo, {
+    const body = bilsemShell(views.studyo, 'oyunlar', bilsem);
+    renderStudioLobby(body, {
       onPlay: (game, diff) => openPlay(game, diff),
     });
   }
 
   function openPlay(game, diff) {
+    stopBilsemTimers();
     setHash({ tab: 'studyo', game, diff });
     playHandle = renderPlay(views.studyo, {
       gameId: game,
       difficulty: diff,
       onBack: () => {
-        setHash({ tab: 'studyo' });
+        setHash({ tab: 'studyo', sub: 'oyunlar' });
         openLobby();
       },
     });
   }
 
+  function openArea(sub, type) {
+    if (playHandle) { playHandle.finish(); playHandle = null; }
+    if (sub === 'oyunlar') { openLobby(); return; }
+    renderBilsemArea(views.studyo, { sub, type, bilsemCal: bilsem });
+  }
+
   function route() {
     const r = parseHash();
     showTab(r.tab);
+    if (r.tab !== 'studyo') stopBilsemTimers();
     if (r.tab === 'ogrenme') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
       renderOgrenme(views.ogrenme);
     } else if (r.tab === 'studyo') {
       if (r.game) openPlay(r.game, r.diff);
-      else openLobby();
+      else openArea(r.sub || 'genel', r.type);
     } else if (r.tab === 'radar') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
       renderRadar(views.radar, { schools, bilsem, home });
@@ -135,7 +148,7 @@ export async function boot() {
       return;
     }
     if (r.tab === 'ogrenme') return;
-    if (r.tab === 'studyo' && r.game) return;
+    if (r.tab === 'studyo') return; // çalışma alanı kendi ekranını yönetir (deneme sırasında yeniden çizilmez)
     route();
   });
   paintProfile();

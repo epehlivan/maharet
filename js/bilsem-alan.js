@@ -1,0 +1,586 @@
+/**
+ * BİLSEM Çalışma Alanı: genel bakış, konu çalışması, benzer formatta deneme sınavı, günlük karışık set.
+ * Sorular js/bilsem/ altındaki üreticilerden gelir (özgün, tohumlu); resmî soru değildir.
+ */
+import {
+  getActiveStudent, getBilsem, addBilsemAttempts, addDenemeRecord, setBilsemLevel,
+  bilsemTypeStats, recommendLevel, formatDate, formatRange, daysUntil, todayISO,
+} from './store.js';
+import { TYPES, TYPE_BY_ID, GROUPS, LEVELS, makeItem, randomSeed, itemTime } from './bilsem/index.js';
+
+const LV_LABEL = Object.fromEntries(LEVELS.map((l) => [l.id, l.label]));
+const LV_ORDER = LEVELS.map((l) => l.id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let cleanup = [];
+function addCleanup(fn) { cleanup.push(fn); }
+export function stopBilsemTimers() { cleanup.forEach((f) => { try { f(); } catch { /* */ } }); cleanup = []; }
+
+function fmtSec(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m ? `${m} dk ${String(s).padStart(2, '0')} sn` : `${s} sn`;
+}
+
+/* ---------- soru çizimi ---------- */
+export function itemHTML(item, { picked = null, reveal = false, exam = false, showPrompt = true } = {}) {
+  const layout = item.layout || 'figs';
+  const cols = item.layout === 'cells' ? ` style="--cols:${item.cols}"` : '';
+  const opts = item.options.map((o, i) => {
+    let cls = 'bz-opt';
+    if (picked === i) cls += ' picked';
+    if (reveal && i === item.answer) cls += ' good';
+    else if (reveal && picked === i && i !== item.answer) cls += ' bad';
+    const letter = layout === 'cells' ? '' : `<span class="bz-letter">${'ABCDE'[i]}</span>`;
+    return `<button type="button" class="${cls}" data-opt="${i}" ${reveal || (exam && picked !== null) ? 'disabled' : ''} aria-label="Seçenek ${'ABCDE'[i] || i + 1}">${letter}${o.html}</button>`;
+  }).join('');
+  return `
+    ${showPrompt ? `<p class="bz-prompt">${esc(item.prompt)}</p>` : ''}
+    ${item.stem ? `<div class="bz-stem">${item.stem}</div>` : ''}
+    <div class="bz-opts ${layout}"${cols}>${opts}</div>`;
+}
+
+/** Ezber kareleri: sırayla gösterir, sonra onDone çağırır. */
+function runMemo(box, item, onDone) {
+  const m = item.memo;
+  const frames = m.frames;
+  const per = Array.isArray(m.ms) ? m.ms : frames.length > 1 ? m.ms : m.ms;
+  const total = frames.length > 1 ? frames.length * per : per;
+  let i = 0, done = false;
+  const started = Date.now();
+  box.innerHTML = `<div class="bz-memo">
+      <p class="bz-memo-label">${esc(m.label || 'Aklında tut.')}</p>
+      <div class="bz-memo-frame" id="bz-frame"></div>
+      <div class="bz-memo-bar"><span id="bz-memo-fill"></span></div>
+    </div>`;
+  const frameEl = box.querySelector('#bz-frame');
+  const fill = box.querySelector('#bz-memo-fill');
+  const show = () => { frameEl.innerHTML = frames[i]; frameEl.classList.remove('blink'); void frameEl.offsetWidth; frameEl.classList.add('blink'); };
+  show();
+  const tick = setInterval(() => {
+    const el = Date.now() - started;
+    fill.style.width = Math.min(100, (el / total) * 100) + '%';
+    if (frames.length > 1) {
+      const want = Math.min(frames.length - 1, Math.floor(el / per));
+      if (want !== i) { i = want; show(); }
+    }
+    if (el >= total && !done) { done = true; clearInterval(tick); onDone(); }
+  }, 80);
+  addCleanup(() => clearInterval(tick));
+  return () => { done = true; clearInterval(tick); };
+}
+
+/* ---------- üst bölüm ---------- */
+const SUBS = [
+  { id: 'genel', label: 'Genel Bakış' },
+  { id: 'konu', label: 'Konu Çalışması' },
+  { id: 'deneme', label: 'Deneme Sınavı' },
+  { id: 'gunluk', label: 'Günlük Set' },
+  { id: 'oyunlar', label: 'Oyunlar' },
+];
+function headHTML(sub, bilsemCal) {
+  const stu = getActiveStudent();
+  let when = '';
+  const st = bilsemCal && (bilsemCal.stages || []).find((x) => x.id === 'ondeger');
+  if (st) {
+    const d = daysUntil(st.end, st.start);
+    when = d.past ? 'Ön değerlendirme dönemi bitti.' : d.ongoing ? `Ön değerlendirme sürüyor · ${formatRange(st.start, st.end)}` : `Ön değerlendirme ${formatRange(st.start, st.end)} · başlangıca ${d.toStart} gün`;
+  }
+  return `
+    <div class="card bz-head">
+      <div class="bz-head-top">
+        <div>
+          <p class="kicker">BİLSEM Çalışma Alanı · Genel zihinsel</p>
+          <h2 class="serif bz-title">${esc(stu.name)} için BİLSEM masası</h2>
+          <p class="tiny">${esc(when)}${when ? ' · ' : ''}${TYPES.length} soru tipi × 4 seviye · Sorular bu uygulamada özgün üretilir; resmî MEB sorusu değildir.</p>
+        </div>
+      </div>
+      <nav class="bz-subnav" aria-label="BİLSEM bölümleri">
+        ${SUBS.map((s) => `<a class="bz-subtab${s.id === sub ? ' on' : ''}" href="#/studyo${s.id === 'genel' ? '' : '/' + s.id}">${s.label}</a>`).join('')}
+      </nav>
+    </div>`;
+}
+
+export function bilsemShell(root, sub, bilsemCal) {
+  stopBilsemTimers();
+  root.innerHTML = headHTML(sub, bilsemCal) + '<div id="bz-body"></div>';
+  return root.querySelector('#bz-body');
+}
+
+export function renderBilsemArea(root, { sub = 'genel', type = null, bilsemCal = null }) {
+  const body = bilsemShell(root, sub, bilsemCal);
+  if (sub === 'konu') { if (type && TYPE_BY_ID[type]) renderKonu(body, type); else renderKonuList(body); }
+  else if (sub === 'deneme') renderDenemeIntro(body);
+  else if (sub === 'gunluk') renderGunluk(body);
+  else renderGenel(body);
+  try { window.scrollTo({ top: 0 }); } catch { /* */ }
+}
+
+/* ---------- genel bakış ---------- */
+function typeTile(t, st) {
+  const acc = st.acc;
+  const bar = acc == null ? 0 : acc;
+  return `<a class="bz-tile" href="#/studyo/konu/${t.id}">
+    <span class="bz-tile-top"><b>${esc(t.name)}</b><span class="tag ${st.rec === 'uzman' ? 'berry' : st.rec === 'zor' ? 'ochre' : 'sage'}">${LV_LABEL[st.rec]}</span></span>
+    <span class="bz-tile-bar"><span style="width:${bar}%"></span></span>
+    <span class="bz-tile-meta">${st.n ? `%${acc} doğru · ${st.n} soru` : 'Henüz çözülmedi'}</span>
+  </a>`;
+}
+function weakest(stats, k = 3) {
+  return Object.entries(stats).filter(([, s]) => s.n >= 5).sort((a, b) => (a[1].recentAcc ?? a[1].acc) - (b[1].recentAcc ?? b[1].acc)).slice(0, k);
+}
+function renderGenel(body) {
+  const stats = bilsemTypeStats(TYPES.map((t) => t.id));
+  const b = getBilsem();
+  const total = b.attempts.length;
+  const correct = b.attempts.filter((a) => a.ok).length;
+  const today = todayISO();
+  const todayN = b.attempts.filter((a) => a.at && todayISO(new Date(a.at)) === today).length;
+  const weak = weakest(stats);
+  const den = b.denemeler.slice(-4).reverse();
+  body.innerHTML = `
+    <div class="bz-actions">
+      <a class="card bz-action main" href="#/studyo/gunluk">
+        <p class="kicker">Bugün</p>
+        <h3 class="serif">Günlük karışık set</h3>
+        <p>16 soru, yaklaşık 15 dakika. Zorlandığın tiplere daha çok ağırlık verir.</p>
+        <span class="go">Başla →</span>
+      </a>
+      <a class="card bz-action" href="#/studyo/deneme">
+        <p class="kicker">Süreli</p>
+        <h3 class="serif">Deneme sınavı</h3>
+        <p>30–40 soru, her sorunun kendi süresi. Geri dönüş yok, tablet sınavına benzer akış.</p>
+        <span class="go">Denemeye geç →</span>
+      </a>
+      <a class="card bz-action" href="#/studyo/konu">
+        <p class="kicker">Adım adım</p>
+        <h3 class="serif">Konu çalışması</h3>
+        <p>Her soru tipi için strateji, çözümlü örnek ve anında geri bildirimli alıştırma.</p>
+        <span class="go">Tipleri gör →</span>
+      </a>
+    </div>
+    <div class="metrics bz-metrics">
+      <div class="card metric"><div class="val">${total}</div><div class="lbl">Çözülen BİLSEM sorusu</div></div>
+      <div class="card metric"><div class="val">${total ? Math.round((correct / total) * 100) : 0}<small>%</small></div><div class="lbl">Genel doğruluk</div></div>
+      <div class="card metric"><div class="val">${todayN}</div><div class="lbl">Bugün çözülen</div></div>
+      <div class="card metric"><div class="val">${b.denemeler.length}</div><div class="lbl">Tamamlanan deneme</div></div>
+    </div>
+    ${weak.length ? `<div class="card bz-weak"><p class="kicker">Şu an en çok zorlandığı tipler</p><div class="bz-weak-row">${weak.map(([id, s]) => `<a class="bz-weak-item" href="#/studyo/konu/${id}"><b>${esc(TYPE_BY_ID[id].name)}</b><span>son sorularda %${s.recentAcc ?? s.acc}</span></a>`).join('')}</div></div>` : ''}
+    ${GROUPS.map((g) => `
+      <p class="sec"><span>${g.name}</span></p>
+      <div class="bz-tiles">${TYPES.filter((t) => t.group === g.id).map((t) => typeTile(t, stats[t.id])).join('')}</div>`).join('')}
+    <p class="sec"><span>Son denemeler</span></p>
+    <div class="card">${den.length ? denemeTable(den) : '<p class="empty">Henüz deneme yok. İlk denemeyi Aralık ortasından önce bir kez yapmak, süre baskısına alışmak için iyi olur.</p>'}</div>
+    <p class="tiny bz-note">Seviye rozeti, son cevaplara göre önerilen seviyedir: aynı seviyede son 10 sorunun %80'i doğruysa bir üst seviye önerilir.</p>
+  `;
+}
+export function denemeTable(list) {
+  return `<table class="bz-dtable"><thead><tr><th>Tarih</th><th>Ayar</th><th>Doğru</th><th>Boş</th><th>Süre</th></tr></thead><tbody>${list.map((d) => `<tr>
+    <td>${esc(formatDate(todayISO(new Date(d.at))))}</td><td>${esc(PRESETS[d.preset]?.label || d.preset)}</td>
+    <td><b>${d.correct}/${d.total}</b> <span class="muted">(%${Math.round((d.correct / d.total) * 100)})</span></td>
+    <td>${d.blank || 0}</td><td>${fmtSec(d.durationSec)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- konu listesi ---------- */
+function renderKonuList(body) {
+  const stats = bilsemTypeStats(TYPES.map((t) => t.id));
+  body.innerHTML = GROUPS.map((g) => `
+    <p class="sec"><span>${g.name}</span></p>
+    <div class="bz-konu-grid">${TYPES.filter((t) => t.group === g.id).map((t) => {
+      const s = stats[t.id];
+      return `<a class="card bz-konu" href="#/studyo/konu/${t.id}">
+        <p class="kicker">${esc(g.name)}</p>
+        <h3 class="serif">${esc(t.name)}</h3>
+        <p>${esc(t.blurb)}</p>
+        <span class="bz-konu-foot"><span class="tag mute">${s.n ? `%${s.acc} · ${s.n} soru` : 'Yeni'}</span><span class="tag sage">Öneri: ${LV_LABEL[s.rec]}</span></span>
+      </a>`;
+    }).join('')}</div>`).join('');
+}
+
+/* ---------- konu çalışması ---------- */
+function renderKonu(body, typeId) {
+  const T = TYPE_BY_ID[typeId];
+  let level = recommendLevel(typeId);
+  let exSeed = 1000 + typeId.length * 17;
+  const sess = { n: 0, c: 0, streak: 0 };
+  let cur = null, picked = null, shownAt = 0, phase = 'q';
+  body.innerHTML = `
+    <a class="back" href="#/studyo/konu">← Tüm soru tipleri</a>
+    <div class="bz-konu-wrap">
+      <aside class="card bz-strategy">
+        <p class="kicker">${esc(GROUPS.find((g) => g.id === T.group).name)}</p>
+        <h2 class="serif" style="font-size:30px;margin:4px 0 10px">${esc(T.name)}</h2>
+        <p class="lesson-p">${esc(T.blurb)}</p>
+        <p class="sec left"><span>Nasıl düşünürüm?</span></p>
+        <ol class="bz-steps-list">${T.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+        <p class="bz-tip"><b>Püf noktası:</b> ${esc(T.tip)}</p>
+        <p class="sec left"><span>Çözümlü örnek</span></p>
+        <div id="bz-example"></div>
+        <button type="button" class="btn" id="bz-ex-next">Başka örnek</button>
+      </aside>
+      <section class="card bz-practice">
+        <div class="bz-pr-head">
+          <div class="chips" id="bz-levels">${LEVELS.map((l) => `<button type="button" class="chip${l.id === level ? ' on' : ''}" data-lv="${l.id}">${l.label}</button>`).join('')}</div>
+          <div class="bz-pr-stats"><span>Doğru <b id="bz-c">0</b>/<b id="bz-n">0</b></span><span>Seri <b id="bz-s">0</b></span></div>
+        </div>
+        <div id="bz-q"></div>
+      </section>
+    </div>`;
+  const exBox = body.querySelector('#bz-example');
+  function paintExample() {
+    const it = makeItem(typeId, 'kolay', exSeed);
+    const memo = it.memo ? `<div class="bz-ex-memo"><p class="tiny">Önce şu kısa bir süre gösterilir, sonra kaybolur:</p>${it.memo.frames.length > 1 ? `<div class="bz-digits-inline">${it.memo.frames.join('')}</div>` : it.memo.frames[0]}</div>` : '';
+    exBox.innerHTML = `<div class="bz-example">${memo}${itemHTML(it, { picked: it.answer, reveal: true })}<p class="hint-box bz-why"><b>Çözüm:</b> ${esc(it.explain)}</p></div>`;
+  }
+  body.querySelector('#bz-ex-next').onclick = () => { exSeed += 1; paintExample(); };
+  paintExample();
+  body.querySelectorAll('[data-lv]').forEach((b) => {
+    b.onclick = () => {
+      level = b.dataset.lv;
+      setBilsemLevel(typeId, level);
+      body.querySelectorAll('[data-lv]').forEach((x) => x.classList.toggle('on', x.dataset.lv === level));
+      next();
+    };
+  });
+  const qBox = body.querySelector('#bz-q');
+  function paintStats() {
+    body.querySelector('#bz-c').textContent = sess.c;
+    body.querySelector('#bz-n').textContent = sess.n;
+    body.querySelector('#bz-s').textContent = sess.streak;
+  }
+  function next() {
+    stopBilsemTimers();
+    cur = makeItem(typeId, level, randomSeed());
+    picked = null;
+    if (cur.memo) {
+      phase = 'memo';
+      runMemo(qBox, cur, () => { phase = 'q'; paintQ(); });
+    } else { phase = 'q'; paintQ(); }
+  }
+  function paintQ() {
+    shownAt = Date.now();
+    const reveal = picked !== null;
+    let fb = '';
+    if (reveal) {
+      const ok = picked === cur.answer;
+      const up = ok && sess.streak >= 5 && level !== 'uzman';
+      fb = `<div class="bz-feedback ${ok ? 'ok' : 'bad'}">
+          <p class="bz-fb-title">${ok ? 'Doğru!' : 'Bu sefer olmadı.'}</p>
+          <p><b>Neden?</b> ${esc(cur.explain)}</p>
+          ${up ? `<p class="bz-up">Üst üste ${sess.streak} doğru! Bir üst seviyeyi denemek ister misin? <button type="button" class="btn" id="bz-up">${LV_LABEL[LV_ORDER[LV_ORDER.indexOf(level) + 1]]} seviyeye geç</button></p>` : ''}
+          <button type="button" class="btn primary" id="bz-next">Sonraki soru →</button>
+        </div>`;
+    }
+    qBox.innerHTML = `<div class="bz-item">${itemHTML(cur, { picked, reveal })}</div>${fb}`;
+    qBox.querySelectorAll('[data-opt]').forEach((b) => {
+      b.onclick = () => {
+        if (picked !== null) return;
+        picked = Number(b.dataset.opt);
+        const ok = picked === cur.answer;
+        sess.n += 1; sess.c += ok ? 1 : 0; sess.streak = ok ? sess.streak + 1 : 0;
+        const ms = Date.now() - shownAt;
+        addBilsemAttempts([{ type: typeId, level, ok, ms, mode: 'konu' }], { durationSec: Math.min(ms / 1000, 120) });
+        paintStats();
+        paintQ();
+        qBox.querySelector('.bz-feedback')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+    });
+    const nx = qBox.querySelector('#bz-next');
+    if (nx) nx.onclick = next;
+    const up = qBox.querySelector('#bz-up');
+    if (up) up.onclick = () => { level = LV_ORDER[LV_ORDER.indexOf(level) + 1]; setBilsemLevel(typeId, level); sess.streak = 0; body.querySelectorAll('[data-lv]').forEach((x) => x.classList.toggle('on', x.dataset.lv === level)); next(); };
+  }
+  next();
+}
+
+/* ---------- deneme sınavı ---------- */
+export const PRESETS = {
+  karma: { label: 'Karma (kolay–zor)', mix: { kolay: 0.3, orta: 0.45, zor: 0.25 } },
+  sinav: { label: 'Sınav ayarı (orta–zor)', mix: { orta: 0.5, zor: 0.4, uzman: 0.1 } },
+  zorlu: { label: 'Zorlayıcı (zor–uzman)', mix: { zor: 0.5, uzman: 0.5 } },
+};
+function pickLevel(mix) {
+  let x = Math.random();
+  for (const [k, v] of Object.entries(mix)) { if ((x -= v) <= 0) return k; }
+  return Object.keys(mix).pop();
+}
+export function buildDeneme(count, preset) {
+  const types = TYPES.map((t) => t.id);
+  const order = [];
+  while (order.length < count) {
+    const round = types.slice().sort(() => Math.random() - 0.5);
+    for (const t of round) if (order.length < count) order.push(t);
+  }
+  // aynı tip art arda gelmesin
+  for (let i = 1; i < order.length; i++) {
+    if (order[i] === order[i - 1]) {
+      const j = order.findIndex((t, k) => k > i && t !== order[i - 1]);
+      if (j > 0) [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
+  return order.map((t) => makeItem(t, pickLevel(PRESETS[preset].mix), randomSeed()));
+}
+
+function renderDenemeIntro(body) {
+  let count = 36, preset = 'sinav';
+  const paint = () => {
+    const est = Math.round(TYPES.reduce((s, t) => s + itemTime(t.id, 'orta'), 0) / TYPES.length * count / 60);
+    body.innerHTML = `
+      <div class="card bz-intro">
+        <p class="kicker">Benzer formatta deneme · resmî sınav değildir</p>
+        <h2 class="serif" style="font-size:32px;margin:6px 0 10px">Tablet deneme sınavı</h2>
+        <p class="lesson-p">Akış, ORGM'nin 2019'da yayımladığı grup tarama tanıtım sürümündeki biçime benzer: her sorunun kendi süresi vardır, süre bitince bir sonraki soruya kendiliğinden geçilir ve geri dönülmez. Sorular bu uygulamada özgün olarak üretilir; gerçek sınav sorusu değildir ve gerçek sınavın soru tipleri, sayısı ya da süreleri farklı olabilir.</p>
+        <ul class="bz-rules">
+          <li>Her sorunun kendi süresi var (20–65 saniye). <b>Son 10 saniye sağ üst köşede</b> görünür.</li>
+          <li>Bir seçeneğe dokununca cevap kaydedilir ve sonraki soruya geçilir. <b>Geri dönüş yok.</b></li>
+          <li>Hafıza sorularında önce bir resim ya da rakamlar gösterilir, sonra kaybolur.</li>
+          <li>Süre biterse soru boş sayılır. Emin olamadığında tahmin etmek boş bırakmaktan iyidir.</li>
+        </ul>
+        <div class="bz-intro-opts">
+          <div><p class="kicker">Soru sayısı</p><div class="chips">${[30, 36, 40].map((n) => `<button type="button" class="chip${n === count ? ' on' : ''}" data-n="${n}">${n} soru</button>`).join('')}</div></div>
+          <div><p class="kicker">Zorluk</p><div class="chips">${Object.entries(PRESETS).map(([k, p]) => `<button type="button" class="chip${k === preset ? ' on' : ''}" data-p="${k}">${p.label}</button>`).join('')}</div></div>
+        </div>
+        <p class="tiny">Tahmini süre: yaklaşık ${est} dakika. Sessiz bir ortam, dolu bir şarj ve tek oturuş önerilir.</p>
+        <button type="button" class="btn primary bz-big" id="bz-start">Denemeyi başlat</button>
+      </div>`;
+    body.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { count = Number(b.dataset.n); paint(); }; });
+    body.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { preset = b.dataset.p; paint(); }; });
+    body.querySelector('#bz-start').onclick = () => runDeneme(body, buildDeneme(count, preset), preset);
+  };
+  paint();
+}
+
+export function runDeneme(body, items, preset) {
+  stopBilsemTimers();
+  const res = items.map(() => ({ picked: null, ms: 0 }));
+  const started = Date.now();
+  let idx = 0;
+  let timer = null;
+  let aborted = false;
+  function show() {
+    stopBilsemTimers();
+    if (aborted) return;
+    if (idx >= items.length) return finish();
+    const it = items[idx];
+    body.innerHTML = `
+      <div class="card bz-exam">
+        <div class="bz-exam-bar">
+          <span class="bz-exam-count">Soru <b>${idx + 1}</b> / ${items.length}</span>
+          <span class="bz-exam-prog"><span style="width:${(idx / items.length) * 100}%"></span></span>
+          <span class="bz-timer" id="bz-timer" aria-live="polite"></span>
+        </div>
+        <div id="bz-exam-q"></div>
+        <div class="bz-exam-foot"><button type="button" class="btn ghost" id="bz-quit">Denemeyi bırak</button></div>
+      </div>`;
+    body.querySelector('#bz-quit').onclick = () => {
+      if (confirm('Deneme yarıda bırakılsın mı? Bu denemenin sonuçları kaydedilmez.')) { aborted = true; stopBilsemTimers(); location.hash = '#/studyo/deneme'; }
+    };
+    const q = body.querySelector('#bz-exam-q');
+    if (it.memo) runMemo(q, it, () => question(it, q));
+    else question(it, q);
+  }
+  function question(it, q) {
+    q.innerHTML = `<div class="bz-item exam">${itemHTML(it, { exam: true })}</div>`;
+    const t0 = Date.now();
+    const limit = it.time * 1000;
+    const tEl = body.querySelector('#bz-timer');
+    let done = false;
+    const advance = (picked) => {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      res[idx] = { picked, ms: Math.min(limit, Date.now() - t0) };
+      if (picked !== null) {
+        q.querySelectorAll('[data-opt]').forEach((b) => { b.disabled = true; b.classList.toggle('picked', Number(b.dataset.opt) === picked); });
+      }
+      setTimeout(() => { idx += 1; show(); }, picked !== null ? 350 : 600);
+    };
+    timer = setInterval(() => {
+      const left = Math.ceil((limit - (Date.now() - t0)) / 1000);
+      if (left <= 10 && left > 0) { tEl.textContent = left; tEl.classList.add('on'); }
+      if (left <= 0) { tEl.textContent = '0'; advance(null); }
+    }, 200);
+    addCleanup(() => clearInterval(timer));
+    q.querySelectorAll('[data-opt]').forEach((b) => { b.onclick = () => advance(Number(b.dataset.opt)); });
+  }
+  function finish() {
+    const durationSec = Math.round((Date.now() - started) / 1000);
+    const byType = {};
+    let correct = 0, blank = 0;
+    items.forEach((it, i) => {
+      const r = res[i];
+      const ok = r.picked === it.answer;
+      correct += ok ? 1 : 0;
+      blank += r.picked === null ? 1 : 0;
+      const b = byType[it.type] || (byType[it.type] = { n: 0, c: 0, ms: 0 });
+      b.n += 1; b.c += ok ? 1 : 0; b.ms += r.ms;
+    });
+    const rec = { id: 'dn-' + Date.now().toString(36), at: new Date().toISOString(), preset, total: items.length, correct, blank, durationSec, byType };
+    addBilsemAttempts(items.map((it, i) => ({ type: it.type, level: it.level, ok: res[i].picked === it.answer, ms: res[i].ms, mode: 'deneme', blank: res[i].picked === null })), { durationSec });
+    addDenemeRecord(rec);
+    renderDenemeResult(body, items, res, rec);
+  }
+  show();
+}
+
+function renderDenemeResult(body, items, res, rec) {
+  const pct = Math.round((rec.correct / rec.total) * 100);
+  const rows = Object.entries(rec.byType).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
+  const wrong = items.map((it, i) => ({ it, r: res[i], i })).filter(({ it, r }) => r.picked !== it.answer);
+  body.innerHTML = `
+    <div class="card bz-result">
+      <p class="kicker">Deneme sonucu · benzer formatta deneme</p>
+      <div class="bz-score">
+        <div class="bz-ring" style="--p:${pct}"><span>%${pct}</span></div>
+        <div>
+          <h2 class="serif" style="font-size:34px;margin:0">${rec.correct} / ${rec.total} doğru</h2>
+          <p class="lesson-p">${rec.blank} boş · toplam süre ${fmtSec(rec.durationSec)} · ${esc(PRESETS[rec.preset].label)}</p>
+          <p class="tiny">${pct >= 80 ? 'Çok güçlü bir deneme. Bir dahaki sefere zorluğu bir kademe artırabilirsin.' : pct >= 60 ? 'İyi bir deneme. Aşağıdaki en zayıf tiplerde birkaç konu çalışması fark yaratır.' : 'Bu denemede zorlanılan tipler belli oldu. Önce o tiplerde konu çalışması yapıp sonra yeniden deneyin.'}</p>
+        </div>
+      </div>
+      <p class="sec left"><span>Tiplere göre</span></p>
+      <table class="bz-dtable bz-typetable"><thead><tr><th>Soru tipi</th><th>Doğru</th><th>Ort. süre</th><th></th></tr></thead><tbody>
+      ${rows.map(([t, b]) => `<tr><td><a href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].name)}</a></td><td><b>${b.c}/${b.n}</b></td><td>${(b.ms / b.n / 1000).toFixed(1)} sn</td><td class="barcell"><span class="bz-minibar"><span style="width:${Math.round((b.c / b.n) * 100)}%"></span></span></td></tr>`).join('')}
+      </tbody></table>
+      <div class="actions">
+        <a class="btn primary" href="#/studyo/deneme">Yeni deneme</a>
+        <a class="btn" href="#/studyo">Genel bakışa dön</a>
+      </div>
+    </div>
+    ${wrong.length ? `<p class="sec"><span>Yanlış ve boş sorular (${wrong.length})</span></p>
+    <div class="bz-review">${wrong.map(({ it, r, i }) => `
+      <details class="card bz-rev">
+        <summary><span class="tag ${r.picked === null ? 'mute' : 'berry'}">${r.picked === null ? 'Boş' : 'Yanlış'}</span> <b>${i + 1}. soru</b> · ${esc(TYPE_BY_ID[it.type].name)} · ${LV_LABEL[it.level]}</summary>
+        ${it.memo ? `<div class="bz-ex-memo"><p class="tiny">Gösterilen:</p>${it.memo.frames.length > 1 ? `<div class="bz-digits-inline">${it.memo.frames.join('')}</div>` : it.memo.frames[0]}</div>` : ''}
+        <div class="bz-item">${itemHTML(it, { picked: r.picked, reveal: true })}</div>
+        <p class="hint-box bz-why"><b>Çözüm:</b> ${esc(it.explain)}</p>
+      </details>`).join('')}</div>` : ''}`;
+}
+
+/* ---------- günlük karışık set ---------- */
+export function buildGunluk(n = 16) {
+  const stats = bilsemTypeStats(TYPES.map((t) => t.id));
+  const weights = TYPES.map((t) => {
+    const s = stats[t.id];
+    if (!s.n) return 2;
+    const acc = (s.recentAcc ?? s.acc) / 100;
+    return 1 + 3 * (1 - acc);
+  });
+  const chosen = [];
+  const counts = {};
+  while (chosen.length < n) {
+    const tot = weights.reduce((a, b) => a + b, 0);
+    let x = Math.random() * tot, i = 0;
+    while ((x -= weights[i]) > 0) i++;
+    const t = TYPES[Math.min(i, TYPES.length - 1)].id;
+    if ((counts[t] || 0) >= 3) continue;
+    if (chosen.length && chosen[chosen.length - 1] === t) continue;
+    counts[t] = (counts[t] || 0) + 1;
+    chosen.push(t);
+  }
+  return chosen.map((t) => makeItem(t, stats[t].rec, randomSeed()));
+}
+function renderGunluk(body) {
+  const items = buildGunluk(16);
+  const started = Date.now();
+  const log = [];
+  let idx = 0, picked = null, shownAt = 0;
+  const clock = setInterval(() => { const el = body.querySelector('#bz-clock'); if (el) el.textContent = fmtSec((Date.now() - started) / 1000); }, 1000);
+  addCleanup(() => clearInterval(clock));
+  function shell(inner) {
+    return `<div class="card bz-exam bz-daily">
+      <div class="bz-exam-bar">
+        <span class="bz-exam-count">Günlük set · <b>${Math.min(idx + 1, items.length)}</b> / ${items.length}</span>
+        <span class="bz-exam-prog"><span style="width:${(idx / items.length) * 100}%"></span></span>
+        <span class="bz-clock" id="bz-clock">${fmtSec((Date.now() - started) / 1000)}</span>
+      </div>
+      ${inner}
+    </div>`;
+  }
+  function show() {
+    if (idx >= items.length) return done();
+    picked = null;
+    const it = items[idx];
+    body.innerHTML = shell(`<p class="tiny bz-daily-tag">${esc(TYPE_BY_ID[it.type].name)} · ${LV_LABEL[it.level]}</p><div id="bz-q"></div>`);
+    const q = body.querySelector('#bz-q');
+    if (it.memo) runMemo(q, it, () => paintQ());
+    else paintQ();
+  }
+  function paintQ() {
+    const it = items[idx];
+    const q = body.querySelector('#bz-q');
+    if (!q) return;
+    if (picked === null) shownAt = Date.now();
+    const reveal = picked !== null;
+    const ok = picked === it.answer;
+    q.innerHTML = `<div class="bz-item">${itemHTML(it, { picked, reveal })}</div>${reveal ? `<div class="bz-feedback ${ok ? 'ok' : 'bad'}"><p class="bz-fb-title">${ok ? 'Doğru!' : 'Bu sefer olmadı.'}</p><p><b>Neden?</b> ${esc(it.explain)}</p><button type="button" class="btn primary" id="bz-next">${idx + 1 < items.length ? 'Sonraki →' : 'Sonucu gör →'}</button></div>` : ''}`;
+    q.querySelectorAll('[data-opt]').forEach((b) => {
+      b.onclick = () => {
+        if (picked !== null) return;
+        picked = Number(b.dataset.opt);
+        log.push({ type: it.type, level: it.level, ok: picked === it.answer, ms: Date.now() - shownAt, mode: 'gunluk' });
+        paintQ();
+        q.querySelector('.bz-feedback')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+    });
+    const nx = q.querySelector('#bz-next');
+    if (nx) nx.onclick = () => { idx += 1; show(); };
+  }
+  function done() {
+    clearInterval(clock);
+    const dur = Math.round((Date.now() - started) / 1000);
+    addBilsemAttempts(log, { durationSec: dur });
+    const c = log.filter((x) => x.ok).length;
+    const by = {};
+    for (const a of log) { const b = by[a.type] || (by[a.type] = { n: 0, c: 0 }); b.n++; b.c += a.ok ? 1 : 0; }
+    body.innerHTML = `<div class="card bz-result">
+      <p class="kicker">Günlük set bitti</p>
+      <h2 class="serif" style="font-size:34px;margin:4px 0">${c} / ${log.length} doğru · ${fmtSec(dur)}</h2>
+      <p class="lesson-p">Bugünkü set kaydedildi. Yarınki set, bugün zorlanılan tiplere biraz daha ağırlık verecek.</p>
+      <div class="bz-chipline">${Object.entries(by).map(([t, b]) => `<a class="tag ${b.c === b.n ? 'sage' : b.c === 0 ? 'berry' : 'ochre'}" href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].short)} ${b.c}/${b.n}</a>`).join('')}</div>
+      <div class="actions"><a class="btn primary" href="#/studyo">Genel bakışa dön</a><a class="btn" href="#/studyo/deneme">Deneme sınavı</a></div>
+    </div>`;
+  }
+  show();
+}
+
+/* ---------- ebeveyn paneli için özet ---------- */
+export function bilsemPanelHTML() {
+  const stats = bilsemTypeStats(TYPES.map((t) => t.id));
+  const b = getBilsem();
+  const total = b.attempts.length;
+  const correct = b.attempts.filter((a) => a.ok).length;
+  const played = Object.entries(stats).filter(([, s]) => s.n > 0);
+  const weak = weakest(stats, 5);
+  const den = b.denemeler.slice(-6).reverse();
+  const strong = played.filter(([, s]) => s.n >= 5).sort((a, c) => (c[1].recentAcc ?? 0) - (a[1].recentAcc ?? 0)).slice(0, 3);
+  const untouched = TYPES.filter((t) => !stats[t.id].n).map((t) => t.short);
+  return `
+    <div class="card bz-panel">
+      <div class="bz-panel-top">
+        <div><div class="metric-mini"><b>${total}</b><span>soru</span></div></div>
+        <div><div class="metric-mini"><b>%${total ? Math.round((correct / total) * 100) : 0}</b><span>doğruluk</span></div></div>
+        <div><div class="metric-mini"><b>${played.length}/${TYPES.length}</b><span>tip denendi</span></div></div>
+        <div><div class="metric-mini"><b>${b.denemeler.length}</b><span>deneme</span></div></div>
+      </div>
+      <div class="bz-panel-cols">
+        <div>
+          <p class="kicker">En zayıf tipler (son 20 soru)</p>
+          ${weak.length ? `<div class="areas">${weak.map(([id, s]) => `<div class="area"><div class="n">${esc(TYPE_BY_ID[id].name)}</div><div class="bar berry"><span style="width:${s.recentAcc ?? s.acc}%"></span></div><div class="pct">%${s.recentAcc ?? s.acc}</div></div>`).join('')}</div>` : '<p class="tiny">En az 5 soru çözülen tip olunca burada görünür.</p>'}
+          ${strong.length ? `<p class="tiny">Güçlü olduğu tipler: ${strong.map(([id, s]) => `${esc(TYPE_BY_ID[id].short)} (%${s.recentAcc})`).join(', ')}.</p>` : ''}
+          ${untouched.length && untouched.length < TYPES.length ? `<p class="tiny">Hiç denenmeyen: ${esc(untouched.join(', '))}.</p>` : ''}
+        </div>
+        <div>
+          <p class="kicker">Deneme geçmişi</p>
+          ${den.length ? denemeTable(den) : '<p class="tiny">Henüz deneme yok.</p>'}
+        </div>
+      </div>
+      <a class="btn" href="#/studyo">BİLSEM Çalışma Alanı'nı aç →</a>
+    </div>`;
+}
+export function bilsemWeakText() {
+  const stats = bilsemTypeStats(TYPES.map((t) => t.id));
+  const w = weakest(stats, 2);
+  if (!w.length) return null;
+  return w.map(([id, s]) => `${TYPE_BY_ID[id].name} (%${s.recentAcc ?? s.acc})`).join(' ve ');
+}

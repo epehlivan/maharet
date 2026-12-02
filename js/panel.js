@@ -5,6 +5,7 @@ import {
 } from './store.js';
 import { subjectsForGrade, allTopicIds } from './curriculum.js';
 import { GAMES } from './games.js';
+import { bilsemPanelHTML, bilsemWeakText } from './bilsem-alan.js';
 
 const AREA_BAR = { matris: '', hafiza: 'slate', dikkat: 'ochre', mantik: 'sage' };
 
@@ -120,7 +121,10 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
         <p class="tiny">Toplam tamamlanan konu: <b>${s.topicsDone || 0}</b></p>
       </div>
 
-      <p class="sec"><span>BİLSEM bilişsel alanlar</span></p>
+      <p class="sec"><span>BİLSEM Çalışma Alanı · soru tipleri ve denemeler</span></p>
+      ${bilsemPanelHTML()}
+
+      <p class="sec"><span>BİLSEM oyunları</span></p>
       <div class="card">
         <div class="areas">
           ${GAMES.map((g) => {
@@ -138,6 +142,7 @@ export function renderPanel(root, { schools, bilsem, onChange }) {
       <p class="sec"><span>Odak önerisi</span></p>
       <div class="card rec">
         <p>${escapeHtml(recommend(s))}</p>
+        ${bilsemWeakText() ? `<p>${escapeHtml(`BİLSEM çalışma alanında şu an en çok zorlanılan tipler: ${bilsemWeakText()}. Bu tiplerde konu çalışması (strateji + çözümlü örnek) yapıp ardından günlük seti çözmek iyi bir sıra olur.`)}</p>` : ''}
       </div>
 
       <div class="studio-top" style="margin-top:22px">

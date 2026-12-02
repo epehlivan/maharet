@@ -26,7 +26,12 @@ function emptyStudentSlice() {
     topics: {},
     customTopics: [],
     radar: { schools: {}, customSchools: [], checklist: {} },
+    bilsem: emptyBilsem(),
   };
+}
+
+function emptyBilsem() {
+  return { attempts: [], denemeler: [], levels: {} };
 }
 
 function emptyDb() {
@@ -41,6 +46,7 @@ function emptyDb() {
     topicsByStudent: {},
     customTopicsByStudent: {},
     radarByStudent: {},
+    bilsemByStudent: {},
   };
 }
 
@@ -61,6 +67,15 @@ function ensureSlice(db, id) {
   if (!db.topicsByStudent[id]) db.topicsByStudent[id] = {};
   if (!db.customTopicsByStudent[id]) db.customTopicsByStudent[id] = [];
   if (!db.radarByStudent[id]) db.radarByStudent[id] = { schools: {}, customSchools: [], checklist: {} };
+  // BİLSEM çalışma alanı (sonradan eklendi; eski kayıtlara dokunmadan boş dilim açılır)
+  if (!db.bilsemByStudent || typeof db.bilsemByStudent !== 'object') db.bilsemByStudent = {};
+  const b = db.bilsemByStudent[id];
+  if (!b || typeof b !== 'object') db.bilsemByStudent[id] = emptyBilsem();
+  else {
+    if (!Array.isArray(b.attempts)) b.attempts = [];
+    if (!Array.isArray(b.denemeler)) b.denemeler = [];
+    if (!b.levels || typeof b.levels !== 'object') b.levels = {};
+  }
 }
 
 function migrateLegacy(db) {
@@ -328,6 +343,9 @@ export const BADGES = [
   { id: 'dort-alan', name: 'Dört Alan', mark: '◆', desc: 'Dört oyunu da denedi.' },
   { id: 'yirmilik', name: 'Yirmilik', mark: '20', desc: 'Toplam 20 görev tamamladı.' },
   { id: 'konu-on', name: 'On Konu', mark: 'X', desc: 'Öğrenme sürecinde 10 konu tamamladı.' },
+  { id: 'ilk-deneme', name: 'İlk Deneme', mark: 'D', desc: 'İlk BİLSEM benzeri deneme sınavını bitirdi.' },
+  { id: 'yuz-soru', name: 'Yüz Soru', mark: 'C', desc: 'BİLSEM çalışma alanında 100 soru çözdü.' },
+  { id: 'uzman-on', name: 'Uzman Avcısı', mark: 'U', desc: 'Uzman seviyesinde 10 doğru cevap verdi.' },
 ];
 
 export function getBadges() {
@@ -360,6 +378,9 @@ export function unlockBadges(doPersist = true) {
     'dort-alan': () => new Set(sessions.map((s) => s.game)).size >= 4,
     'yirmilik': () => sessions.reduce((n, s) => n + (s.total || 0), 0) >= 20,
     'konu-on': () => topics.length >= 10,
+    'ilk-deneme': () => (d.bilsemByStudent[id].denemeler || []).length >= 1,
+    'yuz-soru': () => (d.bilsemByStudent[id].attempts || []).length >= 100,
+    'uzman-on': () => (d.bilsemByStudent[id].attempts || []).filter((a) => a.l === 'uzman' && a.ok).length >= 10,
   };
   const now = new Date().toISOString();
   for (const b of BADGES) {
@@ -537,7 +558,95 @@ export function resetActiveStudent() {
   d.topicsByStudent[id] = slice.topics;
   d.customTopicsByStudent[id] = slice.customTopics;
   d.radarByStudent[id] = slice.radar;
+  d.bilsemByStudent[id] = slice.bilsem;
   persist(d);
+}
+
+/* ---------------- BİLSEM çalışma alanı ---------------- */
+const MAX_ATTEMPTS = 4000;
+
+export function getBilsem() {
+  const d = loadDb();
+  ensureSlice(d, sid());
+  return d.bilsemByStudent[sid()];
+}
+
+/**
+ * Bir ya da daha çok cevabı kaydeder. a = { type, level, ok, ms, mode, blank? }
+ * Çalışma süresi günlük dakikaya ve seriye işlenir.
+ */
+export function addBilsemAttempts(list, { durationSec = 0 } = {}) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  const b = d.bilsemByStudent[id];
+  const now = new Date().toISOString();
+  for (const a of list) {
+    b.attempts.push({ t: a.type, l: a.level, ok: !!a.ok, ms: Math.max(0, Math.round(a.ms || 0)), m: a.mode || 'konu', at: a.at || now, ...(a.blank ? { bos: true } : {}) });
+  }
+  if (b.attempts.length > MAX_ATTEMPTS) b.attempts = b.attempts.slice(-MAX_ATTEMPTS);
+  if (durationSec > 0) {
+    addDailyMinutes(durationSec, todayISO(), false);
+    updateStreak(now, false);
+  }
+  const unlocked = unlockBadges(false);
+  persist(d);
+  return { unlocked };
+}
+
+export function addDenemeRecord(rec) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  d.bilsemByStudent[id].denemeler.push(rec);
+  if (d.bilsemByStudent[id].denemeler.length > 200) d.bilsemByStudent[id].denemeler = d.bilsemByStudent[id].denemeler.slice(-200);
+  unlockBadges(false);
+  persist(d);
+  return rec;
+}
+
+export function setBilsemLevel(type, level) {
+  const d = loadDb();
+  const id = sid();
+  ensureSlice(d, id);
+  d.bilsemByStudent[id].levels[type] = level;
+  persist(d, false);
+}
+
+const LV = ['kolay', 'orta', 'zor', 'uzman'];
+/** Tip başına özet: n, c, acc, ortalama süre, son 20 sorudaki doğruluk, önerilen seviye. */
+export function bilsemTypeStats(typeIds) {
+  const b = getBilsem();
+  const out = {};
+  for (const t of typeIds) out[t] = { n: 0, c: 0, ms: 0, acc: null, recentAcc: null, level: b.levels[t] || null, byLevel: {} };
+  for (const a of b.attempts) {
+    const s = out[a.t];
+    if (!s) continue;
+    s.n += 1; s.c += a.ok ? 1 : 0; s.ms += a.ms || 0;
+    const bl = s.byLevel[a.l] || (s.byLevel[a.l] = { n: 0, c: 0 });
+    bl.n += 1; bl.c += a.ok ? 1 : 0;
+  }
+  for (const t of typeIds) {
+    const s = out[t];
+    s.acc = s.n ? Math.round((s.c / s.n) * 100) : null;
+    s.avgSec = s.n ? Math.round(s.ms / s.n / 100) / 10 : null;
+    const recent = b.attempts.filter((a) => a.t === t).slice(-20);
+    s.recentAcc = recent.length ? Math.round((recent.filter((a) => a.ok).length / recent.length) * 100) : null;
+    s.rec = recommendLevel(t, b);
+  }
+  return out;
+}
+
+export function recommendLevel(type, b = getBilsem()) {
+  let lv = b.levels[type] || 'kolay';
+  const at = b.attempts.filter((a) => a.t === type && a.l === lv).slice(-10);
+  if (at.length >= 8) {
+    const acc = at.filter((a) => a.ok).length / at.length;
+    const i = LV.indexOf(lv);
+    if (acc >= 0.8 && i < 3) lv = LV[i + 1];
+    else if (acc < 0.4 && i > 0) lv = LV[i - 1];
+  }
+  return lv;
 }
 
 export function resetAll() {
