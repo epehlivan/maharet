@@ -17,12 +17,12 @@ export const brand = {
 
 ## Ne var?
 
-1. **Öğrenme Süreci** (varsayılan sekme) — sınıf seçici (1–8), okul dersleri ve merak alanları, MEB’e yaslanan ünite/konu kartları (özellikle 3. ve 4. sınıf zengin), kısa özet + örnek + pekiştirme soruları, özel konu ekleme (Anlat), ödev yardımı (Faz 1 yerel deneme kipi), Rehber (sesli anlat / sesli cevap, Web Speech API, `tr-TR`).
-2. **BİLSEM Stüdyosu** — dört oynanabilir bilişsel oyun (Görsel Matris, Hafıza Dizisi, Dikkat & Fark, Mantık & Şifre), üç zorluk, ipucu, günlük 20 dakika hedefi, seri ve rozetler.
+1. **Öğrenme Süreci** (varsayılan sekme) — sınıf seçici (1–8), okul dersleri ve merak alanları, MEB’e yaslanan ünite/konu kartları. 3. sınıf (Matematik, Türkçe, Hayat Bilgisi, Fen Bilimleri, İngilizce) `js/curriculum3.js` ile genişletildi: 68 konu, 515 soru; her konuda **Temel / Gelişim / Zorlayıcı** seviye, çok adımlı ve yeni nesil (tablo, sütun grafiği, çok koşullu) sorular, okuma metni + çıkarım soruları, çözüm stratejisi; kısa özet + örnek + pekiştirme soruları, özel konu ekleme (Anlat), ödev yardımı (Faz 1 yerel deneme kipi), Rehber (sesli anlat / sesli cevap, Web Speech API, `tr-TR`).
+2. **BİLSEM Çalışma Alanı** (`#/studyo`) — 5 grupta 19 özgün soru tipi (görsel matris, şekil analojisi, üst üste koyma, eksik parça, dikkat & fark, ayna, gölge, küp sayma/görünüş, kâğıt katlama, terazi, sayı dizisi, sayı tablosu, harf–rakam şifre, konum/sahne/rakam hafızası, eş–zıt anlam, sözel benzeşim, sınıflama), her biri **kolay / orta / zor / uzman** seviyede tohumlu SVG üreteçlerle. Üç kip: **Konu çalışması** (strateji, çözümlü örnek, geri bildirimli alıştırma, 5 doğruda seviye önerisi), **Deneme sınavı** (30/36/40 soru, soru başına süre, son 10 saniye sağ üstte, otomatik geçiş, geri dönüş yok, tip bazlı sonuç; *benzer formatta deneme*, resmî sınav değildir) ve **Günlük karışık set** (~15 dk, zorlanılan tiplere ağırlıklı). Eski dört oyun «Oyunlar» alt sekmesinde durur. Takip öğrenci bazlıdır ve Ebeveyn Paneli’nde de görünür.
 3. **Sınav Radarı** — resmi 2026–2027 BİLSEM takvimi (aday gösterme: 30 Kasım–4 Aralık 2026) ve kontrol listesi; İstanbul’dan doğrulanmış 52 kurum (32 özel okul/kampüs ve 20 MEB proje ortaokulu), ev adresi **Çekmeköy Mehmet Akif Mahallesi**’ne kuş uçuşu uzaklığına göre sıralanır. İlçe süzgeçlerinin yanında **Okul Türü** süzgeci (`Tümü`, `Özel Okul`, `MEB Proje Okulu`) vardır. Resmi 2027 duyurusu olanlar rozetle ayrılır; tarihi henüz açıklanmayanlar «Tipik Dönem» olarak işaretlenir. Uydurma tarih yazılmaz.
 4. **Ebeveyn Paneli** — seçili öğrencinin MEB konu tamamlama özeti, BİLSEM’in dört bilişsel alanı, odak önerisi, son seanslar ve yaklaşan tarihler. «Örnek veri yükle» / «Verileri sıfırla» yalnızca aktif profili etkiler.
 
-Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`maharet:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`. Çocuk verisi bir sunucuya gitmez.
+Tüm ilerleme, hedefler, seriler, rozetler, tamamlanan konular, BİLSEM seansları, radar favorileri ve panel analitikleri aktif `studentId` altında `localStorage` içinde durur (`maharet:db`). Şema, ileride Supabase veya Cloudflare D1’e taşınmaya hazırdır: `students[]`, `sessionsByStudent`, `topicsByStudent`, `radarByStudent`, `bilsemByStudent` (BİLSEM denemeleri ve soru denemeleri; eski kayıtlar silinmeden otomatik eklenir). Çocuk verisi bir sunucuya gitmez.
 
 ## Yerelde çalıştırma
 
@@ -47,7 +47,14 @@ npm run radar              # raporu JSON olarak yazar, önbelleği değiştirmez
 npm run radar:write        # data/radar-cache.json günceller (git'e eklenmez)
 ```
 
-Bu betik resmi sayfaları çeker, görünür metni hash’ler ve önceki özetle karşılaştırır. Cloudflare Worker veya GitHub Actions cron ile aynı dosya kullanılabilir.
+İçerik doğrulayıcıları:
+
+```bash
+npm run bilsem     # 19 tip × 4 seviye × 200 soru: tek doğru şık, tekrar eden çeldirici yok
+npm run mufredat   # müfredat: cevap indeksi, açıklama, şık tekrarı, sayısal cevapların hesapla kontrolü
+```
+
+Radar betiği resmi sayfaları çeker, görünür metni hash’ler ve önceki özetle karşılaştırır. Cloudflare Worker veya GitHub Actions cron ile aynı dosya kullanılabilir.
 
 ## GitHub’a itmek ve domaine almak
 
@@ -77,6 +84,9 @@ css/styles.css             # Sekiz Durak teması (Aydınlık / Kâğıt / Gece) 
 js/brand.js                # marka adı, kicker, slogan, rehber adı
 js/store.js                # çok öğrencili localStorage şeması
 js/curriculum.js           # 1–8. sınıf ünite/konu haritası ve merak alanları
+js/curriculum3.js          # 3. sınıf zengin içerik (seviyeler, okuma metni, tablo/grafik)
+js/bilsem/                 # BİLSEM soru üreteçleri (core, gorsel, uzamsal, sayisal, hafiza, sozel)
+js/bilsem-alan.js          # BİLSEM Çalışma Alanı arayüzü (konu, deneme, günlük set)
 js/ogrenme.js, profiles.js, icons.js
 js/app.js                  # yönlendirme
 js/theme.js                # Aydınlık / Kâğıt / Gece okuma teması
@@ -86,6 +96,7 @@ data/schools.json          # 52 okul (32 özel + 20 MEB proje), resmi bağlantı
 data/bilsem.json           # resmi takvim
 data/radar-sources.json    # izlenecek sayfalar
 scripts/check-radar.mjs
+scripts/check-bilsem.mjs, check-curriculum.mjs   # içerik doğrulayıcıları
 static/vendor/fonts/       # Newsreader + Plus Jakarta Sans (latin ve latin-ext, çevrimdışı ğüşıİöç)
 screenshots/               # güncel arayüz görüntüleri
 ```

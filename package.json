@@ -1,12 +1,15 @@
 {
   "name": "maharet",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Maharet — öğrenme süreci, BİLSEM stüdyosu, İstanbul özel ve MEB proje okulu sınav radarı (Çekmeköy yakınlık sıralaması) ve ebeveyn paneli.",
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 4173",
     "radar": "node scripts/check-radar.mjs",
-    "radar:write": "node scripts/check-radar.mjs --write-cache"
+    "radar:write": "node scripts/check-radar.mjs --write-cache",
+    "bilsem": "node scripts/check-bilsem.mjs",
+    "mufredat": "node scripts/check-curriculum.mjs",
+    "check": "node scripts/check-bilsem.mjs && node scripts/check-curriculum.mjs"
   }
 }
