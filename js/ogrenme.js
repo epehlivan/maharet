@@ -7,6 +7,7 @@ import {
   SUBJECTS, MERAK, subjectsForGrade, subjectById, getUnits, topicKey,
   allTopicIds, findTopic,
 } from './curriculum.js';
+import { TIERS } from './curriculum3.js';
 import { subjectIcon, icon } from './icons.js';
 
 function escapeHtml(s) {
@@ -69,6 +70,7 @@ export function renderOgrenme(root) {
     selected: null, // { unitId, topicId, custom?: obj }
     qIndex: 0,
     picked: {},
+    tier: null, // temel | gelisim | zorlayici (konuda varsa)
     speaking: false,
     listening: false,
     chat: [],
@@ -267,6 +269,7 @@ export function renderOgrenme(root) {
         }
         state.qIndex = 0;
         state.picked = {};
+        state.tier = null;
         state.chat = [];
         paint();
       };
@@ -339,6 +342,7 @@ export function renderOgrenme(root) {
           state.sub = 'konular';
           state.qIndex = 0;
           state.picked = {};
+        state.tier = null;
           paint();
           return;
         }
@@ -355,6 +359,7 @@ export function renderOgrenme(root) {
             state.sub = 'konular';
             state.qIndex = 0;
             state.picked = {};
+        state.tier = null;
             paint();
             return;
           }
@@ -371,6 +376,7 @@ export function renderOgrenme(root) {
             state.sub = 'konular';
             state.qIndex = 0;
             state.picked = {};
+        state.tier = null;
             paint();
             return;
           }
@@ -393,6 +399,7 @@ export function renderOgrenme(root) {
     state.sub = 'konular';
     state.qIndex = 0;
     state.picked = {};
+        state.tier = null;
     state.query = '';
     paint();
   }
@@ -420,33 +427,99 @@ export function renderOgrenme(root) {
     }).join('');
   }
 
+  // Konudaki soru seviyeleri (temel / gelişim / zorlayıcı) ve seçili seviyenin soruları.
+  function tierInfo(topic) {
+    const all = (topic && topic.questions) || [];
+    const present = TIERS.filter((x) => all.some((q) => (q.tier || 'temel') === x.id));
+    const tier = present.some((x) => x.id === state.tier) ? state.tier : (present[0] ? present[0].id : 'temel');
+    const qs = present.length > 1 ? all.filter((q) => (q.tier || 'temel') === tier) : all;
+    return { all, present, tier, qs };
+  }
+
+  function tableHTML(tb) {
+    return `<div class="lesson-table-wrap"><table class="lesson-table">
+      ${tb.cap ? `<caption>${escapeHtml(tb.cap)}</caption>` : ''}
+      <thead><tr>${tb.head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+      <tbody>${tb.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+
+  function barsHTML(b) {
+    const W = 420, H = 210, L = 34, B = 34, T = 16;
+    const max = Math.max(...b.values);
+    const step = max > 100 ? 50 : max > 40 ? 10 : max > 16 ? 5 : 2;
+    const top = Math.ceil(max / step) * step;
+    const n = b.values.length;
+    const slot = (W - L - 8) / n;
+    const bw = Math.min(46, slot * 0.6);
+    const y = (v) => H - B - (v / top) * (H - B - T);
+    let grid = '';
+    for (let v = 0; v <= top; v += step) {
+      grid += `<line x1="${L}" x2="${W - 4}" y1="${y(v)}" y2="${y(v)}" class="lg-grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="lg-ax">${v}</text>`;
+    }
+    const bars = b.values.map((v, i) => {
+      const x = L + slot * i + (slot - bw) / 2;
+      return `<rect x="${x}" y="${y(v)}" width="${bw}" height="${H - B - y(v)}" rx="5" class="lg-bar"/>
+        <text x="${x + bw / 2}" y="${y(v) - 5}" text-anchor="middle" class="lg-val">${v}</text>
+        <text x="${x + bw / 2}" y="${H - B + 17}" text-anchor="middle" class="lg-lbl">${escapeHtml(b.labels[i])}</text>`;
+    }).join('');
+    return `<figure class="lesson-graph">
+      ${b.cap ? `<figcaption>${escapeHtml(b.cap)}${b.unit ? ` <span>(${escapeHtml(b.unit)})</span>` : ''}</figcaption>` : ''}
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(b.cap || 'Sütun grafiği')}">${grid}${bars}</svg>
+    </figure>`;
+  }
+
   function lessonHTML() {
     const rec = topicPayload();
     if (!rec || !rec.topic) return `<div class="card"><p class="empty">Konu bulunamadı.</p></div>`;
     const t = rec.topic;
-    const qs = t.questions || [];
+    const { present, tier, qs } = tierInfo(t);
     const q = qs[state.qIndex];
     const finished = qs.length && Object.keys(state.picked).length >= qs.length;
     const key = rec.key;
-    const already = !!(getTopics()[key] && getTopics()[key].completedAt);
+    const recProg = getTopics()[key] || {};
+    const already = !!recProg.completedAt;
+    const tierDone = (id) => !!(recProg.tiers && recProg.tiers[id]);
+    const multi = present.length > 1;
+    const tierName = (present.find((x) => x.id === tier) || {}).name || '';
+    const doneHere = multi ? tierDone(tier) : already;
+    let tierBar = '';
+    if (multi) {
+      tierBar = `<div class="tier-bar" role="tablist" aria-label="Soru seviyesi">
+        ${present.map((x) => {
+          const n = t.questions.filter((qq) => (qq.tier || 'temel') === x.id).length;
+          const r = recProg.tiers && recProg.tiers[x.id];
+          return `<button type="button" role="tab" class="tier-chip t-${x.id}${x.id === tier ? ' on' : ''}" data-tier="${x.id}" aria-selected="${x.id === tier}">
+            <b>${escapeHtml(x.name)}</b><span>${r ? `${r.correct}/${r.total} ✓` : `${n} soru`}</span></button>`;
+        }).join('')}
+      </div>`;
+    }
     let qBlock = '';
     if (!qs.length) {
       qBlock = `<p class="tiny">Bu konuda hazır pekiştirme sorusu yok. Rehbere bir soru yazabilirsin.</p>
         ${already ? '' : `<button type="button" class="btn primary" id="mark-done">Konuyu tamamladım</button>`}`;
     } else if (finished) {
       const ok = qs.filter((_, i) => state.picked[i] === qs[i].answer).length;
+      const nextTier = multi ? present[present.findIndex((x) => x.id === tier) + 1] : null;
       qBlock = `<div class="lesson-q">
-        <p class="kicker">Pekiştirme bitti</p>
-        <p class="feedback">${ok} / ${qs.length} doğru. ${already ? 'Bu konu tamamlandı.' : 'Harika, konuyu tamamlayabilirsin.'}</p>
-        ${already ? '' : `<button type="button" class="btn primary" id="mark-done">Konuyu tamamla</button>`}
+        <p class="kicker">Pekiştirme bitti${multi ? ' · ' + escapeHtml(tierName) : ''}</p>
+        <p class="feedback">${ok} / ${qs.length} doğru. ${doneHere ? 'Bu seviye kaydedildi.' : 'Sonucu kaydedebilirsin.'}</p>
+        <div class="row-btns">
+          ${doneHere ? '' : `<button type="button" class="btn primary" id="mark-done">${multi ? 'Seviyeyi kaydet' : 'Konuyu tamamla'}</button>`}
+          <button type="button" class="btn ghost" id="retry-tier">Yeniden çöz</button>
+          ${nextTier ? `<button type="button" class="btn ghost" data-tier="${nextTier.id}">Sonraki seviye: ${escapeHtml(nextTier.name)} →</button>` : ''}
+        </div>
       </div>`;
     } else if (q) {
       const chosen = state.picked[state.qIndex];
       const locked = chosen != null;
       qBlock = `<div class="lesson-q">
-        <p class="kicker">Pekiştirme · ${state.qIndex + 1} / ${qs.length}</p>
+        <p class="kicker">Pekiştirme${multi ? ' · ' + escapeHtml(tierName) : ''} · ${state.qIndex + 1} / ${qs.length}</p>
+        ${q.passage ? `<div class="lesson-passage"><p class="lp-k">Okuma metni</p><p>${escapeHtml(q.passage)}</p></div>` : ''}
+        ${q.table ? tableHTML(q.table) : ''}
+        ${q.bars ? barsHTML(q.bars) : ''}
         <p class="prompt">${escapeHtml(q.q)}</p>
-        <div class="choices q-choices">
+        <div class="choices q-choices${q.choices.some((c) => c.length > 38) ? ' long' : ''}">
           ${q.choices.map((c, i) => {
             let cls = 'choice';
             if (locked && i === q.answer) cls += ' good';
@@ -467,6 +540,8 @@ export function renderOgrenme(root) {
         <p class="lesson-p">${escapeHtml(t.summary)}</p>
         <p class="sec left"><span>Örnek</span></p>
         <p class="lesson-p ex">${escapeHtml(t.example)}</p>
+        ${t.strategy ? `<p class="sec left"><span>Çözüm stratejisi</span></p><p class="lesson-p strat">${escapeHtml(t.strategy)}</p>` : ''}
+        ${multi ? `<p class="sec left"><span>Soru seviyesi</span></p>${tierBar}` : ''}
         ${qBlock}
       </div>
     `;
@@ -484,19 +559,37 @@ export function renderOgrenme(root) {
     if (next) next.onclick = () => { state.qIndex += 1; paint(); };
     const done = el.querySelector('#mark-done');
     if (done) done.onclick = completeTopic;
+    const retry = el.querySelector('#retry-tier');
+    if (retry) retry.onclick = () => { state.qIndex = 0; state.picked = {}; paint(); };
+    el.querySelectorAll('[data-tier]').forEach((b) => {
+      b.onclick = () => {
+        state.tier = b.dataset.tier;
+        state.qIndex = 0;
+        state.picked = {};
+        paint();
+      };
+    });
   }
 
   function completeTopic() {
     const rec = topicPayload();
     if (!rec) return;
-    const qs = rec.topic.questions || [];
+    const { present, tier, qs } = tierInfo(rec.topic);
     const ok = qs.filter((q, i) => state.picked[i] === q.answer).length;
-    markTopicProgress(rec.key, {
-      completedAt: new Date().toISOString(),
+    const prev = getTopics()[rec.key] || {};
+    const patch = {
+      completedAt: prev.completedAt || new Date().toISOString(),
       correct: ok,
       total: qs.length,
-    });
-    state.chat.push({ from: 'rehber', text: `Tebrikler, “${rec.topic.title}” konusunu tamamladın. İstersen bir sonraki konuya geçebilir veya bana yeni bir soru yazabilirsin.` });
+    };
+    if (present.length > 1) {
+      patch.tiers = { ...(prev.tiers || {}), [tier]: { correct: ok, total: qs.length, at: new Date().toISOString() } };
+    }
+    markTopicProgress(rec.key, patch);
+    const tn = (present.find((x) => x.id === tier) || {}).name;
+    state.chat.push({ from: 'rehber', text: present.length > 1
+      ? `“${rec.topic.title}” konusunda ${tn} seviyesini kaydettim (${ok}/${qs.length}). Bir üst seviyeyi denemek ister misin?`
+      : `Tebrikler, “${rec.topic.title}” konusunu tamamladın. İstersen bir sonraki konuya geçebilir veya bana yeni bir soru yazabilirsin.` });
     paint();
   }
 
