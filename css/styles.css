@@ -805,3 +805,26 @@ label.sr textarea, #hw-text{
 .lesson .q-choices .choice{min-height:54px;padding:10px 14px;justify-items:start;text-align:left;font-size:15px;color:var(--ink)}
 .lesson .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 @media (max-width:560px){.lesson .q-choices{grid-template-columns:1fr}.tier-chip{min-width:0;flex:1}}
+
+/* ── BİLSEM Kaynaklar ── */
+.ky-intro{margin-bottom:12px}
+.ky-warn{margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--amber);background:var(--amber-soft);color:var(--amber-deep);font-size:14px;line-height:1.55}
+.ky-tip{margin:0}
+.ky-chips{margin-bottom:12px}
+.ky-count{font-weight:700;opacity:.75;margin-left:2px}
+.ky-top{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--sans);color:var(--ink-soft);min-height:44px;cursor:pointer}
+.ky-top input{width:20px;height:20px;accent-color:var(--emerald)}
+.ky-legend{margin:2px 0 14px}
+.ky-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ky-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--bg-elev);box-shadow:var(--shadow)}
+.ky-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ky-stars{color:var(--amber);letter-spacing:2px;font-size:15px;white-space:nowrap}
+.ky-stars .off{color:var(--line);opacity:.8}
+.ky-title{margin:0;font:600 16px/1.35 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.ky-note{margin:0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.ky-meta{margin:0;overflow-wrap:anywhere}
+.ky-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.ky-link{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ky-foot{margin-top:14px;line-height:1.6}
+@media (max-width:560px){.ky-grid{grid-template-columns:1fr}.ky-card{padding:14px}}
+

@@ -38,7 +38,7 @@ veya `npm start`.
 
 **Windows PC’de:** klasörü kopyaladıktan sonra `baslat.bat` (veya `baslat.ps1`) dosyasına çift tıklayın. Betik `http://localhost:4173/` adresinde yerel sunucuyu açar ve tarayıcıyı başlatır. Sırayla `python`, `py`, `npx serve` ve PowerShell’in gömülü `HttpListener` yedeği denenir; ek kurulum gerekmez (Python varsa tercih edilir).
 
-Uzak bir Git deposuna itmeyin; bu paket yerelde çalışmak içindir.
+Yayın GitHub Pages üzerinden yapılır (xepehlivan/maharet, main); bu paket aynı zamanda yerelde de çalışır.
 
 Sınav radarı tarayıcısı (Node 18+; ek paket yok):
 
@@ -52,6 +52,7 @@ npm run radar:write        # data/radar-cache.json günceller (git'e eklenmez)
 ```bash
 npm run bilsem     # 19 tip × 4 seviye × 200 soru: tek doğru şık, tekrar eden çeldirici yok
 npm run mufredat   # müfredat: cevap indeksi, açıklama, şık tekrarı, sayısal cevapların hesapla kontrolü
+npm run kaynaklar  # BİLSEM Kaynaklar verisi: şema, https bağlantıları, yıldız aralığı (--online ile bağlantıları dener)
 ```
 
 Radar betiği resmi sayfaları çeker, görünür metni hash’ler ve önceki özetle karşılaştırır. Cloudflare Worker veya GitHub Actions cron ile aynı dosya kullanılabilir.
@@ -94,6 +95,7 @@ js/studyo.js, games.js     # stüdyo ve oyunlar
 js/radar.js, panel.js
 data/schools.json          # 52 okul (32 özel + 20 MEB proje), resmi bağlantılar
 data/bilsem.json           # resmi takvim
+data/bilsem-kaynaklar.json # BİLSEM Kaynaklar listesi (dış bağlantılar, resmî değil; son kontrol 15 Ara 2026)
 data/radar-sources.json    # izlenecek sayfalar
 scripts/check-radar.mjs
 scripts/check-bilsem.mjs, check-curriculum.mjs   # içerik doğrulayıcıları

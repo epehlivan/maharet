@@ -1,0 +1,459 @@
+{
+ "checked": "2026-12-15",
+ "checkedLabel": "15 Aralık 2026",
+ "disclaimer": "Bu liste resmî değildir. MEB, ön değerlendirme için resmî hazırlık materyali ya da soru yayımlamaz; ‘çıkmış soru’ diyen kaynaklara temkinli yaklaşın. Bağlantılar Maharet dışındaki sitelere gider; içerikleri ve ücretleri o sitelere aittir ve zamanla değişebilir. Maharet hiçbir soruyu kopyalamaz, yalnızca bağlantı verir.",
+ "tip": "Videoyu sadece izlemek yetmez: kısa oturumlar yapın (10–15 dk). Soruda videoyu durdurun, Selim önce kendi çözsün, sonra çözümü izleyip ‘neden?’ diye konuşun. Aynı gün birden fazla video izlemek yerine bir tip + birkaç soru çalışmak daha verimlidir.",
+ "categories": [
+  {
+   "id": "youtube",
+   "label": "YouTube"
+  },
+  {
+   "id": "pdf",
+   "label": "Ücretsiz PDF / Test"
+  },
+  {
+   "id": "app",
+   "label": "Uygulama"
+  },
+  {
+   "id": "kitap",
+   "label": "Kitap / Deneme"
+  },
+  {
+   "id": "rehber",
+   "label": "Veli Rehberi"
+  }
+ ],
+ "channels": [
+  {
+   "label": "BilsemTeknik YouTube kanalı",
+   "url": "https://www.youtube.com/@bilsemteknik"
+  }
+ ],
+ "items": [
+  {
+   "id": "yt-hXHT9b5AyYA",
+   "cat": "youtube",
+   "title": "BİLSEM Soruları 2026: 1, 2 ve 3. Sınıf 36 Soru Çözümlü | Tablet Sınavı Soru Tipleri",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=hXHT9b5AyYA",
+   "stars": 3,
+   "note": "1, 2 ve 3. sınıftan 12'şer soru, tek videoda çözümleriyle. Soru tiplerini ilk tanımak için en iyi başlangıç; durdur, çocuk çözsün, sonra çözümü izle.",
+   "duration": "25:40",
+   "date": "3 Kas 2026",
+   "group": "Soru çözümü"
+  },
+  {
+   "id": "yt-WAy3zYScPJA",
+   "cat": "youtube",
+   "title": "BİLSEM nedir, nasıl girilir? Aday gösterme, 1. ve 2. aşama adım adım (2026)",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=WAy3zYScPJA",
+   "stars": 3,
+   "note": "Ebeveyn için: aday gösterme, tablet sınavı ve 2. aşamayı sade anlatıyor. Çocuğa değil, veliye yönelik; uzun, bölüm bölüm izlenebilir.",
+   "duration": "40:19",
+   "date": "9 Eki 2026",
+   "group": "Veli bilgilendirme"
+  },
+  {
+   "id": "yt-K-CAX1ehOY8",
+   "cat": "youtube",
+   "title": "BİLSEM Matris Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=K-CAX1ehOY8",
+   "stars": 3,
+   "note": "Matris (tablodaki eksik kutuyu bulma) tipi için satır ve sütun kuralını adım adım gösterir.",
+   "duration": "9:00",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-U37N5qYn_W0",
+   "cat": "youtube",
+   "title": "BİLSEM Örüntü Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=U37N5qYn_W0",
+   "stars": 3,
+   "note": "‘Sırada ne var?’ sorularında başa dönen ve ilerleyen dizileri ayırt etmeyi öğretir.",
+   "duration": "8:33",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-bmroDGTAFT0",
+   "cat": "youtube",
+   "title": "BİLSEM Desen Tamamlama Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=bmroDGTAFT0",
+   "stars": 2,
+   "note": "Resimden kopan parçayı bulma sorusu için kısa konu anlatımı.",
+   "duration": "6:28",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-uPMeYq25aqo",
+   "cat": "youtube",
+   "title": "BİLSEM Benzeşim Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=uPMeYq25aqo",
+   "stars": 2,
+   "note": "İlk çiftteki değişimi ikinci çifte uygulama (benzeşim) mantığını gösterir.",
+   "duration": "6:51",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-wyig0m5n5Ak",
+   "cat": "youtube",
+   "title": "BİLSEM Küp Sayma Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=wyig0m5n5Ak",
+   "stars": 3,
+   "note": "Gizli küpleri de sayma alışkanlığı için; Selim'in Uzamsal çalışmasını destekler.",
+   "duration": "8:09",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-18Z0BZ9f0Ms",
+   "cat": "youtube",
+   "title": "BİLSEM Küp Döndürme Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=18Z0BZ9f0Ms",
+   "stars": 3,
+   "note": "Küp döndüğünde hangi yüzün göründüğünü zihinde canlandırma çalışması.",
+   "duration": "14:52",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-u7xkQc1PfyQ",
+   "cat": "youtube",
+   "title": "BİLSEM Perspektif ve Küp Görünüm Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=u7xkQc1PfyQ",
+   "stars": 2,
+   "note": "Gözün olduğu yerden görünüm sorularına hazırlık; 3. sınıf için biraz zor kalabilir, birlikte izleyin.",
+   "duration": "12:35",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-Uayi4qt7zgY",
+   "cat": "youtube",
+   "title": "BİLSEM Şifreleme Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=Uayi4qt7zgY",
+   "stars": 2,
+   "note": "Harf–sayı–şekil eşleştirme ve ters çözme mantığını anlatır.",
+   "duration": "11:45",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-leyWIdB1tvY",
+   "cat": "youtube",
+   "title": "BİLSEM Yansıma Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=leyWIdB1tvY",
+   "stars": 2,
+   "note": "Aynadaki görüntü sorularında yön ve simetri fikrini oturtur.",
+   "duration": "8:10",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-4atzvLXcNbQ",
+   "cat": "youtube",
+   "title": "BİLSEM Gölge Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=4atzvLXcNbQ",
+   "stars": 2,
+   "note": "Şekil–gölge eşleştirme için kısa anlatım.",
+   "duration": "12:37",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-tvWqyfqjs2o",
+   "cat": "youtube",
+   "title": "BİLSEM Figürsel Eşitlik Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=tvWqyfqjs2o",
+   "stars": 2,
+   "note": "Şekillerle terazi/denge soruları; Sayısal çalışmadaki terazi tipine yakın.",
+   "duration": "13:24",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-pLmQi3vvz84",
+   "cat": "youtube",
+   "title": "BİLSEM Farklı Olanı Bul Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=pLmQi3vvz84",
+   "stars": 2,
+   "note": "Gruba uymayanı bulma sorularının mantığı.",
+   "duration": "8:37",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-HzJR5WDHBhk",
+   "cat": "youtube",
+   "title": "BİLSEM Görsel Hafıza Soruları Nasıl Çözülür? Konu Anlatımı | Mercek",
+   "source": "BilsemTeknik",
+   "url": "https://www.youtube.com/watch?v=HzJR5WDHBhk",
+   "stars": 2,
+   "note": "Görsel bellek sorularında dikkat ve kodlama ipuçları.",
+   "duration": "9:04",
+   "date": "4 Ara 2026",
+   "group": "Konu anlatımı"
+  },
+  {
+   "id": "yt-b8cut-LFAgQ",
+   "cat": "youtube",
+   "title": "3. Sınıf BİLSEM Soruları – Sınava Hazırlık 2025-2026 #4",
+   "source": "Uzaktan Öğren",
+   "url": "https://www.youtube.com/watch?v=b8cut-LFAgQ",
+   "stars": 2,
+   "note": "Doğrudan 3. sınıf düzeyinde, sakin bir anlatımla çözülmüş sorular. Geçen yılın serisi; format benzer ama sorular bu yılın değil.",
+   "duration": "9:00",
+   "date": "14 Ara 2025",
+   "group": "Soru çözümü"
+  },
+  {
+   "id": "yt-8OFyYOxpJC8",
+   "cat": "youtube",
+   "title": "Bilsem 2. Aşama | Mülakat Soruları | Genel Zihinsel Yetenek",
+   "source": "Ayaz Hoca",
+   "url": "https://www.youtube.com/watch?v=8OFyYOxpJC8",
+   "stars": 1,
+   "note": "Nisan–Haziran'daki bireysel değerlendirme (2. aşama) hakkında genel bilgi. Şimdilik erken; ön değerlendirme geçilirse izlenebilir. Yayın yılı doğrulanamadı.",
+   "duration": "7:46",
+   "group": "Veli bilgilendirme"
+  },
+  {
+   "id": "pdf-bt-tipler",
+   "cat": "pdf",
+   "title": "BİLSEM Soruları: 12 soru tipi, mini testler",
+   "source": "BilsemTeknik",
+   "url": "https://bilsemteknik.com/bilsem-sorulari",
+   "stars": 3,
+   "note": "Matris, örüntü, küp, şifre, yansıma, gölge gibi 12 tipin ücretsiz mini testleri; kayıt yok, her soru süreli, çözüm videolu.",
+   "meta": "Ücretsiz · kayıt gerekmez"
+  },
+  {
+   "id": "pdf-bt-3sinif",
+   "cat": "pdf",
+   "title": "3. Sınıf BİLSEM Soruları (çevrimiçi)",
+   "source": "BilsemTeknik",
+   "url": "https://bilsemteknik.com/bilsem-sorulari/3-sinif",
+   "stars": 3,
+   "note": "3. sınıf için ücretsiz çözülebilir sorular; her sorunun çözüm videosu var.",
+   "meta": "Ücretsiz"
+  },
+  {
+   "id": "pdf-bt-3pdf",
+   "cat": "pdf",
+   "title": "3. Sınıf BİLSEM Soruları PDF (12 soru, cevap anahtarlı)",
+   "source": "BilsemTeknik",
+   "url": "https://bilsemteknik.com/bilsem-sorulari/pdf/3-sinif-bilsem-sorulari.pdf",
+   "stars": 3,
+   "note": "Yazdırıp kâğıtta çözmek için; ekran süresi olmadan çalışmak isterseniz iyi. Cevap anahtarı ve yazılı çözümler içinde.",
+   "meta": "PDF · ücretsiz"
+  },
+  {
+   "id": "pdf-bilsemtablet",
+   "cat": "pdf",
+   "title": "BİLSEM Tablet Sınavı Ücretsiz Deneme (1, 2, 3. sınıf)",
+   "source": "BilsemGo / bilsemtablet.com",
+   "url": "https://bilsemtablet.com/",
+   "stars": 2,
+   "note": "Tablette sınav gibi, soru başı 60 sn süreli 49 soruluk deneme; hesap gerekmez, cevap anahtarlı PDF'i de var. Yeni bir site; sorular siteye ait, resmî değil.",
+   "meta": "Ücretsiz · hesap gerekmez"
+  },
+  {
+   "id": "pdf-mbak",
+   "cat": "pdf",
+   "title": "BİLSEM Hazırlık – Deneme Sınavı: Tablet Sınavı Provası",
+   "source": "MB Akıllı Tahtam",
+   "url": "https://www.mbakillitahtam.com/arac/bilsem-deneme-sinavi",
+   "stars": 2,
+   "note": "Önce örnek, sonra alıştırma, sonra süreli sınav; geri dönüş yok. Tablet sınavının akışına alışmak için iyi bir prova.",
+   "meta": "Ücretsiz çevrimiçi araç"
+  },
+  {
+   "id": "pdf-plus-oruntu",
+   "cat": "pdf",
+   "title": "BİLSEM Örüntü Soruları: Sınıfa göre örnek ve çözüm",
+   "source": "Bilsem Plus",
+   "url": "https://www.bilsemplus.com/blog/oruntu-sorulari",
+   "stars": 2,
+   "note": "Örüntü tipi için sınıf sınıf çözümlü örnekler. Sitenin takvim bilgisi güncel olmayabilir; tarihler için BİLSEM sekmesine bakın.",
+   "meta": "Ücretsiz"
+  },
+  {
+   "id": "pdf-kids",
+   "cat": "pdf",
+   "title": "3. Sınıf BİLSEM Soruları",
+   "source": "BİLSEM Kids",
+   "url": "https://bilsemkids.com/sorular/3-sinif",
+   "stars": 1,
+   "note": "Soru tiplerine göre örnekler var; kalite ve çeşit diğerlerinden zayıf, yardımcı kaynak olarak bakılabilir.",
+   "meta": "Ücretsiz"
+  },
+  {
+   "id": "pdf-meb2015",
+   "cat": "pdf",
+   "title": "MEB 22 Mart 2015 Öğrenci Seçme Sınavı kitapçıkları (2. ve 3. sınıf)",
+   "source": "MEB ÖDSGM (resmî)",
+   "url": "https://odsgm.meb.gov.tr/www/22032015-tarihinde-yapilan-bilim-ve-sanat-merkezleri-ogrenci-secme-sinavinin-soru-ve-cevaplari-yayinlanmistir/icerik/27",
+   "stars": 1,
+   "note": "MEB'in yayımladığı son gerçek sorular, ama kâğıt sınav formatı (Türkçe, Matematik, Genel Yetenek). Bugünkü tablet sınavına benzemez; yalnızca görmek için. Telif hakkı MEB'e aittir, Maharet'e kopyalanmadı.",
+   "meta": "2015 · resmî · eski format"
+  },
+  {
+   "id": "app-bt",
+   "cat": "app",
+   "title": "BilsemTeknik: BİLSEM Hazırlık",
+   "source": "Salva Yazılım (BilsemTeknik)",
+   "url": "https://play.google.com/store/apps/details?id=com.bilsemteknik",
+   "links": [
+    {
+     "label": "Google Play",
+     "url": "https://play.google.com/store/apps/details?id=com.bilsemteknik"
+    },
+    {
+     "label": "App Store",
+     "url": "https://apps.apple.com/tr/app/bilsemteknik-bi-lsem-haz%C4%B1rl%C4%B1k/id1546710633"
+    }
+   ],
+   "stars": 3,
+   "note": "1, 2, 3. sınıf için günlük testler ve denemeler, yanlış sorunun mantığını gösterir. Ücretsiz hesapta bir deneme ve bir günlük test açık; geri kalanı Star/Premium paketlerde (ücretli).",
+   "meta": "Ücretsiz indir · uygulama içi satın alma"
+  },
+  {
+   "id": "app-plus",
+   "cat": "app",
+   "title": "Bilsem Plus",
+   "source": "Bilsem Plus",
+   "url": "https://www.bilsemplus.com/uygulama",
+   "stars": 2,
+   "note": "Matris, örüntü, benzeşim, küp, şifre, hafıza kategorilerinde setler ve süreli karışık deneme. İndirme ücretsiz, bazı setler abonelikle açılıyor; abonelik mağaza hesabından yönetilir.",
+   "meta": "Ücretsiz indir · abonelik"
+  },
+  {
+   "id": "app-yula",
+   "cat": "app",
+   "title": "Bilsem Tablet Sınavı – Yula",
+   "source": "Osman Ertem Unat",
+   "url": "https://apps.apple.com/tr/app/bilsem-tablet-s%C4%B1nav%C4%B1-yula/id6793629793",
+   "stars": 2,
+   "note": "7–9 yaş için: önce konuyu sesli anlatıyor, sonra mini sorular ve deneme. Mağaza sayfasında reklam yok deniyor. Şimdilik App Store'da gördüm; Android sürümü doğrulanmadı.",
+   "meta": "Ücretsiz · uygulama içi satın alma · iPhone/iPad"
+  },
+  {
+   "id": "book-tonguc",
+   "cat": "kitap",
+   "title": "Bilsem Hazırlık Soru Bankası (1-2-3. sınıflar)",
+   "source": "Tonguç Akademi",
+   "url": "https://www.tongucmagaza.com/urun/bilsem-hazirlik-soru-bankasi",
+   "stars": 2,
+   "note": "Mantık, dikkat, görsel algı, matris ve sayısal ilişkiler. Kâğıtta çalışmak için; yayınevinin kendi soruları, resmî soru değildir. Tüm sınıfları kapsıyor, 3. sınıf kısmını kontrol edin.",
+   "meta": "229,00 TL + KDV (tongucmagaza.com, 15 Ara 2026'da görüldü)"
+  },
+  {
+   "id": "book-fark",
+   "cat": "kitap",
+   "title": "Bilsem 3. Sınıf Soru Bankası – Tacettin Kandemir",
+   "source": "Fark Yayınları",
+   "url": "https://pegem.net/urun/Bilsem-3-Sinif-Soru-Bankasi-73463",
+   "stars": 1,
+   "note": "Doğrudan 3. sınıfa yönelik bir soru bankası. İçeriğini ve güncelliğini inceleyemedim; satın almadan önce örnek sayfalara bakın.",
+   "meta": "Liste 325,00 TL, indirimli 211,25 TL (pegem.net, 15 Ara 2026'da görüldü)"
+  },
+  {
+   "id": "book-evrensel",
+   "cat": "kitap",
+   "title": "3. Sınıf BİLSEM Tablet 5'li Deneme",
+   "source": "Evrensel İletişim",
+   "url": "https://www.palmekitabevi.com/evrensel-iletisim-yayinlari_3sinif-bilsem-tablet_5li-deneme",
+   "stars": 1,
+   "note": "32 sayfalık kâğıt deneme seti; 2023 basımı, yani en yeni soru stilini yansıtmayabilir.",
+   "meta": "225,00 ₺ liste, 157,50 ₺ indirimli (palmekitabevi.com, 15 Ara 2026'da görüldü)"
+  },
+  {
+   "id": "rehber-orgm-duyuru",
+   "cat": "rehber",
+   "title": "MEB ORGM: Tanılama süreci başladı (1 Aralık 2026 duyurusu)",
+   "source": "MEB ORGM (resmî)",
+   "url": "https://orgm.meb.gov.tr/www/bilim-ve-sanat-merkezleri-ogrenci-tanilama-ve-yerlestirme-surecine-iliskin-islemler-1-2-ve-3-sinif-duzeyinde-genel-zihinsel-resim-ve-muzik-yetenek-alanlarinda-basladi/icerik/3714/tr",
+   "stars": 3,
+   "note": "Resmî duyuru ve tanıtım videolarının bulunduğu sayfa. Soru örneği içermez.",
+   "meta": "Resmî"
+  },
+  {
+   "id": "rehber-orgm-video-genel",
+   "cat": "rehber",
+   "title": "Resmî tanıtım videosu: Genel Zihinsel Yetenek Alanı",
+   "source": "MEB ORGM (resmî)",
+   "url": "https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_12/6b0e8a43d343c554972986_Genel_Zihinsel_Yetenek_Alan%C4%B1.mp4",
+   "stars": 3,
+   "note": "Genel zihinsel yetenek alanının resmî tanıtımı. Öğretmen ve veli bilgilendirmesi için; soru örneği yok.",
+   "meta": "Video (MP4) · Aralık 2026"
+  },
+  {
+   "id": "rehber-orgm-video-surec",
+   "cat": "rehber",
+   "title": "Resmî tanıtım videosu: Tanılama ve yerleştirme süreci",
+   "source": "MEB ORGM (resmî)",
+   "url": "https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_12/6b0e8a1fc0274142697279_2026-2027_Tan%C4%B1lama_Video_2.mp4",
+   "stars": 3,
+   "note": "2026-2027 sürecini resmî olarak anlatan video. Soru örneği içermez.",
+   "meta": "Video (MP4) · Aralık 2026"
+  },
+  {
+   "id": "rehber-tamakala",
+   "cat": "rehber",
+   "title": "BİLSEM'e Nasıl Hazırlanılır? 2026-2027 Veli Rehberi",
+   "source": "Tamakala Games",
+   "url": "https://tamakalagames.com/rehber/bilsem-hazirlik/",
+   "stars": 3,
+   "note": "Süreç, soru tipleri ve evde kısa, oyunlaştırılmış çalışma önerileri; kurs şart değil diyor. Sitenin kendi oyununu da tanıtıyor. Son güncelleme: 19 Kas 2026.",
+   "meta": "Rehber"
+  },
+  {
+   "id": "rehber-bt-calisilir",
+   "cat": "rehber",
+   "title": "BİLSEM için çalışılır mı? Hazırlık doğru mu?",
+   "source": "BilsemTeknik",
+   "url": "https://bilsemteknik.com/blog/bilsem-icin-calisilir-mi",
+   "stars": 2,
+   "note": "Doğru hazırlığın nasıl olması gerektiğini ve nelerden uzak durulacağını anlatan yazı; çocuğun gelişimi odaklı. Site kendi uygulamasını da öneriyor.",
+   "meta": "Rehber · 4 Ara 2026"
+  },
+  {
+   "id": "rehber-bt-cikmis",
+   "cat": "rehber",
+   "title": "BİLSEM çıkmış sorular var mı?",
+   "source": "BilsemTeknik",
+   "url": "https://bilsemteknik.com/bilsem-sorulari/cikmis-sorular",
+   "stars": 2,
+   "note": "MEB'in son yayımladığı soruların 2015'e ait ve kâğıt formatında olduğunu, tablet sınavı sorularının yayımlanmadığını açıkça söylüyor. ‘Çıkmış soru’ iddialı sitelere karşı kullanışlı.",
+   "meta": "Rehber"
+  },
+  {
+   "id": "rehber-yula",
+   "cat": "rehber",
+   "title": "BİLSEM Genel Yetenek Alanı: Sınav içeriği ve hazırlık",
+   "source": "Yula BİLSEM Rehberi",
+   "url": "https://yulabilsem.com/rehber/bilsem-genel-yetenek-alani",
+   "stars": 2,
+   "note": "Tarama ve bireysel değerlendirmenin ne ölçtüğünü, evde nasıl desteklenebileceğini anlatan veli rehberi. Güncelleme: 17 Kas 2026.",
+   "meta": "Rehber"
+  }
+ ]
+}

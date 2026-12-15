@@ -28,7 +28,7 @@ function parseHash() {
   const [tab, game, diff] = raw.split('/');
   if (tab === 'radar') return { tab: 'radar' };
   if (tab === 'panel') return { tab: 'panel' };
-  if (tab === 'studyo' && ['konu', 'deneme', 'gunluk', 'oyunlar'].includes(game)) return { tab: 'studyo', sub: game, type: diff || null };
+  if (tab === 'studyo' && ['konu', 'deneme', 'gunluk', 'kaynaklar', 'oyunlar'].includes(game)) return { tab: 'studyo', sub: game, type: diff || null };
   if (tab === 'studyo' && game && GAMES.some((g) => g.id === game)) return { tab: 'studyo', game, diff: diff || 'kolay' };
   if (tab === 'studyo') return { tab: 'studyo', sub: 'genel' };
   return { tab: 'ogrenme' };

@@ -7,6 +7,7 @@ import {
   bilsemTypeStats, recommendLevel, formatDate, formatRange, daysUntil, todayISO,
 } from './store.js';
 import { TYPES, TYPE_BY_ID, GROUPS, LEVELS, makeItem, randomSeed, itemTime } from './bilsem/index.js';
+import { renderKaynaklar } from './bilsem-kaynaklar.js';
 
 const LV_LABEL = Object.fromEntries(LEVELS.map((l) => [l.id, l.label]));
 const LV_ORDER = LEVELS.map((l) => l.id);
@@ -76,6 +77,7 @@ const SUBS = [
   { id: 'konu', label: 'Konu Çalışması' },
   { id: 'deneme', label: 'Deneme Sınavı' },
   { id: 'gunluk', label: 'Günlük Set' },
+  { id: 'kaynaklar', label: 'Kaynaklar' },
   { id: 'oyunlar', label: 'Oyunlar' },
 ];
 function headHTML(sub, bilsemCal) {
@@ -112,6 +114,7 @@ export function renderBilsemArea(root, { sub = 'genel', type = null, bilsemCal =
   if (sub === 'konu') { if (type && TYPE_BY_ID[type]) renderKonu(body, type); else renderKonuList(body); }
   else if (sub === 'deneme') renderDenemeIntro(body);
   else if (sub === 'gunluk') renderGunluk(body);
+  else if (sub === 'kaynaklar') renderKaynaklar(body);
   else renderGenel(body);
   try { window.scrollTo({ top: 0 }); } catch { /* */ }
 }

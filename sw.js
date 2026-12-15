@@ -1,4 +1,4 @@
-const CACHE = 'maharet-v3';
+const CACHE = 'maharet-v4';
 const PRECACHE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const PRECACHE = [
   './js/games.js',
   './js/studyo.js',
   './js/bilsem-alan.js',
+  './js/bilsem-kaynaklar.js',
   './js/bilsem/index.js',
   './js/bilsem/core.js',
   './js/bilsem/gorsel.js',
@@ -26,6 +27,7 @@ const PRECACHE = [
   './js/theme.js',
   './data/schools.json',
   './data/bilsem.json',
+  './data/bilsem-kaynaklar.json',
   './manifest.webmanifest',
   './static/favicon.svg',
   './static/vendor/fonts/fonts.css',

@@ -10,6 +10,7 @@
     "radar:write": "node scripts/check-radar.mjs --write-cache",
     "bilsem": "node scripts/check-bilsem.mjs",
     "mufredat": "node scripts/check-curriculum.mjs",
-    "check": "node scripts/check-bilsem.mjs && node scripts/check-curriculum.mjs"
+    "check": "node scripts/check-bilsem.mjs && node scripts/check-curriculum.mjs && node scripts/check-kaynaklar.mjs",
+    "kaynaklar": "node scripts/check-kaynaklar.mjs"
   }
 }
