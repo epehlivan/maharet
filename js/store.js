@@ -564,6 +564,8 @@ export function resetActiveStudent() {
 
 /* ---------------- BİLSEM çalışma alanı ---------------- */
 const MAX_ATTEMPTS = 4000;
+/** Soru soru inceleme için ayrıntısı saklanan deneme sayısı (öğrenci başına). */
+export const MAX_DETAIL = 25;
 
 export function getBilsem() {
   const d = loadDb();
@@ -598,8 +600,12 @@ export function addDenemeRecord(rec) {
   const d = loadDb();
   const id = sid();
   ensureSlice(d, id);
-  d.bilsemByStudent[id].denemeler.push(rec);
-  if (d.bilsemByStudent[id].denemeler.length > 200) d.bilsemByStudent[id].denemeler = d.bilsemByStudent[id].denemeler.slice(-200);
+  const list = d.bilsemByStudent[id].denemeler;
+  list.push(rec);
+  if (list.length > 200) d.bilsemByStudent[id].denemeler = list.slice(-200);
+  // Soru ayrıntısı (qs) yalnızca son MAX_DETAIL denemede tutulur; daha eskilerin özeti kalır.
+  const detailed = d.bilsemByStudent[id].denemeler.filter((x) => Array.isArray(x.qs));
+  for (const old of detailed.slice(0, Math.max(0, detailed.length - MAX_DETAIL))) delete old.qs;
   unlockBadges(false);
   persist(d);
   return rec;

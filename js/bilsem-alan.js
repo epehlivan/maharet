@@ -4,7 +4,7 @@
  */
 import {
   getActiveStudent, getBilsem, addBilsemAttempts, addDenemeRecord, setBilsemLevel,
-  bilsemTypeStats, recommendLevel, formatDate, formatRange, daysUntil, todayISO,
+  bilsemTypeStats, recommendLevel, formatDate, MAX_DETAIL, formatRange, daysUntil, todayISO,
 } from './store.js';
 import { TYPES, TYPE_BY_ID, GROUPS, LEVELS, makeItem, randomSeed, itemTime } from './bilsem/index.js';
 import { renderKaynaklar } from './bilsem-kaynaklar.js';
@@ -76,6 +76,7 @@ const SUBS = [
   { id: 'genel', label: 'Genel Bakış' },
   { id: 'konu', label: 'Konu Çalışması' },
   { id: 'deneme', label: 'Deneme Sınavı' },
+  { id: 'gecmis', label: 'Geçmiş Denemeler' },
   { id: 'gunluk', label: 'Günlük Set' },
   { id: 'kaynaklar', label: 'Kaynaklar' },
   { id: 'oyunlar', label: 'Oyunlar' },
@@ -109,10 +110,11 @@ export function bilsemShell(root, sub, bilsemCal) {
   return root.querySelector('#bz-body');
 }
 
-export function renderBilsemArea(root, { sub = 'genel', type = null, bilsemCal = null }) {
+export function renderBilsemArea(root, { sub = 'genel', type = null, bilsemCal = null, denemeId = null, filtre = null }) {
   const body = bilsemShell(root, sub, bilsemCal);
   if (sub === 'konu') { if (type && TYPE_BY_ID[type]) renderKonu(body, type); else renderKonuList(body); }
   else if (sub === 'deneme') renderDenemeIntro(body);
+  else if (sub === 'gecmis') { if (denemeId) renderGecmisDetay(body, denemeId, filtre); else renderGecmisList(body); }
   else if (sub === 'gunluk') renderGunluk(body);
   else if (sub === 'kaynaklar') renderKaynaklar(body);
   else renderGenel(body);
@@ -178,10 +180,10 @@ function renderGenel(body) {
   `;
 }
 export function denemeTable(list) {
-  return `<table class="bz-dtable"><thead><tr><th>Tarih</th><th>Ayar</th><th>Doğru</th><th>Boş</th><th>Süre</th></tr></thead><tbody>${list.map((d) => `<tr>
+  return `<div class="bz-dtable-wrap"><table class="bz-dtable"><thead><tr><th>Tarih</th><th>Ayar</th><th>Doğru</th><th>Boş</th><th>Süre</th><th></th></tr></thead><tbody>${list.map((d) => `<tr>
     <td>${esc(formatDate(todayISO(new Date(d.at))))}</td><td>${esc(PRESETS[d.preset]?.label || d.preset)}</td>
     <td><b>${d.correct}/${d.total}</b> <span class="muted">(%${Math.round((d.correct / d.total) * 100)})</span></td>
-    <td>${d.blank || 0}</td><td>${fmtSec(d.durationSec)}</td></tr>`).join('')}</tbody></table>`;
+    <td>${d.blank || 0}</td><td>${fmtSec(d.durationSec)}</td><td class="bz-dtable-act">${d.id ? `<a href="#/studyo/gecmis/${esc(d.id)}${hasDetail(d) && d.correct < d.total ? '/hatalar' : ''}">${hasDetail(d) ? (d.correct < d.total ? 'Hatalara bak' : 'İncele') : 'Özet'}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- konu listesi ---------- */
@@ -334,7 +336,7 @@ function renderDenemeIntro(body) {
         <h2 class="serif" style="font-size:32px;margin:6px 0 10px">Tablet deneme sınavı</h2>
         <p class="lesson-p">Akış, ORGM'nin 2019'da yayımladığı grup tarama tanıtım sürümündeki biçime benzer: her sorunun kendi süresi vardır, süre bitince bir sonraki soruya kendiliğinden geçilir ve geri dönülmez. Sorular bu uygulamada özgün olarak üretilir; gerçek sınav sorusu değildir ve gerçek sınavın soru tipleri, sayısı ya da süreleri farklı olabilir.</p>
         <ul class="bz-rules">
-          <li>Her sorunun kendi süresi var (20–65 saniye). <b>Son 10 saniye sağ üst köşede</b> görünür.</li>
+          <li>Her sorunun kendi süresi var (20–65 saniye). <b>Kalan süre sağ üst köşede baştan sona görünür</b>; son 10 saniyede kırmızıya döner.</li>
           <li>Bir seçeneğe dokununca cevap kaydedilir ve sonraki soruya geçilir. <b>Geri dönüş yok.</b></li>
           <li>Hafıza sorularında önce bir resim ya da rakamlar gösterilir, sonra kaybolur.</li>
           <li>Süre biterse soru boş sayılır. Emin olamadığında tahmin etmek boş bırakmaktan iyidir.</li>
@@ -345,7 +347,8 @@ function renderDenemeIntro(body) {
         </div>
         <p class="tiny">Tahmini süre: yaklaşık ${est} dakika. Sessiz bir ortam, dolu bir şarj ve tek oturuş önerilir.</p>
         <button type="button" class="btn primary bz-big" id="bz-start">Denemeyi başlat</button>
-      </div>`;
+      </div>
+      ${gecmisKutuHTML()}`;
     body.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { count = Number(b.dataset.n); paint(); }; });
     body.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { preset = b.dataset.p; paint(); }; });
     body.querySelector('#bz-start').onclick = () => runDeneme(body, buildDeneme(count, preset), preset);
@@ -370,8 +373,9 @@ export function runDeneme(body, items, preset) {
         <div class="bz-exam-bar">
           <span class="bz-exam-count">Soru <b>${idx + 1}</b> / ${items.length}</span>
           <span class="bz-exam-prog"><span style="width:${(idx / items.length) * 100}%"></span></span>
-          <span class="bz-timer" id="bz-timer" aria-live="polite"></span>
+          <span class="bz-timer" id="bz-timer" role="timer" aria-label="Bu soru için kalan süre"><span class="bz-timer-lbl">Kalan</span><b class="bz-timer-num" id="bz-timer-num">${it.time}</b><span class="bz-timer-unit">sn</span></span>
         </div>
+        <div class="bz-timebar" id="bz-timebar" aria-hidden="true"><span id="bz-timefill" style="width:100%"></span></div>
         <div id="bz-exam-q"></div>
         <div class="bz-exam-foot"><button type="button" class="btn ghost" id="bz-quit">Denemeyi bırak</button></div>
       </div>`;
@@ -387,7 +391,22 @@ export function runDeneme(body, items, preset) {
     const t0 = Date.now();
     const limit = it.time * 1000;
     const tEl = body.querySelector('#bz-timer');
+    const tNum = body.querySelector('#bz-timer-num');
+    const fill = body.querySelector('#bz-timefill');
+    const bar = body.querySelector('#bz-timebar');
     let done = false;
+    // Kalan süre ilk saniyeden itibaren görünür; son 10 saniyede uyarı (kırmızı, nabız).
+    const paintTime = () => {
+      const msLeft = Math.max(0, limit - (Date.now() - t0));
+      const left = Math.ceil(msLeft / 1000);
+      if (tNum.textContent !== String(left)) tNum.textContent = String(left);
+      fill.style.width = (msLeft / limit) * 100 + '%';
+      const warn = left <= 10;
+      tEl.classList.toggle('warn', warn);
+      bar.classList.toggle('warn', warn);
+      return left;
+    };
+    paintTime();
     const advance = (picked) => {
       if (done) return;
       done = true;
@@ -399,9 +418,8 @@ export function runDeneme(body, items, preset) {
       setTimeout(() => { idx += 1; show(); }, picked !== null ? 350 : 600);
     };
     timer = setInterval(() => {
-      const left = Math.ceil((limit - (Date.now() - t0)) / 1000);
-      if (left <= 10 && left > 0) { tEl.textContent = left; tEl.classList.add('on'); }
-      if (left <= 0) { tEl.textContent = '0'; advance(null); }
+      const left = paintTime();
+      if (left <= 0) advance(null);
     }, 200);
     addCleanup(() => clearInterval(timer));
     q.querySelectorAll('[data-opt]').forEach((b) => { b.onclick = () => advance(Number(b.dataset.opt)); });
@@ -418,18 +436,21 @@ export function runDeneme(body, items, preset) {
       const b = byType[it.type] || (byType[it.type] = { n: 0, c: 0, ms: 0 });
       b.n += 1; b.c += ok ? 1 : 0; b.ms += r.ms;
     });
-    const rec = { id: 'dn-' + Date.now().toString(36), at: new Date().toISOString(), preset, total: items.length, correct, blank, durationSec, byType };
+    // Soru ayrıntısı: [tip, seviye, tohum, seçilen (-1 = süre doldu), doğru indeks, harcanan ms, süre sınırı sn].
+    // Sorular (tip, seviye, tohum) ile birebir yeniden üretilir; SVG/seçenekler ayrıca saklanmaz.
+    const qs = items.map((it, i) => [it.type, it.level, it.seed >>> 0, res[i].picked === null ? -1 : res[i].picked, it.answer, Math.round(res[i].ms), it.time]);
+    const rec = { id: 'dn-' + Date.now().toString(36), at: new Date().toISOString(), preset, total: items.length, correct, blank, durationSec, byType, v: 1, qs };
     addBilsemAttempts(items.map((it, i) => ({ type: it.type, level: it.level, ok: res[i].picked === it.answer, ms: res[i].ms, mode: 'deneme', blank: res[i].picked === null })), { durationSec });
     addDenemeRecord(rec);
-    renderDenemeResult(body, items, res, rec);
+    renderDenemeResult(body, rec);
   }
   show();
 }
 
-function renderDenemeResult(body, items, res, rec) {
+function renderDenemeResult(body, rec) {
   const pct = Math.round((rec.correct / rec.total) * 100);
   const rows = Object.entries(rec.byType).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
-  const wrong = items.map((it, i) => ({ it, r: res[i], i })).filter(({ it, r }) => r.picked !== it.answer);
+  const wrong = rec.total - rec.correct;
   body.innerHTML = `
     <div class="card bz-result">
       <p class="kicker">Deneme sonucu · benzer formatta deneme</p>
@@ -441,23 +462,191 @@ function renderDenemeResult(body, items, res, rec) {
           <p class="tiny">${pct >= 80 ? 'Çok güçlü bir deneme. Bir dahaki sefere zorluğu bir kademe artırabilirsin.' : pct >= 60 ? 'İyi bir deneme. Aşağıdaki en zayıf tiplerde birkaç konu çalışması fark yaratır.' : 'Bu denemede zorlanılan tipler belli oldu. Önce o tiplerde konu çalışması yapıp sonra yeniden deneyin.'}</p>
         </div>
       </div>
+      <p class="bz-saved-note">✓ Bu deneme kaydedildi. Soruları ve hataları daha sonra <a href="#/studyo/gecmis">Geçmiş Denemeler</a> bölümünden yeniden açabilirsiniz.</p>
       <p class="sec left"><span>Tiplere göre</span></p>
       <table class="bz-dtable bz-typetable"><thead><tr><th>Soru tipi</th><th>Doğru</th><th>Ort. süre</th><th></th></tr></thead><tbody>
       ${rows.map(([t, b]) => `<tr><td><a href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].name)}</a></td><td><b>${b.c}/${b.n}</b></td><td>${(b.ms / b.n / 1000).toFixed(1)} sn</td><td class="barcell"><span class="bz-minibar"><span style="width:${Math.round((b.c / b.n) * 100)}%"></span></span></td></tr>`).join('')}
       </tbody></table>
       <div class="actions">
-        <a class="btn primary" href="#/studyo/deneme">Yeni deneme</a>
+        ${wrong ? `<a class="btn primary" href="#/studyo/gecmis/${esc(rec.id)}/hatalar">Hatalara bak (${wrong})</a>` : ''}
+        <a class="btn${wrong ? '' : ' primary'}" href="#/studyo/gecmis/${esc(rec.id)}/tum">Tüm soruları incele</a>
+        <a class="btn" href="#/studyo/deneme">Yeni deneme</a>
         <a class="btn" href="#/studyo">Genel bakışa dön</a>
       </div>
     </div>
-    ${wrong.length ? `<p class="sec"><span>Yanlış ve boş sorular (${wrong.length})</span></p>
-    <div class="bz-review">${wrong.map(({ it, r, i }) => `
-      <details class="card bz-rev">
-        <summary><span class="tag ${r.picked === null ? 'mute' : 'berry'}">${r.picked === null ? 'Boş' : 'Yanlış'}</span> <b>${i + 1}. soru</b> · ${esc(TYPE_BY_ID[it.type].name)} · ${LV_LABEL[it.level]}</summary>
-        ${it.memo ? `<div class="bz-ex-memo"><p class="tiny">Gösterilen:</p>${it.memo.frames.length > 1 ? `<div class="bz-digits-inline">${it.memo.frames.join('')}</div>` : it.memo.frames[0]}</div>` : ''}
-        <div class="bz-item">${itemHTML(it, { picked: r.picked, reveal: true })}</div>
-        <p class="hint-box bz-why"><b>Çözüm:</b> ${esc(it.explain)}</p>
-      </details>`).join('')}</div>` : ''}`;
+    <div id="bz-result-review"></div>`;
+  renderReviewList(body.querySelector('#bz-result-review'), rec, { filter: wrong ? 'hatalar' : 'tum', heading: true });
+}
+
+/* ---------- geçmiş denemeler ve soru inceleme ---------- */
+/** Türkçe tarih + saat: "21 Aralık 2026, 10:42" */
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${formatDate(todayISO(d))}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+const hasDetail = (d) => Array.isArray(d.qs) && d.qs.length > 0;
+
+/** Kayıtlı soru tanımından soruyu yeniden üretir. */
+function restoreQuestion(q) {
+  const [type, level, seed] = q;
+  if (!TYPE_BY_ID[type] || !LV_ORDER.includes(level)) return null;
+  try { return makeItem(type, level, seed >>> 0); } catch { return null; }
+}
+function qStatus(q, it) {
+  const ans = it ? it.answer : q[4];
+  if (q[3] === -1 || q[3] === null || q[3] === undefined) return 'bos';
+  return q[3] === ans ? 'dogru' : 'yanlis';
+}
+const STATUS = {
+  dogru: { label: 'Doğru', tag: 'sage' },
+  yanlis: { label: 'Yanlış', tag: 'berry' },
+  bos: { label: 'Süre doldu / Boş', tag: 'mute' },
+};
+function optName(it, i) {
+  if (!it || it.layout === 'cells' || it.options.length > 5) return `${i + 1}. seçenek`;
+  return 'ABCDE'[i] || `${i + 1}. seçenek`;
+}
+
+/** Soru listesi: her soru sınavdaki görseli, seçenekleri, seçilen/doğru cevabı ve "Neden?" açıklamasıyla. */
+function renderReviewList(box, rec, { filter = 'hatalar', heading = false } = {}) {
+  if (!box) return;
+  if (!hasDetail(rec)) {
+    box.innerHTML = `<div class="card bz-old-note"><p><b>Bu eski denemenin soru ayrıntısı kaydedilmemiş.</b> Yalnızca özet bilgiler (doğru, boş, süre ve tiplere göre sonuç) gösterilebiliyor. Bundan sonra bitirilen denemelerin soruları tek tek incelenebilir.</p></div>`;
+    return;
+  }
+  const qs = rec.qs.map((q, i) => { const it = restoreQuestion(q); return { q, it, i, st: qStatus(q, it) }; });
+  const bad = qs.filter((x) => x.st !== 'dogru').length;
+  const paint = () => {
+    const list = filter === 'hatalar' ? qs.filter((x) => x.st !== 'dogru') : qs;
+    box.innerHTML = `
+      ${heading ? `<p class="sec"><span>Soru inceleme</span></p>` : ''}
+      <div class="card bz-filter">
+        <div class="chips" role="tablist" aria-label="İnceleme filtresi">
+          <button type="button" class="chip${filter === 'hatalar' ? ' on' : ''}" data-f="hatalar" aria-pressed="${filter === 'hatalar'}">Yalnızca hatalar ve boşlar (${bad})</button>
+          <button type="button" class="chip${filter === 'tum' ? ' on' : ''}" data-f="tum" aria-pressed="${filter === 'tum'}">Tüm sorular (${qs.length})</button>
+        </div>
+        <p class="bz-legend tiny"><span><i class="lg good"></i>Doğru cevap</span><span><i class="lg bad"></i>Seçilen yanlış cevap</span><span><i class="lg picked"></i>Seçilen cevap</span></p>
+      </div>
+      <div class="bz-review bz-review-full">
+        ${list.length ? list.map(reviewCard).join('') : `<div class="card"><p class="empty">Bu denemede hata ya da boş soru yok. Tebrikler! Tüm soruları görmek için “Tüm sorular”ı seçin.</p></div>`}
+      </div>`;
+    box.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => { filter = b.dataset.f; paint(); }; });
+  };
+  paint();
+}
+
+function reviewCard({ q, it, i, st }) {
+  const [, level, , picked, savedAns, ms, limit] = q;
+  const type = q[0];
+  const name = TYPE_BY_ID[type]?.name || type;
+  const head = `<div class="bz-rq-head">
+      <span class="tag ${STATUS[st].tag}">${STATUS[st].label}</span>
+      <b>${i + 1}. soru</b> · ${esc(name)} · ${esc(LV_LABEL[level] || level)}
+      <span class="tiny bz-rq-time">${(ms / 1000).toFixed(1)} sn${limit ? ` / ${limit} sn` : ''}</span>
+    </div>`;
+  if (!it) return `<div class="card bz-rev bz-rq">${head}<p class="tiny">Bu soru artık yeniden üretilemiyor.</p></div>`;
+  const ans = it.answer;
+  const pk = st === 'bos' ? null : picked;
+  const changed = Number.isInteger(savedAns) && savedAns !== ans;
+  return `<article class="card bz-rev bz-rq" data-q="${i + 1}" data-st="${st}">
+    ${head}
+    ${it.memo ? `<div class="bz-ex-memo"><p class="tiny">Gösterilen (sonra kayboldu):</p>${it.memo.frames.length > 1 ? `<div class="bz-digits-inline">${it.memo.frames.join('')}</div>` : it.memo.frames[0]}</div>` : ''}
+    <div class="bz-item review">${itemHTML(it, { picked: pk, reveal: true })}</div>
+    <div class="bz-rq-answers">
+      <p><b>Seçilen cevap:</b> ${pk === null ? '<span class="tag mute">Süre doldu / Boş</span>' : `${esc(optName(it, pk))} ${st === 'dogru' ? '✓' : '✗'}`}</p>
+      <p><b>Doğru cevap:</b> ${esc(optName(it, ans))} ✓</p>
+    </div>
+    ${changed ? '<p class="tiny">Not: Bu soru uygulamada güncellendiği için doğru seçenek sınav anındakinden farklı olabilir.</p>' : ''}
+    <p class="hint-box bz-why"><b>Neden?</b> ${esc(it.explain)}</p>
+  </article>`;
+}
+
+function denemeOzetHTML(rec) {
+  const pct = Math.round((rec.correct / rec.total) * 100);
+  const wrong = rec.total - rec.correct - (rec.blank || 0);
+  const rows = Object.entries(rec.byType || {}).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n);
+  return `
+    <div class="card bz-result bz-gecmis-ozet">
+      <p class="kicker">Kayıtlı deneme · benzer formatta deneme</p>
+      <div class="bz-score">
+        <div class="bz-ring" style="--p:${pct}"><span>%${pct}</span></div>
+        <div>
+          <h2 class="serif" style="font-size:32px;margin:0">${rec.correct} / ${rec.total} doğru</h2>
+          <p class="lesson-p">${esc(fmtDateTime(rec.at))} · ${esc(PRESETS[rec.preset]?.label || rec.preset)}</p>
+        </div>
+      </div>
+      <div class="bz-ozet-grid">
+        <div class="metric-mini"><b>${rec.total}</b><span>soru</span></div>
+        <div class="metric-mini"><b>${rec.correct}</b><span>doğru</span></div>
+        <div class="metric-mini"><b>${Math.max(0, wrong)}</b><span>yanlış</span></div>
+        <div class="metric-mini"><b>${rec.blank || 0}</b><span>boş (süre doldu)</span></div>
+        <div class="metric-mini"><b>%${pct}</b><span>doğruluk</span></div>
+        <div class="metric-mini"><b>${fmtSec(rec.durationSec)}</b><span>toplam süre</span></div>
+      </div>
+      ${rows.length ? `<p class="sec left"><span>Tiplere göre</span></p>
+      <table class="bz-dtable bz-typetable"><thead><tr><th>Soru tipi</th><th>Doğru</th><th>Ort. süre</th><th></th></tr></thead><tbody>
+      ${rows.map(([t, b]) => `<tr><td>${TYPE_BY_ID[t] ? `<a href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].name)}</a>` : esc(t)}</td><td><b>${b.c}/${b.n}</b></td><td>${b.ms != null ? (b.ms / b.n / 1000).toFixed(1) + ' sn' : '–'}</td><td class="barcell"><span class="bz-minibar"><span style="width:${Math.round((b.c / b.n) * 100)}%"></span></span></td></tr>`).join('')}
+      </tbody></table>` : ''}
+      <div class="actions">
+        <a class="btn" href="#/studyo/gecmis">← Geçmiş denemeler</a>
+        <a class="btn" href="#/studyo/deneme">Yeni deneme</a>
+      </div>
+    </div>`;
+}
+
+function renderGecmisDetay(body, id, filtre) {
+  const rec = getBilsem().denemeler.find((d) => d.id === id);
+  if (!rec) {
+    body.innerHTML = `<div class="card"><p class="empty">Bu deneme bulunamadı. Başka bir öğrencinin denemesi olabilir ya da silinmiş olabilir.</p><a class="btn" href="#/studyo/gecmis">← Geçmiş denemeler</a></div>`;
+    return;
+  }
+  body.innerHTML = denemeOzetHTML(rec) + '<div id="bz-review-box"></div>';
+  renderReviewList(body.querySelector('#bz-review-box'), rec, { filter: filtre === 'tum' ? 'tum' : 'hatalar' });
+}
+
+function gecmisRowHTML(d) {
+  const pct = Math.round((d.correct / d.total) * 100);
+  const wrong = Math.max(0, d.total - d.correct - (d.blank || 0));
+  return `<div class="bz-gecmis-item">
+    <div class="bz-gecmis-main">
+      <b>${esc(fmtDateTime(d.at))}</b>
+      <span class="tiny">${d.total} soru · ${esc(PRESETS[d.preset]?.label || d.preset)}</span>
+    </div>
+    <div class="bz-gecmis-stats">
+      <span><b>${d.correct}/${d.total}</b> doğru</span>
+      <span>%${pct}</span>
+      <span>${wrong} yanlış</span>
+      <span>${d.blank || 0} boş</span>
+      <span>${fmtSec(d.durationSec)}</span>
+    </div>
+    <div class="bz-gecmis-act">
+      ${hasDetail(d)
+        ? `<a class="btn small primary" href="#/studyo/gecmis/${esc(d.id)}/hatalar">Hatalara bak</a><a class="btn small" href="#/studyo/gecmis/${esc(d.id)}/tum">İncele</a>`
+        : `<a class="btn small" href="#/studyo/gecmis/${esc(d.id)}">Özeti gör</a><span class="tiny">soru ayrıntısı yok</span>`}
+    </div>
+  </div>`;
+}
+
+function gecmisKutuHTML() {
+  const den = getBilsem().denemeler.slice(-3).reverse();
+  return `<div class="card bz-gecmis-kutu">
+    <div class="bz-gecmis-kutu-top"><div><p class="kicker">Kayıtlı denemeler</p><h3 class="serif" style="margin:2px 0">Geçmiş Denemeler</h3></div><a class="btn small" href="#/studyo/gecmis">Tümünü gör →</a></div>
+    ${den.length ? `<div class="bz-gecmis-list">${den.map(gecmisRowHTML).join('')}</div>` : '<p class="tiny">Henüz bitirilmiş deneme yok. Bir deneme bitince sonucu ve soruları burada saklanır.</p>'}
+  </div>`;
+}
+
+function renderGecmisList(body) {
+  const den = getBilsem().denemeler.slice().reverse();
+  const withDetail = den.filter(hasDetail).length;
+  body.innerHTML = `
+    <div class="card bz-gecmis">
+      <p class="kicker">BİLSEM · kayıtlı denemeler</p>
+      <h2 class="serif" style="font-size:32px;margin:4px 0 8px">Geçmiş Denemeler</h2>
+      <p class="lesson-p">Bitirilen her deneme, sonucu ve sorularıyla birlikte bu cihazda saklanır. “Hatalara bak” ile yanlış yapılan ve boş bırakılan soruları, sınavda göründükleri gibi, seçilen ve doğru cevapla ve “Neden?” açıklamasıyla yeniden inceleyebilirsiniz.</p>
+      ${den.length ? `<p class="tiny">${den.length} deneme · ${withDetail} denemenin soru ayrıntısı var. Soru ayrıntısı son ${MAX_DETAIL} deneme için tutulur; daha eski denemelerin özeti kalır.</p>
+      <div class="bz-gecmis-list">${den.map(gecmisRowHTML).join('')}</div>` : `<p class="empty">Henüz bitirilmiş deneme yok.</p><a class="btn primary" href="#/studyo/deneme">Deneme sınavına git</a>`}
+    </div>`;
 }
 
 /* ---------- günlük karışık set ---------- */
@@ -575,6 +764,7 @@ export function bilsemPanelHTML() {
         </div>
         <div>
           <p class="kicker">Deneme geçmişi</p>
+          <p class="tiny">Bir denemeyi soru soru incelemek ve hatalara bakmak için <a href="#/studyo/gecmis">Geçmiş Denemeler</a> bölümünü açın.</p>
           ${den.length ? denemeTable(den) : '<p class="tiny">Henüz deneme yok.</p>'}
         </div>
       </div>

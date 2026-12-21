@@ -28,7 +28,8 @@ function parseHash() {
   const [tab, game, diff] = raw.split('/');
   if (tab === 'radar') return { tab: 'radar' };
   if (tab === 'panel') return { tab: 'panel' };
-  if (tab === 'studyo' && ['konu', 'deneme', 'gunluk', 'kaynaklar', 'oyunlar'].includes(game)) return { tab: 'studyo', sub: game, type: diff || null };
+  if (tab === 'studyo' && game === 'gecmis') return { tab: 'studyo', sub: 'gecmis', type: null, denemeId: diff || null, filtre: raw.split('/')[3] || null };
+  if (tab === 'studyo' && ['konu', 'deneme', 'gecmis', 'gunluk', 'kaynaklar', 'oyunlar'].includes(game)) return { tab: 'studyo', sub: game, type: diff || null };
   if (tab === 'studyo' && game && GAMES.some((g) => g.id === game)) return { tab: 'studyo', game, diff: diff || 'kolay' };
   if (tab === 'studyo') return { tab: 'studyo', sub: 'genel' };
   return { tab: 'ogrenme' };
@@ -100,10 +101,10 @@ export async function boot() {
     });
   }
 
-  function openArea(sub, type) {
+  function openArea(sub, type, r = {}) {
     if (playHandle) { playHandle.finish(); playHandle = null; }
     if (sub === 'oyunlar') { openLobby(); return; }
-    renderBilsemArea(views.studyo, { sub, type, bilsemCal: bilsem });
+    renderBilsemArea(views.studyo, { sub, type, bilsemCal: bilsem, denemeId: r.denemeId || null, filtre: r.filtre || null });
   }
 
   function route() {
@@ -115,7 +116,7 @@ export async function boot() {
       renderOgrenme(views.ogrenme);
     } else if (r.tab === 'studyo') {
       if (r.game) openPlay(r.game, r.diff);
-      else openArea(r.sub || 'genel', r.type);
+      else openArea(r.sub || 'genel', r.type, r);
     } else if (r.tab === 'radar') {
       if (playHandle) { playHandle.finish(); playHandle = null; }
       renderRadar(views.radar, { schools, bilsem, home });
