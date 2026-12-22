@@ -1,4 +1,4 @@
-const CACHE = 'maharet-v5';
+const CACHE = 'maharet-v6';
 const PRECACHE = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const PRECACHE = [
   './js/bilsem-kaynaklar.js',
   './js/bilsem/index.js',
   './js/bilsem/core.js',
+  './js/bilsem/prova.js',
   './js/bilsem/gorsel.js',
   './js/bilsem/uzamsal.js',
   './js/bilsem/sayisal.js',

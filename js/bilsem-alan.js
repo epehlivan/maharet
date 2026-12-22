@@ -8,8 +8,10 @@ import {
 } from './store.js';
 import { TYPES, TYPE_BY_ID, GROUPS, LEVELS, makeItem, randomSeed, itemTime } from './bilsem/index.js';
 import { renderKaynaklar } from './bilsem-kaynaklar.js';
+import { PROVALAR, PROVA_BY_ID, PROVA_TYPES, isProvaType, buildProva, restoreProvaQuestion } from './bilsem/prova.js';
 
 const LV_LABEL = Object.fromEntries(LEVELS.map((l) => [l.id, l.label]));
+const presetLabel = (p) => PRESET_LABEL[p] || p;
 const LV_ORDER = LEVELS.map((l) => l.id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -36,6 +38,7 @@ export function itemHTML(item, { picked = null, reveal = false, exam = false, sh
     return `<button type="button" class="${cls}" data-opt="${i}" ${reveal || (exam && picked !== null) ? 'disabled' : ''} aria-label="Seçenek ${'ABCDE'[i] || i + 1}">${letter}${o.html}</button>`;
   }).join('');
   return `
+    ${item.banner || ''}
     ${showPrompt ? `<p class="bz-prompt">${esc(item.prompt)}</p>` : ''}
     ${item.stem ? `<div class="bz-stem">${item.stem}</div>` : ''}
     <div class="bz-opts ${layout}"${cols}>${opts}</div>`;
@@ -181,7 +184,7 @@ function renderGenel(body) {
 }
 export function denemeTable(list) {
   return `<div class="bz-dtable-wrap"><table class="bz-dtable"><thead><tr><th>Tarih</th><th>Ayar</th><th>Doğru</th><th>Boş</th><th>Süre</th><th></th></tr></thead><tbody>${list.map((d) => `<tr>
-    <td>${esc(formatDate(todayISO(new Date(d.at))))}</td><td>${esc(PRESETS[d.preset]?.label || d.preset)}</td>
+    <td>${esc(formatDate(todayISO(new Date(d.at))))}</td><td>${esc(presetLabel(d.preset))}</td>
     <td><b>${d.correct}/${d.total}</b> <span class="muted">(%${Math.round((d.correct / d.total) * 100)})</span></td>
     <td>${d.blank || 0}</td><td>${fmtSec(d.durationSec)}</td><td class="bz-dtable-act">${d.id ? `<a href="#/studyo/gecmis/${esc(d.id)}${hasDetail(d) && d.correct < d.total ? '/hatalar' : ''}">${hasDetail(d) ? (d.correct < d.total ? 'Hatalara bak' : 'İncele') : 'Özet'}</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -325,12 +328,41 @@ export function buildDeneme(count, preset) {
   }
   return order.map((t) => makeItem(t, pickLevel(PRESETS[preset].mix), randomSeed()));
 }
+const PRESET_LABEL = { ...Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.label])), ...Object.fromEntries(PROVALAR.map((p) => [p.id, `${p.title} (20 soru)`])) };
+
+function provaKartHTML() {
+  const den = getBilsem().denemeler;
+  return `<div class="card tp-kart">
+    <p class="kicker">Yeni · tablet sınavına benzer sabit sorular</p>
+    <h2 class="serif" style="font-size:30px;margin:4px 0 8px">Tablet Provaları</h2>
+    <p class="lesson-p">Gönderdiğiniz tablet sorularına benzer tiplerde, özgün hazırlanmış iki deneme. Her biri 20 soru; her soruya 60 saniye. Kalan süre baştan sona görünür, geri dönülmez. Sorular her seferinde aynıdır; yeniden çözüp karşılaştırabilirsiniz.</p>
+    <div class="tp-kart-grid">
+      ${PROVALAR.map((p) => {
+        const mine = den.filter((d) => d.preset === p.id);
+        const last = mine[mine.length - 1];
+        const best = mine.length ? Math.max(...mine.map((d) => d.correct)) : null;
+        return `<div class="tp-kart-item">
+          <div class="tp-kart-top"><b>${esc(p.title)}</b><span class="tag ${p.n === 2 ? 'ochre' : 'sage'}">${esc(p.levelLabel)}</span></div>
+          <span class="tiny">20 soru · soru başı 60 sn · ${esc(p.blurb)}</span>
+          ${last ? `<span class="tiny">Son sonuç: <b>${last.correct}/20</b>${mine.length > 1 ? ` · en iyi ${best}/20` : ''} · <a href="#/studyo/gecmis/${esc(last.id)}${last.correct < last.total ? '/hatalar' : '/tum'}">${last.correct < last.total ? 'Hatalara bak' : 'İncele'}</a></span>` : '<span class="tiny">Henüz çözülmedi</span>'}
+          <button type="button" class="btn primary" data-prova="${p.id}">${p.n === 1 ? 'Tablet Provası 1’i başlat' : 'Tablet Provası 2’yi başlat'}</button>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+function startProva(body, id) {
+  const p = PROVA_BY_ID[id];
+  if (!p) return;
+  runDeneme(body, buildProva(p.id), p.id);
+}
 
 function renderDenemeIntro(body) {
   let count = 36, preset = 'sinav';
   const paint = () => {
     const est = Math.round(TYPES.reduce((s, t) => s + itemTime(t.id, 'orta'), 0) / TYPES.length * count / 60);
     body.innerHTML = `
+      ${provaKartHTML()}
       <div class="card bz-intro">
         <p class="kicker">Benzer formatta deneme · resmî sınav değildir</p>
         <h2 class="serif" style="font-size:32px;margin:6px 0 10px">Tablet deneme sınavı</h2>
@@ -352,6 +384,7 @@ function renderDenemeIntro(body) {
     body.querySelectorAll('[data-n]').forEach((b) => { b.onclick = () => { count = Number(b.dataset.n); paint(); }; });
     body.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { preset = b.dataset.p; paint(); }; });
     body.querySelector('#bz-start').onclick = () => runDeneme(body, buildDeneme(count, preset), preset);
+    body.querySelectorAll('[data-prova]').forEach((b) => { b.onclick = () => startProva(body, b.dataset.prova); });
   };
   paint();
 }
@@ -382,6 +415,10 @@ export function runDeneme(body, items, preset) {
     body.querySelector('#bz-quit').onclick = () => {
       if (confirm('Deneme yarıda bırakılsın mı? Bu denemenin sonuçları kaydedilmez.')) { aborted = true; stopBilsemTimers(); location.hash = '#/studyo/deneme'; }
     };
+    // Sayaç ve soru başlığı, özellikle mobilde, her soruda ekranda olsun.
+    const showTop = () => { try { const top = body.querySelector('.bz-exam').getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); } catch { /* */ } };
+    showTop();
+    requestAnimationFrame(showTop); // tarayıcının odak/çapa kaydırmasından sonra yeniden
     const q = body.querySelector('#bz-exam-q');
     if (it.memo) runMemo(q, it, () => question(it, q));
     else question(it, q);
@@ -433,7 +470,8 @@ export function runDeneme(body, items, preset) {
       const ok = r.picked === it.answer;
       correct += ok ? 1 : 0;
       blank += r.picked === null ? 1 : 0;
-      const b = byType[it.type] || (byType[it.type] = { n: 0, c: 0, ms: 0 });
+      const tk = it.kindName || it.type; // provalarda soru tipi (Örüntü, Ayna…) bazında özet
+      const b = byType[tk] || (byType[tk] = { n: 0, c: 0, ms: 0 });
       b.n += 1; b.c += ok ? 1 : 0; b.ms += r.ms;
     });
     // Soru ayrıntısı: [tip, seviye, tohum, seçilen (-1 = süre doldu), doğru indeks, harcanan ms, süre sınırı sn].
@@ -453,24 +491,24 @@ function renderDenemeResult(body, rec) {
   const wrong = rec.total - rec.correct;
   body.innerHTML = `
     <div class="card bz-result">
-      <p class="kicker">Deneme sonucu · benzer formatta deneme</p>
+      <p class="kicker">Deneme sonucu · ${PROVA_BY_ID[rec.preset] ? 'tablet provası' : 'benzer formatta deneme'}</p>
       <div class="bz-score">
         <div class="bz-ring" style="--p:${pct}"><span>%${pct}</span></div>
         <div>
           <h2 class="serif" style="font-size:34px;margin:0">${rec.correct} / ${rec.total} doğru</h2>
-          <p class="lesson-p">${rec.blank} boş · toplam süre ${fmtSec(rec.durationSec)} · ${esc(PRESETS[rec.preset].label)}</p>
+          <p class="lesson-p">${rec.blank} boş · toplam süre ${fmtSec(rec.durationSec)} · ${esc(presetLabel(rec.preset))}</p>
           <p class="tiny">${pct >= 80 ? 'Çok güçlü bir deneme. Bir dahaki sefere zorluğu bir kademe artırabilirsin.' : pct >= 60 ? 'İyi bir deneme. Aşağıdaki en zayıf tiplerde birkaç konu çalışması fark yaratır.' : 'Bu denemede zorlanılan tipler belli oldu. Önce o tiplerde konu çalışması yapıp sonra yeniden deneyin.'}</p>
         </div>
       </div>
       <p class="bz-saved-note">✓ Bu deneme kaydedildi. Soruları ve hataları daha sonra <a href="#/studyo/gecmis">Geçmiş Denemeler</a> bölümünden yeniden açabilirsiniz.</p>
       <p class="sec left"><span>Tiplere göre</span></p>
       <table class="bz-dtable bz-typetable"><thead><tr><th>Soru tipi</th><th>Doğru</th><th>Ort. süre</th><th></th></tr></thead><tbody>
-      ${rows.map(([t, b]) => `<tr><td><a href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].name)}</a></td><td><b>${b.c}/${b.n}</b></td><td>${(b.ms / b.n / 1000).toFixed(1)} sn</td><td class="barcell"><span class="bz-minibar"><span style="width:${Math.round((b.c / b.n) * 100)}%"></span></span></td></tr>`).join('')}
+      ${rows.map(([t, b]) => `<tr><td>${TYPE_BY_ID[t] ? `<a href="#/studyo/konu/${t}">${esc(TYPE_BY_ID[t].name)}</a>` : esc(t)}</td><td><b>${b.c}/${b.n}</b></td><td>${(b.ms / b.n / 1000).toFixed(1)} sn</td><td class="barcell"><span class="bz-minibar"><span style="width:${Math.round((b.c / b.n) * 100)}%"></span></span></td></tr>`).join('')}
       </tbody></table>
       <div class="actions">
         ${wrong ? `<a class="btn primary" href="#/studyo/gecmis/${esc(rec.id)}/hatalar">Hatalara bak (${wrong})</a>` : ''}
         <a class="btn${wrong ? '' : ' primary'}" href="#/studyo/gecmis/${esc(rec.id)}/tum">Tüm soruları incele</a>
-        <a class="btn" href="#/studyo/deneme">Yeni deneme</a>
+        <a class="btn" href="#/studyo/deneme">${PROVA_BY_ID[rec.preset] ? 'Denemelere dön' : 'Yeni deneme'}</a>
         <a class="btn" href="#/studyo">Genel bakışa dön</a>
       </div>
     </div>
@@ -490,6 +528,8 @@ const hasDetail = (d) => Array.isArray(d.qs) && d.qs.length > 0;
 /** Kayıtlı soru tanımından soruyu yeniden üretir. */
 function restoreQuestion(q) {
   const [type, level, seed] = q;
+  // Tablet Provaları: sabit sorular; tip tp1/tp2, tohum = soru sırası.
+  if (isProvaType(type)) { try { return restoreProvaQuestion(q); } catch { return null; } }
   if (!TYPE_BY_ID[type] || !LV_ORDER.includes(level)) return null;
   try { return makeItem(type, level, seed >>> 0); } catch { return null; }
 }
@@ -539,7 +579,7 @@ function renderReviewList(box, rec, { filter = 'hatalar', heading = false } = {}
 function reviewCard({ q, it, i, st }) {
   const [, level, , picked, savedAns, ms, limit] = q;
   const type = q[0];
-  const name = TYPE_BY_ID[type]?.name || type;
+  const name = isProvaType(type) ? `${PROVA_TYPES[type].name} · ${it?.kindName || ''}`.replace(/ · $/, '') : (TYPE_BY_ID[type]?.name || type);
   const head = `<div class="bz-rq-head">
       <span class="tag ${STATUS[st].tag}">${STATUS[st].label}</span>
       <b>${i + 1}. soru</b> · ${esc(name)} · ${esc(LV_LABEL[level] || level)}
@@ -573,7 +613,7 @@ function denemeOzetHTML(rec) {
         <div class="bz-ring" style="--p:${pct}"><span>%${pct}</span></div>
         <div>
           <h2 class="serif" style="font-size:32px;margin:0">${rec.correct} / ${rec.total} doğru</h2>
-          <p class="lesson-p">${esc(fmtDateTime(rec.at))} · ${esc(PRESETS[rec.preset]?.label || rec.preset)}</p>
+          <p class="lesson-p">${esc(fmtDateTime(rec.at))} · ${esc(presetLabel(rec.preset))}</p>
         </div>
       </div>
       <div class="bz-ozet-grid">
@@ -611,7 +651,7 @@ function gecmisRowHTML(d) {
   return `<div class="bz-gecmis-item">
     <div class="bz-gecmis-main">
       <b>${esc(fmtDateTime(d.at))}</b>
-      <span class="tiny">${d.total} soru · ${esc(PRESETS[d.preset]?.label || d.preset)}</span>
+      <span class="tiny">${d.total} soru · ${esc(presetLabel(d.preset))}</span>
     </div>
     <div class="bz-gecmis-stats">
       <span><b>${d.correct}/${d.total}</b> doğru</span>
