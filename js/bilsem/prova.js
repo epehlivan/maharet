@@ -6,6 +6,7 @@
  * Bu dosya DOM kullanmaz; Node'da da çalışır (scripts/check-provalar.mjs doğrular).
  */
 import { CV, svg, f1, shapePath, escapeHtml } from './core.js';
+import { tam49, TAM_KINDS } from './tam49.js';
 
 export const PROVA_TIME = 60;
 
@@ -13,10 +14,12 @@ export const PROVA_TIME = 60;
 export const PROVA_TYPES = {
   tp1: { name: 'Tablet Provası 1', prova: 1 },
   tp2: { name: 'Tablet Provası 2', prova: 2 },
+  tp3: { name: 'BİLSEM Tam Deneme', prova: 3 },
 };
 export const isProvaType = (t) => Object.prototype.hasOwnProperty.call(PROVA_TYPES, t);
 
 export const KINDS = {
+  ...TAM_KINDS,
   oruntu: 'Örüntü',
   farkli: 'Farklı olanı bul',
   ayna: 'Ayna görüntüsü',
@@ -29,7 +32,7 @@ export const KINDS = {
 };
 
 /* ---------------- renkler ve şekiller ---------------- */
-const COL = { g: 'var(--bz-e)', y: 'var(--bz-a)', b: 'var(--bz-s)', r: 'var(--bz-b)', p: '#8a5cc2', o: '#e07b2a' };
+export const COL = { g: 'var(--bz-e)', y: 'var(--bz-a)', b: 'var(--bz-s)', r: 'var(--bz-b)', p: '#8a5cc2', o: '#e07b2a' };
 export const COLOR_TR = { g: 'yeşil', y: 'sarı', b: 'mavi', r: 'kırmızı', p: 'mor', o: 'turuncu' };
 export const SHAPE_TR = { star: 'yıldız', diamond: 'baklava', circle: 'daire', square: 'kare', triangle: 'üçgen', heart: 'kalp', hex: 'altıgen', arrow: 'ok', cross: 'artı' };
 const cap = (s) => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
@@ -46,12 +49,12 @@ export function fig(c, size = 60) {
   const rot = c.rot || 0;
   return svg(size, size, '<g fill="' + COL[c.color] + '" transform="rotate(' + rot + ' ' + f1(cx) + ' ' + f1(cy) + ')">' + shapeEl(c.shape, cx, cy, r) + '</g>');
 }
-const S = (shape, color) => ({ shape, color });
-const AR = (dir, color = 'o') => ({ shape: 'arrow', color, rot: { up: 0, right: 90, down: 180, left: 270 }[dir], dir });
-const QBOX = '<span class="bz-cell q tp-q">?</span>';
+export const S = (shape, color) => ({ shape, color });
+export const AR = (dir, color = 'o') => ({ shape: 'arrow', color, rot: { up: 0, right: 90, down: 180, left: 270 }[dir], dir });
+export const QBOX = '<span class="bz-cell q tp-q">?</span>';
 
 /** Kutucuklar içinde şekil dizisi; son eleman soru işareti. */
-function seqHTML(list, size = 58) {
+export function seqHTML(list, size = 58) {
   return '<div class="tp-seq">' + list.map((c) => '<span class="bz-cell tp-seqcell">' + fig(c, size) + '</span>').join('') + QBOX + '</div>';
 }
 
@@ -64,7 +67,7 @@ export function rotCW(g) {
 }
 export function rotCCW(g) { return rotCW(rotCW(rotCW(g))); }
 export const gkey = (g) => g.join('/');
-function gridHTML(g, s = 34) {
+export function gridHTML(g, s = 34) {
   const rows = g.length, cols = g[0].length, pad = 4;
   const w = cols * s + pad * 2, h = rows * s + pad * 2;
   let out = '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="6" fill="' + CV.el + '" stroke="' + CV.m + '" stroke-width="2"/>';
@@ -90,7 +93,7 @@ export function rotationsOf(cells) {
   return set;
 }
 export const mirrorOf = (cells) => cells.map(mirCell);
-function polyHTML(cells, s = 26) {
+export function polyHTML(cells, s = 26) {
   const cs = normCells(cells);
   const w = Math.max(...cs.map((p) => p[0])) + 1, h = Math.max(...cs.map((p) => p[1])) + 1;
   const pad = 4;
@@ -111,14 +114,14 @@ const DOTPOS = {
   8: [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]],
   9: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]],
 };
-function dotsHTML(n, size = 66, color = 'g') {
+export function dotsHTML(n, size = 66, color = 'g') {
   const u = size / 4;
   const body = (DOTPOS[n] || []).map(([x, y]) => '<circle cx="' + f1(u + x * u) + '" cy="' + f1(u + y * u) + '" r="' + f1(u * 0.36) + '" fill="' + COL[color] + '"/>').join('');
   return svg(size, size, body);
 }
 
 /* ---------------- çoklu şekil (sayı) ---------------- */
-function multiHTML(c, n, size = 72) {
+export function multiHTML(c, n, size = 72) {
   const pos = {
     1: [[0.5, 0.5]],
     2: [[0.28, 0.5], [0.72, 0.5]],
@@ -141,16 +144,16 @@ function tokHTML(t, size = 34) {
   if (t === '?') return '<span class="tp-op tp-qm">?</span>';
   return '<span class="tp-op">' + escapeHtml(t) + '</span>';
 }
-function eqsHTML(rows) {
+export function eqsHTML(rows) {
   return '<div class="tp-eqs">' + rows.map((row) => '<div class="tp-eq">' + row.map((t) => tokHTML(t)).join('') + '</div>').join('') + '</div>';
 }
-function lettersHTML(word, code) {
+export function lettersHTML(word, code) {
   return '<div class="tp-cipher"><div class="tp-crow">' + [...word].map((ch) => '<span class="tp-tile tp-letter">' + escapeHtml(ch) + '</span>').join('') + '</div><div class="tp-crow">' + [...String(code)].map((d) => '<span class="tp-tile tp-digit">' + escapeHtml(d) + '</span>').join('') + '</div></div>';
 }
-const numHTML = (n) => ({ key: 'n:' + n, html: '<span class="bz-num tp-big">' + n + '</span>' });
+export const numHTML = (n) => ({ key: 'n:' + n, html: '<span class="bz-num tp-big">' + n + '</span>' });
 
 /* ---------------- sayım sahnesi ---------------- */
-function sceneHTML(items) {
+export function sceneHTML(items) {
   const W = 340, H = 250;
   let out = '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="14" fill="' + CV.el + '" stroke="' + CV.l + '" stroke-width="1.5"/>';
   for (const it of items) {
@@ -163,11 +166,11 @@ function sceneHTML(items) {
    Soru kurucuları. Her biri { kind, prompt, stem, options, answer, explain, verify } döner.
    "verify" yalnızca doğrulama betiği tarafından kullanılır; seçeneklerin veri karşılıklarını taşır.
    ====================================================================== */
-const figOpt = (c, size = 58) => ({ key: 'f:' + c.shape + ':' + c.color + ':' + (c.rot || 0), html: fig(c, size) });
-const gridOpt = (g, s = 26) => ({ key: 'g:' + gkey(g), html: gridHTML(g, s) });
+export const figOpt = (c, size = 58) => ({ key: 'f:' + c.shape + ':' + c.color + ':' + (c.rot || 0), html: fig(c, size) });
+export const gridOpt = (g, s = 26) => ({ key: 'g:' + gkey(g), html: gridHTML(g, s) });
 
 /** Şekil + renk dizisi. */
-function qSeq(seq, correct, distractors, explain, rule) {
+export function qSeq(seq, correct, distractors, explain, rule) {
   return {
     kind: 'oruntu', prompt: 'Bu dizide hem şekil hem renk bir kurala göre değişiyor. Soru işaretinin yerine hangisi gelmeli?',
     stem: seqHTML(seq), options: [correct, ...distractors].map((c) => figOpt(c)), answer: 0, explain,
@@ -175,7 +178,7 @@ function qSeq(seq, correct, distractors, explain, rule) {
   };
 }
 /** Nokta sayısı dizisi. */
-function qDots(counts, correct, distractors, explain) {
+export function qDots(counts, correct, distractors, explain) {
   const opt = (n) => ({ key: 'd:' + n, html: dotsHTML(n) });
   return {
     kind: 'oruntu', prompt: 'Kutulardaki nokta sayısı bir kurala göre değişiyor. Soru işaretinin yerine hangisi gelmeli?',
@@ -184,21 +187,21 @@ function qDots(counts, correct, distractors, explain) {
     verify: { type: 'dots', counts, correct },
   };
 }
-function qOddNum(nums, rule, explain) {
+export function qOddNum(nums, rule, explain) {
   return {
     kind: 'farkli', prompt: 'Hangi sayı diğerlerinden farklı?',
     stem: '', options: nums.map(numHTML), answer: -1, explain,
     verify: { type: 'oddnum', nums, rule },
   };
 }
-function qOddPoly(base, opts, explain) {
+export function qOddPoly(base, opts, explain) {
   return {
     kind: 'farkli', prompt: 'Bu şekillerden dördü aynı şeklin döndürülmüş hâli. Hangisi farklı?',
     stem: '', options: opts.map((cells) => ({ key: 'p:' + ckey(cells), html: polyHTML(cells) })),
     answer: -1, explain, verify: { type: 'oddpoly', base, opts },
   };
 }
-function qMirror(g, opts, explain) {
+export function qMirror(g, opts, explain) {
   return {
     kind: 'ayna', prompt: 'Şeklin sağ tarafına bir ayna koyarsak aynada nasıl görünür?',
     stem: '<div class="tp-mirror">' + gridHTML(g, 40) + '<span class="tp-ayna" aria-hidden="true">ayna</span></div>',
@@ -206,7 +209,7 @@ function qMirror(g, opts, explain) {
     verify: { type: 'grid', expect: gkey(mirrorH(g)), opts: opts.map(gkey) },
   };
 }
-function qRotate(g, opts, explain, dir = 'cw') {
+export function qRotate(g, opts, explain, dir = 'cw') {
   const f = dir === 'cw' ? rotCW : rotCCW;
   const cw = dir === 'cw';
   const icon = '<svg viewBox="0 0 48 48" width="44" height="44"><path d="' + (cw ? 'M12 30 A14 14 0 1 0 16 12' : 'M36 30 A14 14 0 1 1 32 12') + '" fill="none" stroke="var(--bz-s)" stroke-width="3.5" stroke-linecap="round"/><path d="' + (cw ? 'M8 8 L17 12 L12 20 Z' : 'M40 8 L31 12 L36 20 Z') + '" fill="var(--bz-s)"/></svg>';
@@ -217,7 +220,7 @@ function qRotate(g, opts, explain, dir = 'cw') {
     verify: { type: 'grid', expect: gkey(f(g)), opts: opts.map(gkey) },
   };
 }
-function qArrow(dirs, correct, distractors, explain, color = 'o') {
+export function qArrow(dirs, correct, distractors, explain, color = 'o') {
   const opt = (d) => figOpt(AR(d, color));
   return {
     kind: 'dondurme', prompt: 'Ok her adımda aynı miktarda dönüyor. Soru işaretinin yerine hangisi gelmeli?',
@@ -227,7 +230,7 @@ function qArrow(dirs, correct, distractors, explain, color = 'o') {
   };
 }
 /** Tablo: rows[i][j] = {shape,color,count} ya da null (soru işareti). */
-function qTable(rows, correct, distractors, explain, verify) {
+export function qTable(rows, correct, distractors, explain, verify) {
   const draw = (c, size) => (c.count && c.count > 1 ? multiHTML(c, c.count, size + 10) : fig(c, size));
   const cell = (c) => (c ? '<span class="bz-cell tp-tcell">' + draw(c, 62) + '</span>' : '<span class="bz-cell q tp-tcell">?</span>');
   const n = rows[0].length;
@@ -239,42 +242,42 @@ function qTable(rows, correct, distractors, explain, verify) {
     verify: { ...verify, rows, correct: opt(correct).key },
   };
 }
-function qEq(rows, syms, correct, distractors, explain) {
+export function qEq(rows, syms, correct, distractors, explain) {
   return {
     kind: 'sifre', prompt: 'Her şekil bir sayının yerini tutuyor. Soru işaretinin yerine hangi sayı gelmeli?',
     stem: eqsHTML(rows), options: [correct, ...distractors].map(numHTML), answer: 0, explain,
     verify: { type: 'eq', rows, syms, correct },
   };
 }
-function qWord(word, code, ask, correct, distractors, explain) {
+export function qWord(word, code, ask, correct, distractors, explain) {
   return {
     kind: 'sifre', prompt: word + ' kelimesi ' + code + ' diye şifrelenmiş. Aynı şifreyle “' + ask + '” nasıl yazılır?',
     stem: lettersHTML(word, code), options: [correct, ...distractors].map(numHTML), answer: 0, explain,
     verify: { type: 'word', word, code: String(code), ask, correct: String(correct) },
   };
 }
-function qSame(g, opts, explain) {
+export function qSame(g, opts, explain) {
   return {
     kind: 'dikkat', prompt: 'Hangisi yukarıdaki şeklin tıpatıp aynısı?',
     stem: '<div class="tp-center">' + gridHTML(g, 36) + '</div>', options: opts.map((o) => gridOpt(o, 24)), answer: -1, explain,
     verify: { type: 'grid', expect: gkey(g), opts: opts.map(gkey) },
   };
 }
-function qCount(items, target, prompt, correct, distractors, explain) {
+export function qCount(items, target, prompt, correct, distractors, explain) {
   return {
     kind: 'dikkat', prompt, stem: '<div class="tp-center">' + sceneHTML(items) + '</div>',
     options: [correct, ...distractors].map(numHTML), answer: 0, explain,
     verify: { type: 'count', items: items.map((i) => ({ shape: i.shape, color: i.color })), target, correct },
   };
 }
-function qLogic(rows, chain, correct, distractors, explain, ask) {
+export function qLogic(rows, chain, correct, distractors, explain, ask) {
   return {
     kind: 'mantik', prompt: 'Eşitliklere göre 1 ' + ask.one + ' kaç ' + ask.unit + ' eder?',
     stem: eqsHTML(rows), options: [correct, ...distractors].map(numHTML), answer: 0, explain,
     verify: { type: 'logic', chain, correct },
   };
 }
-function qNumSeq(seq, correct, distractors, explain) {
+export function qNumSeq(seq, correct, distractors, explain) {
   return {
     kind: 'sayi', prompt: 'Sayılar bir kurala göre sıralanmış. Soru işaretinin yerine hangi sayı gelmeli?',
     stem: '<div class="tp-seq tp-numseq">' + seq.map((n) => '<span class="tp-ncell">' + n + '</span>').join('') + '<span class="tp-ncell q">?</span></div>',
@@ -541,9 +544,25 @@ function seededShuffle(arr, seed) {
 function solveIndex(d) {
   const v = d.verify;
   if (v.type === 'grid') return v.opts.indexOf(v.expect);
+  if (v.type === 'oddnum' && v.rule.kind === 'even') {
+    const odd = v.nums.map((n, i) => (n % 2 === 0 ? -1 : i)).filter((i) => i >= 0);
+    return odd.length === 1 ? odd[0] : -1;
+  }
   if (v.type === 'oddnum') {
     const ok = v.rule.kind === 'multiple' ? (n) => n % v.rule.of === 0 : (n) => String(n).split('').reduce((a, c) => a + Number(c), 0) === v.rule.of;
     const odd = v.nums.map((n, i) => (ok(n) ? -1 : i)).filter((i) => i >= 0);
+    return odd.length === 1 ? odd[0] : -1;
+  }
+  if (v.type === 'samepoly') {
+    const rots = rotationsOf(v.base);
+    const same = v.opts.map((c, i) => (rots.has(ckey(c)) ? i : -1)).filter((i) => i >= 0);
+    return same.length === 1 ? same[0] : -1;
+  }
+  if (v.type === 'oddfig') {
+    const val = (o) => (v.rule.attr === 'corners' ? o.shape !== 'circle' : o[v.rule.attr]);
+    const groups = {};
+    v.opts.forEach((o) => { const k = String(val(o)); groups[k] = (groups[k] || 0) + 1; });
+    const odd = v.opts.map((o, i) => (groups[String(val(o))] === 1 ? i : -1)).filter((i) => i >= 0);
     return odd.length === 1 ? odd[0] : -1;
   }
   if (v.type === 'oddpoly') {
@@ -563,6 +582,7 @@ function arrange(d, seed) {
 export const PROVALAR = [
   { id: 'prova1', type: 'tp1', n: 1, title: 'Tablet Provası 1', level: 'orta', levelLabel: 'Orta', blurb: 'Ekrandaki tablet sorularına benzer 20 soru.', defs: P1 },
   { id: 'prova2', type: 'tp2', n: 2, title: 'Tablet Provası 2', level: 'zor', levelLabel: 'Biraz daha zor', blurb: 'Aynı soru tipleri, bir kademe daha zor 20 soru.', defs: P2 },
+  { id: 'tam49', type: 'tp3', n: 3, title: 'BİLSEM Tam Deneme (49 soru)', level: 'orta', levelLabel: 'Kolaydan zora', count: 49, startLabel: 'BİLSEM Tam Deneme’yi başlat (49 soru)', blurb: 'Gerçek sınavdaki gibi 49 soru; bu yıl çıktığı bildirilen soru tiplerine göre hazırlandı. Sorular kolaydan zora doğru sıralanır.', get defs() { return tam49(); } },
 ];
 export const PROVA_BY_ID = Object.fromEntries(PROVALAR.map((p) => [p.id, p]));
 const findProva = (x) => (typeof x === 'number' ? PROVALAR[x - 1] : PROVA_BY_ID[x] || PROVALAR.find((p) => p.type === x));

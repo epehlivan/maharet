@@ -328,24 +328,25 @@ export function buildDeneme(count, preset) {
   }
   return order.map((t) => makeItem(t, pickLevel(PRESETS[preset].mix), randomSeed()));
 }
-const PRESET_LABEL = { ...Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.label])), ...Object.fromEntries(PROVALAR.map((p) => [p.id, `${p.title} (20 soru)`])) };
+const PRESET_LABEL = { ...Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.label])), ...Object.fromEntries(PROVALAR.map((p) => [p.id, p.id === 'tam49' ? p.title : `${p.title} (20 soru)`])) };
 
+const nOf = (p) => p.count || 20;
 function provaKartHTML() {
   const den = getBilsem().denemeler;
   return `<div class="card tp-kart">
-    <p class="kicker">Yeni · tablet sınavına benzer sabit sorular</p>
+    <p class="kicker">Tablet sınavına benzer sabit sorular</p>
     <h2 class="serif" style="font-size:30px;margin:4px 0 8px">Tablet Provaları</h2>
-    <p class="lesson-p">Gönderdiğiniz tablet sorularına benzer tiplerde, özgün hazırlanmış iki deneme. Her biri 20 soru; her soruya 60 saniye. Kalan süre baştan sona görünür, geri dönülmez. Sorular her seferinde aynıdır; yeniden çözüp karşılaştırabilirsiniz.</p>
+    <p class="lesson-p">Gönderdiğiniz tablet sorularına benzer tiplerde, özgün hazırlanmış denemeler ve gerçek sınavdaki gibi 49 soruluk bir tam deneme. Tablet provaları 20’şer soru; her soruya 60 saniye. Kalan süre baştan sona görünür, geri dönülmez. Sorular her seferinde aynıdır; yeniden çözüp karşılaştırabilirsiniz.</p>
     <div class="tp-kart-grid">
       ${PROVALAR.map((p) => {
         const mine = den.filter((d) => d.preset === p.id);
         const last = mine[mine.length - 1];
         const best = mine.length ? Math.max(...mine.map((d) => d.correct)) : null;
-        return `<div class="tp-kart-item">
+        return `<div class="tp-kart-item${p.id === 'tam49' ? ' tam' : ''}">
           <div class="tp-kart-top"><b>${esc(p.title)}</b><span class="tag ${p.n === 2 ? 'ochre' : 'sage'}">${esc(p.levelLabel)}</span></div>
-          <span class="tiny">20 soru · soru başı 60 sn · ${esc(p.blurb)}</span>
-          ${last ? `<span class="tiny">Son sonuç: <b>${last.correct}/20</b>${mine.length > 1 ? ` · en iyi ${best}/20` : ''} · <a href="#/studyo/gecmis/${esc(last.id)}${last.correct < last.total ? '/hatalar' : '/tum'}">${last.correct < last.total ? 'Hatalara bak' : 'İncele'}</a></span>` : '<span class="tiny">Henüz çözülmedi</span>'}
-          <button type="button" class="btn primary" data-prova="${p.id}">${p.n === 1 ? 'Tablet Provası 1’i başlat' : 'Tablet Provası 2’yi başlat'}</button>
+          <span class="tiny">${nOf(p)} soru · soru başı 60 sn${p.count ? ` · toplam ${nOf(p)} dk` : ''} · ${esc(p.blurb)}</span>
+          ${last ? `<span class="tiny">Son sonuç: <b>${last.correct}/${nOf(p)}</b>${mine.length > 1 ? ` · en iyi ${best}/${nOf(p)}` : ''} · <a href="#/studyo/gecmis/${esc(last.id)}${last.correct < last.total ? '/hatalar' : '/tum'}">${last.correct < last.total ? 'Hatalara bak' : 'İncele'}</a></span>` : '<span class="tiny">Henüz çözülmedi</span>'}
+          <button type="button" class="btn primary" data-prova="${p.id}">${esc(p.startLabel || p.title + (p.n === 1 ? '’i başlat' : '’yi başlat'))}</button>
         </div>`;
       }).join('')}
     </div>
@@ -416,7 +417,7 @@ export function runDeneme(body, items, preset) {
       if (confirm('Deneme yarıda bırakılsın mı? Bu denemenin sonuçları kaydedilmez.')) { aborted = true; stopBilsemTimers(); location.hash = '#/studyo/deneme'; }
     };
     // Sayaç ve soru başlığı, özellikle mobilde, her soruda ekranda olsun.
-    const showTop = () => { try { const top = body.querySelector('.bz-exam').getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); } catch { /* */ } };
+    const showTop = () => { try { const head = document.querySelector('.site-head'); const hh = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height : 0; const top = body.querySelector('.bz-exam').getBoundingClientRect().top + window.scrollY - hh - 8; if (window.scrollY > top || (hh && window.scrollY < top)) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); } catch { /* */ } };
     showTop();
     requestAnimationFrame(showTop); // tarayıcının odak/çapa kaydırmasından sonra yeniden
     const q = body.querySelector('#bz-exam-q');
@@ -491,7 +492,7 @@ function renderDenemeResult(body, rec) {
   const wrong = rec.total - rec.correct;
   body.innerHTML = `
     <div class="card bz-result">
-      <p class="kicker">Deneme sonucu · ${PROVA_BY_ID[rec.preset] ? 'tablet provası' : 'benzer formatta deneme'}</p>
+      <p class="kicker">Deneme sonucu · ${PROVA_BY_ID[rec.preset] ? (rec.preset === 'tam49' ? 'BİLSEM tam deneme (49 soru)' : 'tablet provası') : 'benzer formatta deneme'}</p>
       <div class="bz-score">
         <div class="bz-ring" style="--p:${pct}"><span>%${pct}</span></div>
         <div>

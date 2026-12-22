@@ -918,3 +918,21 @@ label.sr textarea, #hw-text{
 .bz-opts.figs{max-width:820px}
 @media (max-width:760px){.tp-kart-grid{grid-template-columns:1fr}.bz-opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.tp-seqcell{min-width:52px;padding:3px}.tp-seqcell svg{width:44px;height:44px}.tp-seq .tp-q{width:52px;min-height:52px}.tp-ncell{min-width:52px;height:56px;font-size:24px}.tp-tile{width:46px;height:50px;font-size:24px}.tp-table{grid-template-columns:repeat(var(--n),70px)}.tp-table .tp-tcell{width:70px;height:70px}}
+/* BİLSEM Tam Deneme (49 soru): analoji, ayna (dikey), simetri, toplama tablosu */
+.tp-ana{display:flex;flex-direction:column;gap:10px;align-items:center;margin:6px 0}
+.tp-arow{display:flex;align-items:center;gap:10px}
+.tp-arow .tp-seqcell{width:74px;height:74px;aspect-ratio:auto}
+.tp-arr{font:700 30px var(--sans);color:var(--slate)}
+.tp-mirrorv{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0}
+.tp-ayna.yatay{writing-mode:horizontal-tb;align-self:auto;padding:3px 28px;background:linear-gradient(180deg,#dfe9f7,#f6f9ff)}
+.tp-sym{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:6px 0}
+.tp-sym.dikey{flex-direction:column;align-items:center}
+.tp-sym .tp-axis{width:10px;display:block}
+.tp-sym.dikey .tp-axis{width:auto;height:10px;align-self:stretch;min-width:120px}
+.tp-sym .tp-axis svg{width:100%;height:100%;display:block}
+.tp-sym .tp-q{width:74px;min-height:74px;aspect-ratio:auto;border:2px dashed var(--amber);background:var(--amber-soft);color:var(--amber-deep);align-self:center}
+.tp-sumtab{display:grid;grid-template-columns:repeat(var(--n),64px);gap:6px;justify-content:center;margin:6px 0}
+.tp-sumtab .tp-ncell{min-width:0;width:64px;height:60px;font-size:26px;border-radius:12px}
+.tp-sumtab .tp-ncell:first-child{background:var(--slate-s)}
+.tp-kart-item.tam{border-color:var(--emerald);background:var(--emerald-soft, var(--bg))}
+@media (max-width:760px){.tp-sumtab{grid-template-columns:repeat(var(--n),54px)}.tp-sumtab .tp-ncell{width:54px;height:52px;font-size:22px}.tp-arow .tp-seqcell{width:64px;height:64px}}
